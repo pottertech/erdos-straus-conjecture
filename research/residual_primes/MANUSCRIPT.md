@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.23 (2026-11-28: the E-070/E-072 correction phase and the strengthening E-077/E-078 and the tau-inequality E-081 incorporated — the corrected audit, the count 75, the u-hypothesis drop, the tau pointwise lemma, the tau-inequality) — released in this state
+**Version:** v1.24 (2026-11-28: the tau-inequality E-081 and the fold corollary's final form E-082 incorporated on top of v1.23 as released at the `paper2-v1.23` tag — the corrected audit, the count 76, the u-hypothesis drop, the tau pointwise lemma, the tau-inequality, the m-coprimality drop)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -506,7 +506,7 @@ same change that strengthened the fold corollary; they are not part of
 the module state the audited count below reflects. Each was a
 product-closure statement about a positive integer whose prime divisors
 lie in the named residue set. The Lean joint audited set
-stands at **75**, 0-`sorry` (recounted name by name at the E-070
+stands at **76**, 0-`sorry` (recounted name by name at the E-070
 correction, PR #85/#87 — which regenerated the U15Layer axiom audit in
 full, finding 74 against the previously stated 82; the E-074 extension of
 the audit to all 25 declarations — including the fail-shape cell fact
@@ -516,12 +516,14 @@ names + the 15 nano theorems; the E-077 and E-078 changes bring it to
 corollary's restatement counting one for one, `count_add_le_count_mul`
 adding one, and the two orbit closures' removal taking away two;
 E-081's tau-inequality `card_divisors_mul_le` adds one, restoring
-75: 60 audited src theorem names + the 15 nano theorems). The ResidualPrimes modules sit outside the
+75: 60 audited src theorem names + the 15 nano theorems; E-082's
+fold corollary in its final form, `uDset_card_le_fold`, adds one,
+to 76: 61 audited src theorem names + the 15 nano theorems). The ResidualPrimes modules sit outside the
 certified CI build (the root library and its ten-module certified set);
 U15Layer compiles separately, and its axiom audit and compile record are
 pinned in the manifest. The general exactness family is complete: the fold
 skeleton, the pair form (unconditional), the deficit corollary
-(strengthened at E-077).
+(strengthened at E-077, final form at E-082).
 
 *The chain link at u = 59 (E-061, the band steadies).* The chain closes
 exactly once more: the u = 59 spans 44 + the residual 23 = 67 = the
@@ -589,24 +591,29 @@ untouched; computation never closes a universal claim). The per-layer span
 counts and the collision/cell observations stand as stated.
 
 *The audit, the count, and the strengthening (E-070/E-074–E-078, per the
-correction phase).* The U15Layer axiom audit is regener­ated and
-committed with its provenance header: **25 lines** (23 axiom lines + 2
+correction phase; E-081 and E-082).* The U15Layer axiom audit is regener­ated and
+committed as the output of the pinned print script: **26 lines** (24 axiom lines + 2
 axiom-free defs; no `sorryAx`, no project axioms) covering the module's
 theorems plus the `crtPair`/`crtPair2` definitions. The count basis is
-the per-file name-by-name recount: **75** (60 audited src theorem names +
+the per-file name-by-name recount: **76** (61 audited src theorem names +
 the 15 nano theorems — the E-075 statement of 75 superseded when the two
 orbit-closure theorems were removed from the module at E-077, one for
 one against the fold corollary's restatement and the tau pointwise
-lemma, and the count restored at E-081 by the tau-inequality
-`card_divisors_mul_le`). The strengthening program's first pieces: the fold deficit
+lemma; the count restored at E-081 by the tau-inequality
+`card_divisors_mul_le`, and the fold corollary's final form
+`uDset_card_le_fold` adding one at E-082). The strengthening program's first pieces: the fold deficit
 corollary in its strengthened form `uDset_card_le_fold'` (only the
 m-coprimality remains; the u-side hypotheses dropped — the image bound
 plus the toolchain divisor-count equality
-`Nat.Coprime.card_divisors_mul`), and the tau-inequality's pointwise
-lemma `count_add_le_count_mul` (`(a + b + 1) ≤ (a + 1) × (b + 1)`). The
-remaining open strengthenings, recorded in the log: the m-coprimality
-drop (the general divisor-count inequality; its finset-machinery route
-staged), and the deficit's positive characterization.
+`Nat.Coprime.card_divisors_mul`), the tau-inequality's pointwise
+lemma `count_add_le_count_mul` (`(a + b + 1) ≤ (a + 1) × (b + 1)`), and
+the fold corollary in its final form `uDset_card_le_fold` (E-082: no
+hypotheses at all — the image bound composed with the general
+tau-inequality `card_divisors_mul_le`). The m-coprimality drop,
+previously recorded here as an open strengthening with its
+finset-machinery route staged, landed at E-082 on the E-081
+inequality. The remaining open strengthening, recorded in the log:
+the deficit's positive characterization.
 
 *Independent validation (E-020, R9).* A standalone Pollard-rho +
 Miller-Rabin reimplementation (no shared code with the C engines)

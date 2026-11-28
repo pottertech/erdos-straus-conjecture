@@ -221,6 +221,19 @@ audit is regenerated over the module's 25 audited declarations
 axiom-free defs; no sorryAx). The audited count is 60 audited src
 theorem names + 15 nano = **75**.
 
+E-082: the fold deficit corollary in its final form,
+`uDset_card_le_fold`, is added: for all u m₁ m₂ : ℕ,
+`(uDset u (m₁ * m₂)).card ≤ (Nat.divisors m₁).card *
+(Nat.divisors m₂).card`, with no hypotheses at all (the
+m-coprimality dropped), proved as the image bound
+`Finset.card_image_le` composed with the E-081 tau-inequality
+`card_divisors_mul_le`. The primed form `uDset_card_le_fold'`
+stands, superseded; its docstring records the relationship. The
+audit is regenerated over the module's 26 audited declarations
+(23 theorems + the three defs; 26 lines: 24 axiom lines + 2
+axiom-free defs; no sorryAx). The audited count is 61 audited src
+theorem names + 15 nano = **76**.
+
 ## 4. Established in Paper 2 (R8 piece 3, module `ResidualPrimes.U3Boundary`)
 
 Machine-checked 2026-11-25; compile exit 0 (8477 jobs); axiom census (all

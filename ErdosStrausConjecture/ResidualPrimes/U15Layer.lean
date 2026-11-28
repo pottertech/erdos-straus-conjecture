@@ -409,7 +409,10 @@ count outright via `Finset.card_image_le`, and the exact equality
 factors. This is the Emily-brute-force strengthening's first step: the
 remaining candidate drop is the `m`-coprimality (the divisor-count
 inequality `τ(m₁ * m₂) ≤ τ(m₁) · τ(m₂)` for all factors), recorded
-as the remaining staged strengthening. -/
+as the remaining staged strengthening. That drop has since landed
+(E-082): `uDset_card_le_fold` at the end of this module proves the
+same bound with no coprimality hypothesis and supersedes this primed
+form, which stands as the record of the E-077 step. -/
 theorem uDset_card_le_fold' (u m₁ m₂ : ℕ) (hcop : Nat.Coprime m₁ m₂) :
     (uDset u (m₁ * m₂)).card ≤
       (Nat.divisors m₁).card * (Nat.divisors m₂).card := by
