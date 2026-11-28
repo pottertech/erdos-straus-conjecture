@@ -23,3 +23,4 @@ import ErdosStrausConjecture.ResidualPrimes.U15Layer
 #print axioms ResidualPrimes.uDset_card_le_fold'
 #print axioms ResidualPrimes.prod_in_clo4_mod15
 #print axioms ResidualPrimes.count_add_le_count_mul
+#print axioms ResidualPrimes.card_divisors_mul_le

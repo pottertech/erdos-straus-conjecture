@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.23 (2026-11-28: the E-070/E-072 correction phase and the strengthening E-077/E-078 incorporated — the corrected audit, the count 74, the u-hypothesis drop, the tau pointwise lemma) — released in this state
+**Version:** v1.23 (2026-11-28: the E-070/E-072 correction phase and the strengthening E-077/E-078 and the tau-inequality E-081 incorporated — the corrected audit, the count 75, the u-hypothesis drop, the tau pointwise lemma, the tau-inequality) — released in this state
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -506,7 +506,7 @@ same change that strengthened the fold corollary; they are not part of
 the module state the audited count below reflects. Each was a
 product-closure statement about a positive integer whose prime divisors
 lie in the named residue set. The Lean joint audited set
-stands at **74**, 0-`sorry` (recounted name by name at the E-070
+stands at **75**, 0-`sorry` (recounted name by name at the E-070
 correction, PR #85/#87 — which regenerated the U15Layer axiom audit in
 full, finding 74 against the previously stated 82; the E-074 extension of
 the audit to all 25 declarations — including the fail-shape cell fact
@@ -514,7 +514,9 @@ the audit to all 25 declarations — including the fail-shape cell fact
 names + the 15 nano theorems; the E-077 and E-078 changes bring it to
 74: 59 audited src theorem names + the 15 nano theorems, the fold
 corollary's restatement counting one for one, `count_add_le_count_mul`
-adding one, and the two orbit closures' removal taking away two). The ResidualPrimes modules sit outside the
+adding one, and the two orbit closures' removal taking away two;
+E-081's tau-inequality `card_divisors_mul_le` adds one, restoring
+75: 60 audited src theorem names + the 15 nano theorems). The ResidualPrimes modules sit outside the
 certified CI build (the root library and its ten-module certified set);
 U15Layer compiles separately, and its axiom audit and compile record are
 pinned in the manifest. The general exactness family is complete: the fold
@@ -588,14 +590,15 @@ counts and the collision/cell observations stand as stated.
 
 *The audit, the count, and the strengthening (E-070/E-074–E-078, per the
 correction phase).* The U15Layer axiom audit is regener­ated and
-committed with its provenance header: **24 lines** (22 axiom lines + 2
+committed with its provenance header: **25 lines** (23 axiom lines + 2
 axiom-free defs; no `sorryAx`, no project axioms) covering the module's
 theorems plus the `crtPair`/`crtPair2` definitions. The count basis is
-the per-file name-by-name recount: **74** (59 audited src theorem names +
+the per-file name-by-name recount: **75** (60 audited src theorem names +
 the 15 nano theorems — the E-075 statement of 75 superseded when the two
 orbit-closure theorems were removed from the module at E-077, one for
 one against the fold corollary's restatement and the tau pointwise
-lemma). The strengthening program's first pieces: the fold deficit
+lemma, and the count restored at E-081 by the tau-inequality
+`card_divisors_mul_le`). The strengthening program's first pieces: the fold deficit
 corollary in its strengthened form `uDset_card_le_fold'` (only the
 m-coprimality remains; the u-side hypotheses dropped — the image bound
 plus the toolchain divisor-count equality
