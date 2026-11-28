@@ -487,6 +487,101 @@ theorem count_add_le_count_mul (a b : ℕ) : a + b + 1 ≤ (a + 1) * (b + 1) := 
   have hx : (a + 1) * (b + 1) = a * b + a + b + 1 := by ring
   omega
 
+/-- The missing-side unit (the left instance): the prime `x` from the
+union but outside `m₁.primeFactors` satisfies
+`m₁.factorization x + 1 = 1`. -/
+private lemma off_unit_left {m₁ m₂ : ℕ} (hm1 : m₁ ≠ 0)
+    {x : ℕ}
+    (hx : x ∈ (m₁.primeFactors ∪ m₂.primeFactors))
+    (hx1 : x ∉ m₁.primeFactors) : m₁.factorization x + 1 = 1 := by
+  rcases Finset.mem_union.mp hx with hm1' | hm2'
+  · exact absurd hm1' hx1
+  · have hxp : Nat.Prime x := (Nat.mem_primeFactors.mp hm2').left
+    have hnd : ¬(x ∣ m₁) := fun hd =>
+      absurd (hxp.mem_primeFactors hd hm1) hx1
+    have h0 : m₁.factorization x = 0 :=
+      Nat.factorization_eq_zero_iff m₁ x |>.mpr (Or.inr (Or.inl hnd))
+    omega
+
+/-- The missing-side unit (the right instance): the prime `x` from the
+union but outside `m₂.primeFactors` satisfies
+`m₂.factorization x + 1 = 1`. -/
+private lemma off_unit_right {m₁ m₂ : ℕ} (hm2 : m₂ ≠ 0)
+    {x : ℕ}
+    (hx : x ∈ (m₁.primeFactors ∪ m₂.primeFactors))
+    (hx2 : x ∉ m₂.primeFactors) : m₂.factorization x + 1 = 1 := by
+  rcases Finset.mem_union.mp hx with hm1' | hm2'
+  · have hxp : Nat.Prime x := (Nat.mem_primeFactors.mp hm1').left
+    have hnd : ¬(x ∣ m₂) := fun hd =>
+      absurd (hxp.mem_primeFactors hd hm2) hx2
+    have h0 : m₂.factorization x = 0 :=
+      Nat.factorization_eq_zero_iff m₂ x |>.mpr (Or.inr (Or.inl hnd))
+    omega
+  · exact absurd hm2' hx2
+
+/-- **The tau-inequality (`τ(m₁ * m₂) ≤ τ(m₁) * τ(m₂)` for all factors).**
+Every factor's divisor count is the `(e + 1)`-product over its prime
+factors (`Nat.card_divisors`), the product's factor set splits into the
+union (`Nat.primeFactors_mul`), and per prime the exponent sum is
+dominated by the `count_add_le_count_mul` product; the two subset
+extension lemmas (`Finset.prod_subset`) fill in the primes missing from
+one side's factor set at exponent `0` (the count `+ 1 = 1`, no
+contribution). -/
+theorem card_divisors_mul_le (m₁ m₂ : ℕ) :
+    (Nat.divisors (m₁ * m₂)).card ≤
+      (Nat.divisors m₁).card * (Nat.divisors m₂).card := by
+  by_cases h1 : m₁ = 0
+  · subst h1
+    rw [zero_mul, Nat.divisors_zero, Finset.card_empty]
+    exact Nat.zero_le _
+  by_cases h2 : m₂ = 0
+  · subst h2
+    rw [mul_zero, Nat.divisors_zero, Finset.card_empty]
+    exact Nat.zero_le _
+  have hm1 : m₁ ≠ 0 := h1
+  have hm2 : m₂ ≠ 0 := h2
+  have hprod0 : m₁ * m₂ ≠ 0 := mul_ne_zero hm1 hm2
+  have hcard1 : (Nat.divisors m₁).card =
+      m₁.primeFactors.prod (m₁.factorization · + 1) := Nat.card_divisors hm1
+  have hcard2 : (Nat.divisors m₂).card =
+      m₂.primeFactors.prod (m₂.factorization · + 1) := Nat.card_divisors hm2
+  have hcardP : (Nat.divisors (m₁ * m₂)).card =
+      (m₁ * m₂).primeFactors.prod ((m₁ * m₂).factorization · + 1) :=
+    Nat.card_divisors hprod0
+  have hupf : (m₁ * m₂).primeFactors = m₁.primeFactors ∪ m₂.primeFactors :=
+    Nat.primeFactors_mul hm1 hm2
+  have hpw : (m₁.primeFactors ∪ m₂.primeFactors).prod
+      ((m₁ * m₂).factorization · + 1) ≤
+      (m₁.primeFactors ∪ m₂.primeFactors).prod (m₁.factorization · + 1) *
+      (m₁.primeFactors ∪ m₂.primeFactors).prod (m₂.factorization · + 1) := by
+    refine le_trans (Finset.prod_le_prod' (f := fun q => (m₁ * m₂).factorization q + 1)
+      (g := fun q => (m₁.factorization q + 1) * (m₂.factorization q + 1))
+      (fun q hq => ?_)) ?_
+    · have h2 : (m₁.factorization + m₂.factorization) q =
+          m₁.factorization q + m₂.factorization q :=
+        Finsupp.add_apply m₁.factorization m₂.factorization q
+      have h1 : (m₁ * m₂).factorization q = (m₁.factorization + m₂.factorization) q :=
+        congrArg (fun f : ℕ →₀ ℕ => f q) (Nat.factorization_mul hm1 hm2)
+      show (m₁ * m₂).factorization q + 1 ≤
+        (m₁.factorization q + 1) * (m₂.factorization q + 1)
+      rw [h1, h2]
+      exact count_add_le_count_mul _ _
+    rw [Finset.prod_mul_distrib]
+  have hsplit : (m₁.primeFactors ∪ m₂.primeFactors).prod (m₁.factorization · + 1) *
+      (m₁.primeFactors ∪ m₂.primeFactors).prod (m₂.factorization · + 1) ≤
+      (Nat.divisors m₁).card * (Nat.divisors m₂).card := by
+    refine Nat.mul_le_mul ?_ ?_
+    · exact ((Finset.prod_subset (s₁ := m₁.primeFactors)
+        (s₂ := m₁.primeFactors ∪ m₂.primeFactors)
+        (f := fun x => m₁.factorization x + 1) Finset.subset_union_left
+        (fun x hx hx1 => off_unit_left hm1 hx hx1)).symm.trans hcard1.symm).le
+    · exact ((Finset.prod_subset (s₁ := m₂.primeFactors)
+        (s₂ := m₁.primeFactors ∪ m₂.primeFactors)
+        (f := fun x => m₂.factorization x + 1) Finset.subset_union_right
+        (fun x hx hx2 => off_unit_right hm2 hx hx2)).symm.trans hcard2.symm).le
+  rw [hcardP, hupf]
+  exact le_trans hpw hsplit
+
 end ResidualPrimes
 
 
