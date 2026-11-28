@@ -83,20 +83,25 @@ which is the structure investigated in §5.
 | u = 15 layer census (E-029) | 3 populated classes 788,009/787,457/788,565 = 2,364,031 exact; the spans 59,759 + the still-failers 74,987 = 134,746 exact | `analysis/u15_class_v023/` |
 | u = 19 layer census (E-036) | all 18 classes populated; the spans 42,804 + the residual 32,183 = 74,987 exact | `analysis/u19_class_v027/` |
 | u = 23 layer census (E-037) | all 22 classes populated; the spans 21,626 + the residual 10,557 = 32,183 exact | `analysis/u23_class_v028/` |
-| u = 31 layer census (E-039) | all 30 classes populated (u = 29 structurally empty); the spans 4,668 + the residual 5,889 = 10,557 exact | `analysis/u29_class_v029/` |
+| u = 31 layer census (E-039) | all 30 classes populated (u = 29 structurally empty); the spans 4,668 + the residual 5,889 = 10,557 exact (superseded, E-072) | `analysis/u29_class_v029/` |
 | u = 31 delicate rescue (E-041) | 2,613/2,613 off-parameter pigeon-rescued, zero no-sites | `analysis/u31_rescue_v031/` |
-| u = 35 layer census (E-043) | the chain-critical cells; the spans 691 + the residual 5,198 = 5,889 exact (the rescue 11.73%) | `analysis/u35_class_v032/` |
-| u = 39 layer census (E-044) | the chain-critical cells; the spans 733 + the residual 4,465 = 5,198 exact (the rescue 14.10%) | `analysis/u39_class_v033/` |
-| u = 43 layer census (E-046) | the chain-critical cells; the spans 192 + the residual 4,273 = 4,465 exact (the rescue 4.30%) | `analysis/u43_class_v034/` |
-| u = 47 layer census (E-048) | the chain-critical cells; the spans 303 + the residual 3,970 = 4,273 exact (the rescue 7.09%) | `analysis/u47_class_v035/` |
-| u = 51 layer census (E-050) | the chain-critical cells; the spans 36 + the residual 3,934 = 3,970 exact (the rescue 0.90%) | `analysis/u51_class_v036/` |
-| u = 55 layer census (E-052) | the chain-critical cells; the spans 49 + the residual 3,885 = 3,934 exact (the rescue 1.24%) | `analysis/u55_class_v037/` |
+| u = 35 layer census (E-043) | the chain-critical cells; the spans 691 + the residual 5,198 = 5,889 exact (the rescue 11.73%) (superseded, E-072) | `analysis/u35_class_v032/` |
+| u = 39 layer census (E-044) | the chain-critical cells; the spans 733 + the residual 4,465 = 5,198 exact (the rescue 14.10%) (superseded, E-072) | `analysis/u39_class_v033/` |
+| u = 43 layer census (E-046) | the chain-critical cells; the spans 192 + the residual 4,273 = 4,465 exact (the rescue 4.30%) (superseded, E-072) | `analysis/u43_class_v034/` |
+| u = 47 layer census (E-048) | the chain-critical cells; the spans 303 + the residual 3,970 = 4,273 exact (the rescue 7.09%) (superseded, E-072) | `analysis/u47_class_v035/` |
+| u = 51 layer census (E-050) | the chain-critical cells; the spans 36 + the residual 3,934 = 3,970 exact (the rescue 0.90%) (superseded, E-072) | `analysis/u51_class_v036/` |
+| u = 55 layer census (E-052) | the chain-critical cells; the spans 49 + the residual 3,885 = 3,934 exact (the rescue 1.24%) (superseded, E-072) | `analysis/u55_class_v037/` |
 | the exactness program (E-054–E-057) | the fold skeleton, the CRT-pair form (U15ALG = 0 as a theorem), the general fold-pair form, the deficit corollary; U15Layer at 18 theorems + 3 defs | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` |
 | the general deficit corollary (E-059) | the general exactness family complete: the fold skeleton + the unconditional pair form + the general deficit corollary; U15Layer at 19 theorems + 3 defs | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` |
-| u = 59 layer census (E-061) | the chain-critical cells; the spans 44 + the residual 3,841 = 3,885 exact (the rescue 1.13%) | `analysis/u59_class_v038/` |
-| u = 63 layer census (E-063) | the chain-critical cells; the spans 10 + the residual 3,831 = 3,841 exact (the rescue 0.26%) | `analysis/u63_class_v039/` |
-| u = 67 layer census (E-065) | the chain-critical cells; the spans 2 + the residual 3,829 = 3,831 exact (the rescue 0.05%, the floor); the census program closed | `analysis/u67_class_v040/` |
+| u = 59 layer census (E-061) | the chain-critical cells; the spans 44 + the residual 3,841 = 3,885 exact (the rescue 1.13%) (superseded, E-072) | `analysis/u59_class_v038/` |
+| u = 63 layer census (E-063) | the chain-critical cells; the spans 10 + the residual 3,831 = 3,841 exact (the rescue 0.26%) (superseded, E-072) | `analysis/u63_class_v039/` |
+| u = 67 layer census (E-065) | the chain-critical cells; the spans 2 + the residual 3,829 = 3,831 exact (the rescue 0.05%, the floor); the census program closed (superseded, E-072) | `analysis/u67_class_v040/` |
 | the orbit-window cell facts (E-067/E-068) | the (mod 3, mod 5) pair-orbit closures (the mod-5 QR pair {1,4}, the mod-3 two-orbit), landed as theorems at E-067/E-068 and removed from U15Layer at E-077 | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` |
+
+The layer-census rows from E-039 on print the residuals and rescue rates as
+reported at the time; the ten rows marked (superseded, E-072) carry the
+fate-list artifact's inflated residuals. The corrected chain is stated in
+the CORRECTED (E-072) note at the manuscript's close.
 
 **Scope guard.** The 22,222-prime cohort is a research starting point, not the
 complete unresolved domain: every cohort prime already has a valid
@@ -233,7 +238,7 @@ zero elsewhere — concentrated in the classes that also fail at u = 7).
 census (E-021 part 1) gated its cells on `first(p) ≠ 11` rather than on the
 record's fate, mixing the fw = 7 spanners into the failure analysis — an error
 the route census and a single prime ground-truth exposed. The corrected
-3-fate census: **fw = 7 spanners 1,949,770 (82.49%), fw = 11 spanners 279,515
+3-fate census: **fw = 7 spanners 1,949,770 (82.47%), fw = 11 spanners 279,515
 (11.82%), true fw > 11 failers 134,746 (5.70%)** — the populations sum to
 2,364,031 exactly, and the rescue chain closes exactly:
 279,515 + 134,746 = **414,261 = the E-014 u = 7 failing total**, i.e. the
@@ -320,7 +325,7 @@ u = 15 still-failers exact (the u = 19 layer rescues **57.09%**), and the
 u = 23 spans 21,626 + the residual 10,557 = 32,183 exact (the u = 23 layer
 rescues **67.20%**). The chain now reads
 
-> u = 3 (0 spans) → 7 (1,949,770, 82.49%) → 11 (279,515, 11.82%) →
+> u = 3 (0 spans) → 7 (1,949,770, 82.47%) → 11 (279,515, 11.82%) →
 > 15 (59,759, 2.53%) → 19 (42,804, 1.81%) → 23 (21,626, 0.91%) →
 > the residual **10,557 (0.447% of the hard-case class)**,
 
@@ -344,11 +349,20 @@ hard-case class. Two new facts at this layer:
 
 **The zero-collision era ends (E-039).** The true failers at u = 7, 11, 15,
 19, 23 carried zero collision pairs — an orbit-window regime — but at u = 31
-**2,613 of the 5,889 failers (44.4%) carry a collision pair** (collision
-presence without the span).
+the census counts **2,613 collision-carrying records** (collision presence
+without the span). The count's base is the pre-correction bucket: the census
+carried 5,889 records past u = 31 as its failer set, and the 2,613 are 44.4%
+of that bucket. The corrected chain splits the bucket into the 3,818 records
+that span at u = 27 and the 2,071 true `fw > 31` failers, so the 44.4% is
+not a share of the failers at u = 31: the 2,613 outnumber that whole set,
+and at least 542 of them are among the u = 27 spanners. The committed data
+does not split the 2,613 between the bucket's two parts; the count itself
+stands, as E-072 records, and the mechanism census and the rescue below are
+measurements on this counted population.
 
 **The delicate-class shape re-emerges (E-040/E-041).** The mechanism census
-decodes the regime: the collision rate by `|D31|` is 0% below 6, 100% at
+decodes the regime, on the same counted population: the collision rate by
+`|D31|` is 0% below 6, 100% at
 6/7/9, and 50.2% at the |D| ≥ 11 mass bucket; **the (1, 30) unit pair
 dominates — 2,176 of 2,613 = 83.3%** — exactly the *one-sided criterion*
 `−1 ∈ D31(M)` (the divisor 1 carries the (1, …) side always, and
@@ -371,12 +385,12 @@ decay).* The chain closes exactly at both links: the u = 35 spans 691 +
 the residual 1,380 = 2,071 exact (the u = 35 layer rescues **33.36%**), and
 the u = 39 spans 733 + the residual 647 = 1,380 exact (the rescue
 **53.11%**). The still-failers are **647 = 0.027% of the hard-case
-class**. The collision shares continue their layer alternation: 44.4% at 31,
-26.0% at 35, **46.7% at 39** — the delicate-regime population oscillates
+class**. The collision shares continue their layer alternation: 26.0% at
+35, **46.7% at 39** — the delicate-regime population oscillates
 while the record counts fall. The ladder's consolidated view (the residual
 record counts and the per-layer rescue rates):
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
 > 647 (0.027%),
 
@@ -386,7 +400,7 @@ collision counter — the full mask arrays would need 800 MB+ at the wider
 residues, and the mask-shape detail is established at the earlier layers),
 and every assertion row (the admissibility, the fw = 3 boundary, the
 zero-... the collision-rate rows) is pinned per layer. The per-layer
-span-rate decay (82.49%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%, 0.03%)
+span-rate decay (82.47%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%, 0.03%)
 with the per-link rescue rates (11.82%... 69.26%, 33.36%, 53.11%) leaves
 the remaining 647 records under the future layers and the honest statement
 the banner carries.
@@ -397,10 +411,10 @@ exactly at both prime links: the u = 43 spans 192 + the residual 455 =
 647 exact (the u = 43 layer rescues **29.67%**), and the u = 47 spans 303 +
 the residual 152 = 455 exact (the rescue **66.59%**). The still-failers
 are **152 = 0.006% of the hard-case class**. The collision shares continue
-their oscillation with an upward drift: 44.4% at 31, 26.0% at 35, 46.7% at
-39, 23.1% at 43, **65.2% at 47**. The consolidated chain:
+their oscillation with an upward drift: 26.0% at 35, 46.7% at 39, 23.1% at
+43, **65.2% at 47**. The consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → the residual **152 (0.006%)**,
 
@@ -417,14 +431,18 @@ closes exactly once more: the u = 51 spans 36 + the residual 116 =
 152 = the E-048 residual (the u = 51 layer rescues **23.68%**).
 The still-failers are **116 = 0.005% of the hard-case class**. The
 collision share alternates on (65.2% at 47 → 34.0% at 51). The
-asymptotic-regime note, stated honestly: the census ladder's per-link
+asymptotic-regime note, as recorded at E-050: the census ladder's per-link
 rescues have entered the sub-one-percent regime, so the census ladder
 ALONE will not drain the residual — the structure question (the
 pair-window algebra's full exactness as a theorem, with the D-set
 foundation and the general composite bound in place from E-035/E-047)
-is the necessary direction of the program. The consolidated chain:
+is the necessary direction of the program. The regime reading does not
+stand: it rests on the inflated residuals the E-072 correction removes.
+At this link the corrected rescue is the 23.68% above, the links after it
+rescue 42.24% / 65.67% / 43.47% / 15.38%, and the ladder drains the
+residual to zero at u = 83 (the CORRECTED note at the close). The consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → the residual **116 (0.005%)**,
 
@@ -438,13 +456,13 @@ are **67 = 0.003% of the hard-case class**. The collision share
 alternates (34.0% at 51 → 40.5% at
 55). The consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → the residual **67 (0.003%)**,
 
 with every assertion row (the admissibility, the fw = 3 boundary, the
-collision counter) pinned per layer, and the asymptotic-regime reading of
-the u = 51 note standing.
+collision counter) pinned per layer; the asymptotic-regime reading of the
+u = 51 note is superseded (E-072), as that note now records.
 
 *The exactness program (E-054–E-057, the census algebra formalized).* The
 pair-window algebra's structure is now a theorem. The fold skeleton
@@ -510,7 +528,7 @@ are **23 = 0.001% of the hard-case class**. The collision share
 alternates on (40.5% at 55 →
 51.3% at 59). The consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → the residual
 > **23 (0.001%)**.
@@ -521,12 +539,12 @@ E-061 residual (the u = 63 layer rescues **43.47%**). The
 still-failers are **13 = 0.001% of the hard-case class**. The collision
 share alternates on (51.3% at 59 → 38.6% at 63). The consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
 > the residual **13 (0.0005%)**.
 
-*The chain link at u = 67 (E-065, the floor) and the census program's
+*The chain link at u = 67 (E-065) and the census program's
 close.* The chain closes exactly once more: the u = 67 spans 2 + the
 residual 11 = 13 = the E-063 residual (the u = 67 layer rescues
 **15.38%**; two records at u = 67). The still-failers are **11 = 0.0005%
@@ -534,15 +552,17 @@ of the hard-case class**.
 The collision share alternates on (38.6% at 63 → 17.5% at 67). The
 consolidated chain:
 
-> u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
+> u = 3 (0) → 7 (82.47%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
 > 67 (0.00008%) → the residual **11 (0.0005%)**.
 
-Honest verdict, recorded: **the census program is complete** — the
-per-link rescues have reached the data's resolution floor, and every
-further link is below it; the remaining increments are structural (the
-orbit-window cell equality) or nil.
+Honest verdict, recorded, as corrected at E-072: the chain closes to
+zero at u = 83. The per-link rescues fluctuate (15.4% to 100%) rather
+than decaying to a floor, and the four tail links (71/75/79/83) were
+never built by the census engines; they stand in the committed v0.28
+BYU table. The "resolution floor" reading first recorded here is
+withdrawn.
 
 **CORRECTED (E-072, the fate-list artifact):** the chain arithmetic in
 this manuscript's tail sections is corrected in place for the fate-list
@@ -560,7 +580,7 @@ to the sweep exactly — the complete first-working distribution):
 > 71 (6; 54.54%) → 75 (2; 40%) → 79 (1; 33.33%) → 83 (2; 100%) →
 > the (H24) residual **ZERO**.
 
-The per-link rescues fluctuate (15.4% to 82.5%) — the "asymptotic band" and
+The per-link rescues fluctuate (15.4% to 100%) — the "asymptotic band" and
 "ladder floor" readings withdrawn as artifacts. The empirical statement:
 every hard-case prime in [10^7, 10^9) has F(p) ≤ 83 (the standing banner
 untouched; computation never closes a universal claim). The per-layer span
