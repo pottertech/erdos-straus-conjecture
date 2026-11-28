@@ -409,7 +409,10 @@ count outright via `Finset.card_image_le`, and the exact equality
 factors. This is the Emily-brute-force strengthening's first step: the
 remaining candidate drop is the `m`-coprimality (the divisor-count
 inequality `τ(m₁ * m₂) ≤ τ(m₁) · τ(m₂)` for all factors), recorded
-as the remaining staged strengthening. -/
+as the remaining staged strengthening. That drop has since landed
+(E-082): `uDset_card_le_fold` at the end of this module proves the
+same bound with no coprimality hypothesis and supersedes this primed
+form, which stands as the record of the E-077 step. -/
 theorem uDset_card_le_fold' (u m₁ m₂ : ℕ) (hcop : Nat.Coprime m₁ m₂) :
     (uDset u (m₁ * m₂)).card ≤
       (Nat.divisors m₁).card * (Nat.divisors m₂).card := by
@@ -581,6 +584,19 @@ theorem card_divisors_mul_le (m₁ m₂ : ℕ) :
         (fun x hx hx2 => off_unit_right hm2 hx hx2)).symm.trans hcard2.symm).le
   rw [hcardP, hupf]
   exact le_trans hpw hsplit
+
+/-- **The fold deficit corollary, the final form (the m-coprimality
+dropped, E-082).** At any layer `u`, the divisor-residue image of the
+folded factorization never exceeds the factored divisor counts, with no
+condition on the factors: the image is a set of divisors of `m₁ * m₂`
+(the `card_image_le` step, no coprimality), and the general tau-inequality
+`card_divisors_mul_le` bounds the divisor count of the product. -/
+theorem uDset_card_le_fold (u m₁ m₂ : ℕ) :
+    (uDset u (m₁ * m₂)).card ≤
+      (Nat.divisors m₁).card * (Nat.divisors m₂).card :=
+  le_trans (Finset.card_image_le : (uDset u (m₁ * m₂)).card
+      ≤ (Nat.divisors (m₁ * m₂)).card)
+    (card_divisors_mul_le m₁ m₂)
 
 end ResidualPrimes
 
