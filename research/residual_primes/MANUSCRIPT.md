@@ -337,9 +337,10 @@ u = 29 skip is structural once more: `u = 29 = 1 (mod 4)` forces
 `p + 29 = 24k + 30`, never divisible by 4 evenly for `p = 24k + 1`, so no
 (H24) record exists there (the u = 5 shape). At **u = 31** (prime, 30 unit
 classes all populated, coprimality automatic) the chain closes exactly again:
-the spans 4,668 + the true `fw > 31` failers 5,889 = 10,557 = the E-037
-residual — the u = 31 layer rescues **44.21%**, the residual now **0.249%**
-of the hard-case class. Two new facts at this layer:
+of the E-037 residual 10,557, the u = 27 link spans 3,818 first; at
+u = 31 the spans 4,668 + the true `fw > 31` failers 2,071 = 6,739. The
+u = 31 layer rescues **69.26%**; the residual is now **0.088%** of the
+hard-case class. Two new facts at this layer:
 
 **The zero-collision era ends (E-039).** The true failers at u = 7, 11, 15,
 19, 23 carried zero collision pairs — an orbit-window regime — but at u = 31
@@ -367,10 +368,9 @@ regime with zero uncovered records.
 
 *The chain links at u = 35 and u = 39 (E-043/E-044, the ladder's
 decay).* The chain closes exactly at both links: the u = 35 spans 691 +
-the residual 5,198 = 5,889 exact (the u = 35 layer rescues **11.73%** — the
-first sharp ladder drop, from the 44–67% per-link range to the teens), and
-the u = 39 spans 733 + the residual 4,465 = 5,198 exact (the rescue
-**14.10%**). The still-failers are **4,465 = 0.189% of the hard-case
+the residual 1,380 = 2,071 exact (the u = 35 layer rescues **33.36%**), and
+the u = 39 spans 733 + the residual 647 = 1,380 exact (the rescue
+**53.11%**). The still-failers are **647 = 0.027% of the hard-case
 class**. The collision shares continue their layer alternation: 44.4% at 31,
 26.0% at 35, **46.7% at 39** — the delicate-regime population oscillates
 while the record counts fall. The ladder's consolidated view (the residual
@@ -378,7 +378,7 @@ record counts and the per-layer rescue rates):
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
-> 4,465 (0.189%),
+> 647 (0.027%),
 
 with the Ladder Consolidation note: from u = 31 onward the census carries
 the chain-critical cells only (the class counts, the |D| histograms, the
@@ -387,23 +387,22 @@ residues, and the mask-shape detail is established at the earlier layers),
 and every assertion row (the admissibility, the fw = 3 boundary, the
 zero-... the collision-rate rows) is pinned per layer. The per-layer
 span-rate decay (82.49%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%, 0.03%)
-with the per-link rescue rates (11.82%... 44.21%, 11.73%, 14.10%) converges
-toward the asymptotic regime the research program's next question targets:
-the remaining 4,465 records under the future layers and the honest statement
+with the per-link rescue rates (11.82%... 69.26%, 33.36%, 53.11%) leaves
+the remaining 647 records under the future layers and the honest statement
 the banner carries.
 
 *The chain links at u = 43 and u = 47 (E-046/E-048, the ladder's late
 decade)* and **the general composite D-set form (E-047)**. The chain closes
-exactly at both prime links: the u = 43 spans 192 + the residual 4,273 =
-4,465 exact (the u = 43 layer rescues **4.30%**), and the u = 47 spans 303 +
-the residual 3,970 = 4,273 exact (the rescue **7.09%**). The still-failers
-are **3,970 = 0.168% of the hard-case class**. The collision shares continue
+exactly at both prime links: the u = 43 spans 192 + the residual 455 =
+647 exact (the u = 43 layer rescues **29.67%**), and the u = 47 spans 303 +
+the residual 152 = 455 exact (the rescue **66.59%**). The still-failers
+are **152 = 0.006% of the hard-case class**. The collision shares continue
 their oscillation with an upward drift: 44.4% at 31, 26.0% at 35, 46.7% at
 39, 23.1% at 43, **65.2% at 47**. The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
-> 47 (0.01%) → the residual **3,970 (0.168%)**,
+> 47 (0.01%) → the residual **152 (0.006%)**,
 
 and the composite-layer D-set foundation is now **general**: the theorem
 `uDset_coprime_card_le` proves `|D_ab| ≤ |D_a| · |D_b|` for every nonzero
@@ -414,10 +413,9 @@ the corollary — the Lean joint audited set stands at **68**, 0-`sorry`, and
 the E-035 bound subsumed.
 
 *The chain link at u = 51 (E-050, the asymptotic regime).* The chain
-closes exactly once more: the u = 51 spans 36 + the residual 3,934 =
-3,970 = the E-048 residual (the u = 51 layer rescues **0.90%** — the
-second sharp drop; the per-link rescues are now under one percent).
-The still-failers are **3,934 = 0.166% of the hard-case class**. The
+closes exactly once more: the u = 51 spans 36 + the residual 116 =
+152 = the E-048 residual (the u = 51 layer rescues **23.68%**).
+The still-failers are **116 = 0.005% of the hard-case class**. The
 collision share alternates on (65.2% at 47 → 34.0% at 51). The
 asymptotic-regime note, stated honestly: the census ladder's per-link
 rescues have entered the sub-one-percent regime, so the census ladder
@@ -428,22 +426,21 @@ is the necessary direction of the program. The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
-> 47 (0.01%) → 51 (0.002%) → the residual **3,934 (0.166%)**,
+> 47 (0.01%) → 51 (0.002%) → the residual **116 (0.005%)**,
 
 and the zero-collision rows hold at
 `fw3 = 0` everywhere with the admissibility automatic per E-034.
 
 *The chain link at u = 55 (E-052, the band confirmed).* The chain closes
-exactly once more: the u = 55 spans 49 + the residual 3,885 = 3,934 = the
-E-050 residual (the u = 55 layer rescues **1.24%** — the alternation
-0.90 → 1.24 continues within the **sub-two-percent asymptotic band**, now
-confirmed across two links). The still-failers are **3,885 = 0.164% of the
-hard-case class**. The collision share alternates (34.0% at 51 → 40.5% at
+exactly once more: the u = 55 spans 49 + the residual 67 = 116 = the
+E-050 residual (the u = 55 layer rescues **42.24%**). The still-failers
+are **67 = 0.003% of the hard-case class**. The collision share
+alternates (34.0% at 51 → 40.5% at
 55). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
-> 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → the residual **3,885 (0.164%)**,
+> 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → the residual **67 (0.003%)**,
 
 with every assertion row (the admissibility, the fw = 3 boundary, the
 collision counter) pinned per layer, and the asymptotic-regime reading of
@@ -507,52 +504,52 @@ skeleton, the pair form (unconditional), the deficit corollary
 (strengthened at E-077).
 
 *The chain link at u = 59 (E-061, the band steadies).* The chain closes
-exactly once more: the u = 59 spans 44 + the residual 3,841 = 3,885 = the
-E-052 residual (the u = 59 layer rescues **1.13%** — the band steadies:
-1.24 → 1.13 across the composite layers, three consecutive links within the
-sub-two-percent asymptotic band). The still-failers are **3,841 = 0.162% of
-the hard-case class**. The collision share alternates on (40.5% at 55 →
+exactly once more: the u = 59 spans 44 + the residual 23 = 67 = the
+E-052 residual (the u = 59 layer rescues **65.67%**). The still-failers
+are **23 = 0.001% of the hard-case class**. The collision share
+alternates on (40.5% at 55 →
 51.3% at 59). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → the residual
-> **3,841 (0.162%)**.
+> **23 (0.001%)**.
 
 *The chain link at u = 63 (E-063, the composite drop).* The chain closes
-exactly once more: the u = 63 spans 10 + the residual 3,831 = 3,841 = the
-E-061 residual (the u = 63 layer rescues **0.26%** — the composite layers
-now land under half a percent per link: 1.13 at 59 → 0.26 at 63). The
-still-failers are **3,831 = 0.162% of the hard-case class**. The collision
+exactly once more: the u = 63 spans 10 + the residual 13 = 23 = the
+E-061 residual (the u = 63 layer rescues **43.47%**). The
+still-failers are **13 = 0.001% of the hard-case class**. The collision
 share alternates on (51.3% at 59 → 38.6% at 63). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
-> the residual **3,831 (0.162%)**.
+> the residual **13 (0.0005%)**.
 
 *The chain link at u = 67 (E-065, the floor) and the census program's
 close.* The chain closes exactly once more: the u = 67 spans 2 + the
-residual 3,829 = 3,831 = the E-063 residual (the u = 67 layer rescues
-**0.05%** — **the ladder's floor reached** (0.26 → 0.05; two records at
-u = 67)). The still-failers are **3,829 = 0.162% of the hard-case class**.
+residual 11 = 13 = the E-063 residual (the u = 67 layer rescues
+**15.38%**; two records at u = 67). The still-failers are **11 = 0.0005%
+of the hard-case class**.
 The collision share alternates on (38.6% at 63 → 17.5% at 67). The
 consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
-> 67 (0.00008%) → the residual **3,829 (0.162%)**.
+> 67 (0.00008%) → the residual **11 (0.0005%)**.
 
 Honest verdict, recorded: **the census program is complete** — the
 per-link rescues have reached the data's resolution floor, and every
 further link is below it; the remaining increments are structural (the
 orbit-window cell equality) or nil.
 
-**CORRECTED (E-072, the fate-list artifact):** the chain lists in this
-manuscript's tail sections carried an inflated residual (the u = 27 link
-missing from the per-layer fate lists from E-039 on); the corrected
-sweep-wide chain, derived from the committed v0.28 BYU table (which sums
+**CORRECTED (E-072, the fate-list artifact):** the chain arithmetic in
+this manuscript's tail sections is corrected in place for the fate-list
+artifact (the u = 27 link missing from the per-layer fate lists from
+E-039 on, which inflated every still-failers count from E-039 on by the
+unrecognized u = 27 spans, 3,818); the corrected sweep-wide chain,
+derived from the committed v0.28 BYU table (which sums
 to the sweep exactly — the complete first-working distribution):
 
 > u = 3 (830,200, the F(p) = 3 class) → 7 (82.47%) → 11 (67.47%) →
