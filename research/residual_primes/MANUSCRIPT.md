@@ -199,9 +199,10 @@ in the log entries; the facts below are the corrected ones).
 
 **The class census and the empty class (E-021).** The H24 records distribute
 over nine populated residue classes mod 11 (`r11 ∈ {1, 2, 3, 4, 5, 6, 7, 9,
-10}`); the class `r11 = 8` is empty, and the gap is structural: `4·x = p + 11`
-with `p ≡ 8 (mod 11)` forces `11 | x`, whose odd prime factor 11 carries
-`11 % 3 = 2`, violating the hard-case predicate (every odd prime factor
+10}`); the class `r11 = 8` is empty, and the gap is structural: `4·x = p + 3`
+with `p ≡ 8 (mod 11)` forces `11 | x` (since `p + 3 ≡ 0 (mod 11)` and
+gcd(4, 11) = 1), whose odd prime factor 11 carries `11 % 3 = 2`,
+violating the hard-case predicate (every odd prime factor
 `≡ 1 (mod 3)`). The span rates split into tiers — `r11 ∈ {7, 10}` at
 17.33% / 17.41%, `r11 ∈ {2, 6}` at 15.25% / 15.28%, the rest at 7.44–8.90% —
 and the u = 11 layer's own span total is 279,515 (11.82% of H24).
@@ -376,7 +377,7 @@ while the record counts fall. The ladder's consolidated view (the residual
 record counts and the per-layer rescue rates):
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
 > 4,465 (0.189%),
 
 with the Ladder Consolidation note: from u = 31 onward the census carries
@@ -385,7 +386,7 @@ collision counter — the full mask arrays would need 800 MB+ at the wider
 residues, and the mask-shape detail is established at the earlier layers),
 and every assertion row (the admissibility, the fw = 3 boundary, the
 zero-... the collision-rate rows) is pinned per layer. The per-layer
-span-rate decay (82.49%, 11.82%, 2.53%, 1.81%, 0.91%, 0.20%, 0.03%, 0.03%)
+span-rate decay (82.49%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%, 0.03%)
 with the per-link rescue rates (11.82%... 44.21%, 11.73%, 14.10%) converges
 toward the asymptotic regime the research program's next question targets:
 the remaining 4,465 records under the future layers and the honest statement
@@ -401,7 +402,7 @@ their oscillation with an upward drift: 44.4% at 31, 26.0% at 35, 46.7% at
 39, 23.1% at 43, **65.2% at 47**. The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → the residual **3,970 (0.168%)**,
 
 and the composite-layer D-set foundation is now **general**: the theorem
@@ -426,7 +427,7 @@ foundation and the general composite bound in place from E-035/E-047)
 is the necessary direction of the program. The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → the residual **3,934 (0.166%)**,
 
 and the zero-collision rows hold at
@@ -441,7 +442,7 @@ hard-case class**. The collision share alternates (34.0% at 51 → 40.5% at
 55). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → the residual **3,885 (0.164%)**,
 
 with every assertion row (the admissibility, the fw = 3 boundary, the
@@ -514,7 +515,7 @@ the hard-case class**. The collision share alternates on (40.5% at 55 →
 51.3% at 59). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → the residual
 > **3,841 (0.162%)**.
 
@@ -526,7 +527,7 @@ still-failers are **3,831 = 0.162% of the hard-case class**. The collision
 share alternates on (51.3% at 59 → 38.6% at 63). The consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
 > the residual **3,831 (0.162%)**.
 
@@ -539,7 +540,7 @@ The collision share alternates on (38.6% at 63 → 17.5% at 67). The
 consolidated chain:
 
 > u = 3 (0) → 7 (82.49%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
-> 23 (0.91%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
+> 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
 > 47 (0.01%) → 51 (0.002%) → 55 (0.002%) → 59 (0.002%) → 63 (0.0004%) →
 > 67 (0.00008%) → the residual **3,829 (0.162%)**.
 
