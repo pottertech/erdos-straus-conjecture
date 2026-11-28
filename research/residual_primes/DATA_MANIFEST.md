@@ -163,9 +163,9 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u67_class_v040/full_run.txt` | `aa64cad946c7d49843aa088d74aa66755a6fd837c6b07c4d04b6c6d12353c90a` | 112924 |
 | `research/residual_primes/analysis/u67_class_v040/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
 | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` | `3787b49878a82d2af90e8ef5b2e9011a571307b5b71ba426ad38137fc8853241` | 27738 |
-| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `0268682ce1ff38c2b73de7ad1a79be3599d8fd8ed1c4f6216abe82ce35205246` | 1998 |
-| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `3dd92e022595eaf39a44d3298f217c7f47cf8eb469342cfb6ecfefb744ceea04` | 124 |
-| `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `d844f6ea5cd385f1c91e040e4bc757e3e439a786bb64a17362bcb97fd3283959` | 1149 |
+| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `5265fa080fc77b3edbfc0a13578c411cbf88b193b5885a2305f09c7f4dec8ad7` | 2191 |
+| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `4b8836f347ded9bb82b7009572bc074af426726ddfd88440b53f95fef8c67733` | 1230 |
+| `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `8f10349310bcdcd363e8b46b4fdd5fdd61b25611c4c9ee1a76d92d67040c4e08` | 1199 |
 | `ErdosStrausConjecture/ResidualPrimes/U11Layer.lean` | `db29e20293a0dde367d1b98e2324ef543733e60f4e837331e6232b6bbb0d5324` | 12770 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u11_layer.txt` | `dcbdf3758a1698d6189723924535482333a19706f314b2f4ac12d9f125d73031` | 582 |
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_u11_layer.log` | `52373301989a17e7e601e7027292d64711adfc5aa5eeeef89a442b582361026a` | 42 |

@@ -210,6 +210,17 @@ names + 15 nano = **74**: the fold replacement counts one for one,
 `count_add_le_count_mul` adds one, and the two orbit closures remove
 two from the 60-name basis above.
 
+E-081: the tau-inequality `card_divisors_mul_le` is added: for all
+m₁ m₂ : ℕ, `(Nat.divisors (m₁ * m₂)).card ≤ (Nat.divisors m₁).card *
+(Nat.divisors m₂).card`, proved from `Nat.card_divisors`,
+`Nat.primeFactors_mul`, the pointwise `count_add_le_count_mul`, and
+the two private missing-side unit lemmas `off_unit_left` and
+`off_unit_right` (private helpers, not audited declarations). The
+audit is regenerated over the module's 25 audited declarations
+(22 theorems + the three defs; 25 lines: 23 axiom lines + 2
+axiom-free defs; no sorryAx). The audited count is 60 audited src
+theorem names + 15 nano = **75**.
+
 ## 4. Established in Paper 2 (R8 piece 3, module `ResidualPrimes.U3Boundary`)
 
 Machine-checked 2026-11-25; compile exit 0 (8477 jobs); axiom census (all

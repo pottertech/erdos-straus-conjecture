@@ -1,5 +1,30 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-28 — Paper 2 E-081: the tau-inequality; audit and build record regenerated (branch paper2-residual-primes)
+- `ResidualPrimes.U15Layer` gains `card_divisors_mul_le`, the
+  tau-inequality (Nat.divisors (m₁ * m₂)).card ≤ (Nat.divisors m₁).card *
+  (Nat.divisors m₂).card for all m₁ m₂, with the private helpers
+  `off_unit_left`/`off_unit_right`; 0 sorry.
+- Data event (per the DATA_MANIFEST closing rule): the U15Layer axiom
+  audit and build log were regenerated in full and re-pinned, and
+  `print_axioms_u15.lean` was extended with the new theorem's
+  `#print axioms` line and re-pinned. Axiom audit:
+  `0268682ce1ff38c2b73de7ad1a79be3599d8fd8ed1c4f6216abe82ce35205246` →
+  `5265fa080fc77b3edbfc0a13578c411cbf88b193b5885a2305f09c7f4dec8ad7`.
+  Build log:
+  `3dd92e022595eaf39a44d3298f217c7f47cf8eb469342cfb6ecfefb744ceea04` →
+  `4b8836f347ded9bb82b7009572bc074af426726ddfd88440b53f95fef8c67733`.
+  Audit script:
+  `d844f6ea5cd385f1c91e040e4bc757e3e439a786bb64a17362bcb97fd3283959` →
+  `8f10349310bcdcd363e8b46b4fdd5fdd61b25611c4c9ee1a76d92d67040c4e08`.
+  verify_manifest PASS (168 digests).
+- Joint audited set: 60 audited src theorem names + 15 nano = 75.
+  EXPERIMENT_LOG E-081; THEOREM_REGISTRY gains the E-081 paragraph;
+  MANUSCRIPT count statements corrected to 75 and the audit to
+  25 lines.
+
+---
+
 ## 2026-11-24 — Paper 2 R4/R5 complete (branch paper2-residual-primes)
 - `ResidualPrimes.CollisionReachability`: 7 audited results (pigeonhole
   sufficiency + the collision/centered equivalences), axiom trio only,
