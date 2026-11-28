@@ -2444,3 +2444,20 @@ rule. What was found, verified against the committed
   axiom-free defs; no sorryAx, no errors).
 - **Status:** complete for this entry. (Numbering note: as at E-077,
   no E-075 or E-076 entry exists in this log.)
+
+## E-082: THE FOLD COROLLARY'S FINAL FORM (the m-coprimality dropped)
+**Date:** 2026-11-29.
+- The theorem: `uDset_card_le_fold (u m₁ m₂ : ℕ) : (uDset u (m₁ * m₂)).card ≤
+  (Nat.divisors m₁).card * (Nat.divisors m₂).card` — **no hypotheses at
+  all** (the E-076's coprimality dropped; the m-coprimality drop staged
+  from the E-077-era open-note closed).
+- The route: the image is a set of divisors of `m₁ * m₂`
+  (`Finset.card_image_le`, no coprimality) and the general tau-inequality
+  `card_divisors_mul_le` bounds the product's divisor count (E-081).
+  Composed as a single `le_trans`.
+- **First-try clean** (one build round, 8,476 jobs) — the staged route
+  paid off.
+- U15Layer: **23 public declarations + 2 private unit lemmas**, 0-`sorry`;
+  the audit regenerated (23 public lines: the trio + Classical.choice);
+  the honest count basis: 63 src + 15 nano = **78**.
+- **Status:** complete for this entry.
