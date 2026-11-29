@@ -2638,3 +2638,28 @@ rule. What was found, verified against the committed
   64 audited src names + 15 nano = 79. (The E-083-era statement claimed 66 + 15 = 81; the
   per-file recount reconciles both passes at the tree's actual declaration set.)**
 - **Status:** complete for this entry.
+
+## E-085 - R9 CLOSED: the program's formal validation and close
+**Date:** 2026-11-29.
+- The validation pass (performed independently across two fresh contexts this session):
+  the full-project build clean (8,481 jobs); the U15Layer axiom audit regenerated over the
+  full public surface and byte-consistent with the committed audit (26 lines: 29 theorem
+  lines on the standard trio + the 2 axiom-free defs; no sorryAx, no project axioms); the
+  manifest 168/168; the audit gates Pass: 6 Fail: 0; 0-sorry throughout.
+- The publish state: **19 release tags** (`paper2-v1.7` … `paper2-v1.25`), the latest
+  (v1.25) carrying the research pieces; every release PDF-probed and emailed; the
+  manuscript's version line, the Standing banner, and the count statements all verified
+  in the shipped PDFs.
+- The final counted state: U15Layer **39 theorem/lemma lines + 3 defs, 0-sorry**; the
+  audited-count basis (the per-file name-by-name recount, private lemmas excluded)
+  64 audited src names + 15 nano = **79**; the corrected census chain (E-072) stands;
+  the record self-consistent E-021 … E-085.
+- The program's staged queue: EMPTY. The honest close: the staged research program is
+  CLOSED AS SCOPED — the structural program (the exactness family, the fold corollaries,
+  the tau-inequality, the fail-shape cell model, the deficit's bounds in both directions)
+  is landed as verified theorems and the record honestly documents what holds, what
+  fails, and what stays census. Further research (any universal direction) is beyond
+  this program's scope.
+- **The standing banner, unchanged and final: the Erdős–Straus conjecture is open and
+  is not proved by this program. Computation never closes a universal claim.**
+- **Status:** the program closed.
