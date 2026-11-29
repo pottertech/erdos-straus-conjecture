@@ -52,22 +52,17 @@ these datasets carry no universal claims.
 | Certificate-layer records (to 10^7) | 166,011 | layer4_certificates.jsonl (byte-verified at v1.6, zero failures) |
 | Pigeonhole-conclusive / delicate | 3,177,642 / 16,589 | analysis/collision_v01/full_run.txt (MISMATCH 0) |
 | Mod-5 nonparametric-only rates (E-002) | 4.09% / 1.50%, ratio 2.73x | analysis/mod5_separation_v02/full_run.txt |
-
 | `ErdosStrausConjecture/ResidualPrimes/CollisionReachability.lean` | `e6b127aef7c78504b03fd4aa5e9c1cca4886704195cef796d52f1243c2790741` | 9564 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_collision.txt` | `95583aad2f69fa79131e9e6bb7a4df04675f5241ddac698ad388365cb742cee6` | 733 |
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_r4.log` | `f625222c55621e422d1d682b815232cc97edc5cb1b23430648ff3620129b3208` | 314 |
-
 | `research/residual_primes/analysis/layer_mod5_v03/collision_margin_engine_v03.c` | `1b1befe9ad92b074abaf1b3228dd756fcb7c696c082f735c728a107a73831cf1` | 16213 |
 | `research/residual_primes/analysis/layer_mod5_v03/r3_full_run.txt` | `ed5583954dbd37bc0b92889f47364970c2cc9a2bff2b3b13cfdfeedd6a6eeff9` | 5209 |
 | `research/residual_primes/analysis/layer_mod5_v03/v03_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
-
 | `ErdosStrausConjecture/ResidualPrimes/U11Exact.lean` | `31040ac9919e71b01929a5d20aa49ba0a2291a26d41925843a7ac88daaa18d45` | 3221 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u11.txt` | `15bbea1fd2ed79e444bf75d3a97bb119b70bf4d271769c359057a8cd8f9a09a0` | 169 |
 | `research/residual_primes/analysis/u11_exact_v04/collision_margin_engine_v04.c` | `1c9d060e96d7d0a2944e34d70b27439cc74b98bd675e543f5faa03dbd1d2f8e2` | 19359 |
 | `research/residual_primes/analysis/u11_exact_v04/full_run.txt` | `ddaa23c93f9857cbee084ef1ab8068ecd25c2bdd68176017b11b7b9206c46408` | 5332 |
-
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_u11.log` | `c4333958400fad4545c10bfe794c3d655f79dcc371033eb73dc3ca7d43e9c0a3` | 116 |
-
 | `ErdosStrausConjecture/ResidualPrimes/WindowForm.lean` | `364910f98645cbb4fc41c71169886685bda119e69ca7660198352379eded0f5b` | 3299 |
 | `ErdosStrausConjecture/ResidualPrimes/U3Boundary.lean` | `2957eea51c2d58c6d2e3e9c782316217ca5c855e697fa7d31546170f6f8eb4db` | 9731 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u3.txt` | `9c39fa8b70002c11f7c6856f7e73f1ba367fc17bbac53c2ee195f4dfc4f8f99f` | 497 |
@@ -164,7 +159,7 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u67_class_v040/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
 | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` | `cd714dc2a6dc456f1cafaf8f2206097517168ba190c07364acb18485781d2b4a` | 28673 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `fccd9d09e9539d8d883870a4497889ed52702c52bbec9da260172ec2e84fdae1` | 2286 |
-| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `d27b1c47ba1edbaf2def1785ddd04083b0a58290a8c98cd4f9cb6a001beea452` | 1381 |
+| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `95a0f0a7b19eda067d63b3b9b7aabe20ea34bf227ec6433bc9a657fa2a99bd1b` | 1379 |
 | `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `bd43d7412f988e2ce9c611a3720f7a9e176439a06d13e2a2bb63c134e04f9946` | 1247 |
 | `ErdosStrausConjecture/ResidualPrimes/U11Layer.lean` | `db29e20293a0dde367d1b98e2324ef543733e60f4e837331e6232b6bbb0d5324` | 12770 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u11_layer.txt` | `dcbdf3758a1698d6189723924535482333a19706f314b2f4ac12d9f125d73031` | 582 |
@@ -190,21 +185,15 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u7_span_depth_v011/full_run.txt` | `ed37bdfd136796ddd7852ffa7be80db596cb054f4c11c55edd621d9c2d8ab827` | 17525 |
 | `research/residual_primes/analysis/u7_span_depth_v011/full_run_stderr.txt` | `2fa7c92b7a29bb1ae210d87658c8c950758380897bcda6edde96109d68c5c40f` | 78 |
 | `research/residual_primes/analysis/u7_span_depth_v011/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
-
-
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_window.txt` | `f502a11a8b6bf19cce3e93ce02424a55a081a1c24d14eb6b4878b803491a557a` | 174 |
 | `research/residual_primes/ErdosStrausConjecture_src/WindowForm.lean` | `364910f98645cbb4fc41c71169886685bda119e69ca7660198352379eded0f5b` | 3299 |
-
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u11b.txt` | `ec3393fec0a5fe32698cff05ec7e50007e3fba2c7b2bdc95c74795743d752cbc` | 170 |
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_u11b.log` | `58d3332d9137f4de5c03d6eb40c5302729cf35e582d65630f2517504ab0d2df5` | 116 |
-
 | `research/residual_primes/analysis/u7_g3_probe_v05/collision_margin_engine_v05.c` | `ba259e6499ba6db7bfcfead174e2d2cf759c9f9124415f58eb03e14b6c6e8353` | 23604 |
 | `research/residual_primes/analysis/u7_g3_probe_v05/full_run.txt` | `5b212bb9879995452ec6bf9f3735638e1aafba009dabe19f7f3fd72b8af0125f` | 5618 |
-
 | `research/residual_primes/analysis/delicate_r6_v06/collision_margin_engine_v06.c` | `df6f085531673c22bf1cc5a910bbe597e2b7453e850e339a2a99ce52c30edcfd` | 25135 |
 | `research/residual_primes/analysis/delicate_r6_v06/full_run.txt` | `a3ceb2b287c4d79fae338722186169f632045a6ec0b0f6533af872cbd7207db5` | 6334 |
 | `research/residual_primes/analysis/delicate_r6_v06/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
-
 | `research/residual_primes/analysis/layers_r7_v07/collision_margin_engine_v07.c` | `50b78e5f184eae1622bf03799aba5f8bc3439ca0e66b2883a23f3d28cefea99e` | 29083 |
 | `research/residual_primes/analysis/layers_r7_v07/full_run.txt` | `1952e0dab641a12a295014636bebe050cdcab5e317a53ad05ba4d60f117b35f9` | 9219 |
 | `research/residual_primes/analysis/layers_r7_v07/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |

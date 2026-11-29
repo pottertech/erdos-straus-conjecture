@@ -1,5 +1,28 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-28 — Paper 2 cleanup bundle: the record corrections from the E-081/E-082 review rounds (branch fix/erdos-cleanup-bundle)
+- Data event (per the DATA_MANIFEST closing rule): the U15Layer build
+  log's header sentence corrected: the restored log is the tail of
+  the build command's output, not its complete output (Emily's
+  should-fix on PR #95). Build log:
+  `d27b1c47ba1edbaf2def1785ddd04083b0a58290a8c98cd4f9cb6a001beea452` →
+  `95a0f0a7b19eda067d63b3b9b7aabe20ea34bf227ec6433bc9a657fa2a99bd1b`
+  (header wording only; every output line of the log unchanged).
+  verify_manifest PASS (168 digests).
+- Record corrections (no artifact bytes changed): EXPERIMENT_LOG
+  gains the E-075 and E-076 entries from the PR #89 record, and its
+  E-074 status is corrected to merged via PR #88; DATA_MANIFEST's
+  artifact rows after the cross-reference section join one
+  continuous table (the separating blank lines deleted, every pin
+  unchanged); THEOREM_REGISTRY's E-056 window-mask gloss corrected
+  to the divisor-product count `∏ (e_q + 1)`, and its E-082
+  paragraph gains the chain-total and name-reuse notes;
+  RESEARCH_PLAN's E-071 chain figure corrected to the recount's 75
+  and its count line extended through E-082 to the current 76;
+  MANUSCRIPT's audit enumeration names the three definitions.
+
+---
+
 ## 2026-11-28 — Paper 2 E-082: the fold corollary's final form; audit and build record repaired (branch paper2-residual-primes)
 - `ResidualPrimes.U15Layer` gains `uDset_card_le_fold`, the fold deficit
   corollary with no hypotheses at all (the m-coprimality dropped): the

@@ -2371,10 +2371,10 @@ rule. What was found, verified against the committed
     axiom-free defs — 22 theorem axiom lines (3 on
     `[propext, Quot.sound]`, 19 on the trio), `crtPair` and `crtPair2`
     axiom-free; **no sorryAx, no project axioms**.
-  - `lake_build_u15_layer.log`: regenerated (the exit 0, 8,476 jobs
-    line at the tail; both job lines read Replayed, so the run was a
-    cache replay of previously compiled sources, not a fresh
-    elaboration).
+  - `lake_build_u15_layer.log`: regenerated (the 'Build completed
+    successfully (8476 jobs)' line at the tail; both job lines read
+    Replayed, so the run was a cache replay of previously compiled
+    sources, not a fresh elaboration).
 - **The audited count basis:** 60 audited src theorem names + the 15
   nano theorems = **75** (the recount, per-file and name-by-name, per
   the E-070 correction convention: 60 = 59 at the #87 head + the new
@@ -2382,12 +2382,43 @@ rule. What was found, verified against the committed
   the audit artifacts; the seven modules hold 62 theorems in all, and
   CollisionReachability's isUnit_of_dvd and isUnit_neg_of are not
   among the audited names.
-- **Status:** complete on this branch, pending merge. The #87
-  blocking finding is resolved on this branch: the audit covers the
+- **Status:** complete; merged to main via PR #88 (a178b89). The #87
+  blocking finding is resolved: the audit covers the
   module's full 22-theorem state at main plus the defs. (Numbering
   note: this entry follows E-072 directly; no E-073 entry exists in
   this log.)
 
+
+## E-075 - R8 piece 58: the count reconciliation: the audited count stated as 75 (2026-11-28)
+
+- **What was done:** the audited count restated as **75** on the
+  two-step basis: the E-070 recount (74: 59 audited src theorem
+  names + 15 nano, per-file and name-by-name) plus the E-074 audit
+  extension covering `prod_in_clo4_mod15` (60 audited src theorem
+  names). The manuscript's count statement states the two-step
+  basis explicitly; the previously stated 82 is superseded.
+- **The #87 wording hunks landed with it:** the zero-exclusion
+  sentence corrected (the hypotheses require u₁ ≠ 0 and u₂ ≠ 0, so
+  the coprime pair u₁ = 0, u₂ = 1 lies outside the theorem's
+  scope) and the divisor-product gloss corrected to ∏ (e_q + 1)
+  with the |D(m₁)| · |D(m₂)| expression; the manuscript's remaining
+  2e-window line fixed.
+- **Status:** complete; landed on main via PR #89. (Entry written
+  into this log after the fact, in the 2026-11-28 cleanup, from
+  the PR #89 record: E-075 and E-076 were carried as PR #89's
+  piece numbers, but no log entries were made at the time.)
+
+## E-076 - The E-070 correction entry landed; the crtPair2_injOn_lt binder drop (2026-11-28)
+
+- **What was done:** the E-070 correction entry landed in this
+  log (commit f3c1785, via PR #89). The unused hypotheses `ha0`,
+  `hb0` were dropped from `crtPair2_injOn_lt` (a statement change
+  at U15Layer.lean:268; its call site at :418 updated). The axiom
+  audit and the build log were regenerated over the module's 25
+  declarations (no sorryAx).
+- **Status:** complete; landed on main via PR #89. (Entry written
+  into this log after the fact, in the 2026-11-28 cleanup, from
+  the PR #89 record.)
 
 ## E-077 - R8 piece 59: the u-side strengthening landed (2026-11-28)
 
@@ -2419,8 +2450,11 @@ rule. What was found, verified against the committed
   registry and the manuscript carry the removal explicitly, and the
   audited count is stated for the branch as it stands.
 - **Status:** complete for this entry. (Numbering note: this entry
-  follows E-074 directly; no E-075 or E-076 entry exists in this
-  log, and no R8 piece 58 entry exists.)
+  follows E-074 directly; no E-075 or E-076 entry existed in this
+  log when this entry was written, and no R8 piece 58 entry
+  existed; the E-075 (R8 piece 58) and E-076 entries were added
+  in the 2026-11-28 cleanup, from the PR #89 record, and stand
+  between E-074 and this entry.)
 
 
 ## E-078 - R8 piece 60: the tau-inequality's pointwise lemma (2026-11-28)
@@ -2443,7 +2477,8 @@ rule. What was found, verified against the committed
   the fix pass (commit fb6456c7): 24 lines (22 axiom lines + 2
   axiom-free defs; no sorryAx, no errors).
 - **Status:** complete for this entry. (Numbering note: as at E-077,
-  no E-075 or E-076 entry exists in this log.)
+  no E-075 or E-076 entry existed in this log when this entry
+  was written; both were added in the 2026-11-28 cleanup.)
 
 ## E-081 - R8 piece 61: the tau-inequality landed (2026-11-28)
 
@@ -2476,8 +2511,9 @@ rule. What was found, verified against the committed
   re-pinned for the axiom audit, the build log and the audit script;
   verify_manifest PASS (168 digests).
 - **Status:** complete for this entry. (Numbering note: as at E-077,
-  no E-075 or E-076 entry exists in this log; E-079 and E-080
-  likewise have no entries here.)
+  no E-075 or E-076 entry existed in this log when this entry
+  was written (both added in the 2026-11-28 cleanup); E-079 and
+  E-080 likewise have no entries here.)
 
 ## E-082: THE FOLD COROLLARY'S FINAL FORM (the m-coprimality dropped)
 **Date:** 2026-11-28.

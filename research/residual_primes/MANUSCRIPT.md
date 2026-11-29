@@ -594,7 +594,8 @@ counts and the collision/cell observations stand as stated.
 correction phase; E-081 and E-082).* The U15Layer axiom audit is regener­ated and
 committed as the output of the pinned print script: **26 lines** (24 axiom lines + 2
 axiom-free defs; no `sorryAx`, no project axioms) covering the module's
-theorems plus the `crtPair`/`crtPair2` definitions. The count basis is
+23 theorems plus the three definitions (`crtPair`, `uDset`,
+`crtPair2`), two of them axiom-free. The count basis is
 the per-file name-by-name recount: **76** (61 audited src theorem names +
 the 15 nano theorems — the E-075 statement of 75 superseded when the two
 orbit-closure theorems were removed from the module at E-077, one for

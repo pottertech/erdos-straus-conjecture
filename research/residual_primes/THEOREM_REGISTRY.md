@@ -156,8 +156,8 @@ The fold's pair form (E-056): `crtPair_fold_image15` (the realized
 `(3, 5)`-pairs are exactly the divisor-product's paired-residue image — the
 exact statement of the census algebra **U15ALG mismatch = 0**; trio) and
 `uDset15_card_le_fold` (the deficit corollary: the residues never exceed the
-FULL divisor-product count `∏ (2e + 1)`, the engine's exact window-mask
-number; trio; the calc-count chain). The joint audited set:
+FULL divisor-product count `∏ (e_q + 1)`; trio; the calc-count
+chain). The joint audited set:
 15 + 35 + 5 + 5 + 5 + 3 + 2 + 2 + 2 = 74.
 The general fold-pair (E-057): `crtPair2_fold_image` — the realized
 `(u₁, u₂)`-pairs equal the divisor-product's paired-residue image for ANY
@@ -232,7 +232,15 @@ stands, superseded; its docstring records the relationship. The
 audit is regenerated over the module's 26 audited declarations
 (23 theorems + the three defs; 26 lines: 24 axiom lines + 2
 axiom-free defs; no sorryAx). The audited count is 61 audited src
-theorem names + 15 nano = **76**.
+theorem names + 15 nano = **76**. The running sums in the E-057,
+E-059 and E-067 entries above (76, 78 and 80) are per-entry
+addends from the pre-recount chain: they never subtract the two
+E-077 removals, and the recount in this entry, 76, is the current
+audited total. The name `uDset_card_le_fold` is E-059's, retired
+when the primed form replaced that statement at E-077 and reused
+here for the final form; the E-059 entry above is the record of
+the earlier statement (the u-side zero-exclusions plus the
+m-coprimality).
 
 ## 4. Established in Paper 2 (R8 piece 3, module `ResidualPrimes.U3Boundary`)
 
