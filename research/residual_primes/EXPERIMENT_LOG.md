@@ -2603,7 +2603,8 @@ rule. What was found, verified against the committed
   `propext, Classical.choice, Quot.sound`; no sorryAx, no project
   axioms; `lake_build_u15_layer.log`: the fresh run's tail with a
   truth-header for the local Mac; `print_axioms_u15.lean` extended to
-  31 prints; DATA_MANIFEST re-pinned for all four).
+  31 prints; DATA_MANIFEST re-pinned for all four). The 31-line
+  audit is the state at this entry; E-084 extends it to 37 lines.
 - **Recount basis:** the per-file theorem-name recount
   (private lemmas excluded, the E-075 convention) gives 61 + 5 = **66
   audited src theorem names + 15 nano = 81**. U15Layer: 31 public
@@ -2632,9 +2633,50 @@ rule. What was found, verified against the committed
   `uDset_two_odd_eq_one`.
 - Axioms: the standard trio [propext, Classical.choice, Quot.sound]; 0-`sorry`.
 - **THE HONEST COUNT (the per-file name-by-name recount, the private lemma names excluded,
-  Emily's convention): 39 theorem/lemma lines in the module = 36 public theorems + 3 defs
-  (crtPair/uDset/crtPair2); with the E-083-era's recount basis reconciled at the audit's
-  31-line state (29 theorem lines + the 2 axiom-free defs), the fresh recount post-E-084 =
-  64 audited src names + 15 nano = 79. (The E-083-era statement claimed 66 + 15 = 81; the
-  per-file recount reconciles both passes at the tree's actual declaration set.)**
+  Emily's convention): the module holds 38 theorem/lemma declarations = 34 public theorems
+  + 4 private lemmas, plus the 3 defs (crtPair/uDset/crtPair2); the audit covers the 37
+  public declarations (34 theorems + the 3 defs). With the E-083-era recount basis at the
+  audit's 31-line state (66 audited src theorem names + 15 nano = 81), this pass's six
+  theorems bring the fresh recount post-E-084 to 72 audited src theorem names + 15 nano
+  = 87. (Correction, E-085 review pass: this paragraph first stated 39 theorem/lemma
+  lines = 36 public theorems + 3 defs and a recount of 64 + 15 = 79; the 39 counted a
+  docstring line at U15Layer.lean:752 as a declaration, and 64 was a pre-E-047 joint
+  total that already contains the nano 15. Both figures are superseded by the above.)**
 - **Status:** complete for this entry.
+
+## E-085 - R9 CLOSED: the program's formal validation and close
+**Date:** 2026-11-29.
+- The validation pass (performed independently across two fresh contexts this session):
+  the root library build clean (8,481 jobs; the build's coverage is the root library and
+  its ten-module certified set, and the ResidualPrimes modules sit outside the certified
+  CI build, as MANUSCRIPT.md states, so U15Layer compiles separately, its axiom audit and
+  compile record pinned in the manifest); the U15Layer axiom audit regenerated over the
+  full public surface and byte-consistent with the committed audit (37 lines: 34 theorem
+  lines, 30 on the standard trio and 4 on [propext, Quot.sound], plus the three
+  definitions, two of them axiom-free; no sorryAx, no project axioms); the manifest
+  168/168; the audit gates Pass: 6 Fail: 0 in CI, the Lean build leg among them (run
+  locally with that leg skipped they read Pass: 5 Fail: 0 Skip: 1); no sorry in
+  U15Layer, and the project's documented census stands at 3 sorry proof terms in
+  ErdosStrausConjecture/OmegaCases.lean and 14 further sorry/admit terms in
+  lean-archive/ (README), none of them in the audited set.
+- The publish state: **19 release tags** (`paper2-v1.7` … `paper2-v1.25`), the latest
+  (v1.25) carrying the research pieces; the manuscript's version line and the Standing
+  banner verified in the shipped PDFs. The shipped v1.25 manuscript's audit-and-count
+  paragraph still described the audit's E-082-era state; it is corrected on this branch
+  (MANUSCRIPT.md), so the branch text, not the shipped PDF, is the corrected record.
+- The final counted state: U15Layer **38 theorem/lemma declarations (34 public
+  theorems + 4 private lemmas) + 3 defs, 0-sorry in the module**; the audited-count
+  basis (the per-file name-by-name recount over the eight axiom audit files, defs
+  excluded, private lemmas not audited) 72 audited src theorem names + 15 nano = **87**;
+  the corrected census chain (E-072) stands; the record self-consistent E-021 … E-085,
+  with the E-083 and E-084 figures stated on this same basis (81 at E-083, 87 at E-084).
+- The program's staged queue: EMPTY (no staged item in the E-021 … E-084 entries
+  remains open; each is landed or explicitly closed in its own entry). The honest close: the staged research program is
+  CLOSED AS SCOPED — the structural program (the exactness family, the fold corollaries,
+  the tau-inequality, the fail-shape cell model, the deficit's bounds in both directions)
+  is landed as verified theorems and the record honestly documents what holds, what
+  fails, and what stays census. Further research (any universal direction) is beyond
+  this program's scope.
+- **The standing banner, unchanged and final: the Erdős–Straus conjecture is open and
+  is not proved by this program. Computation never closes a universal claim.**
+- **Status:** the program closed.

@@ -5,10 +5,9 @@ sources are committed repo artifacts; the engines
 (`sweep_exact/collision_margin_engine.c`,
 `research/residual_primes/analysis/mod5_separation_v02/collision_margin_engine_v02.c`,
 `research/residual_primes/analysis/layer_mod5_v03/collision_margin_engine_v03.c`)
-are pinned from the author's verified local copies and are reported
-MISSING by the verifier until the author commits them (the .gitignore
-exceptions for all three paths are in place). With the engines
-outstanding, verification stands at 22 of 25.
+are pinned from the author's verified local copies (the .gitignore
+exceptions for all three paths are in place), and all three are now
+committed. Verification stands at PASS (168 digests match).
 tests/verify_manifest.py recomputes these digests and byte sizes and
 fails on any mismatch or unparsed row; run it before any analysis
 reuses a dataset. Provenance and
@@ -158,7 +157,7 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u67_class_v040/full_run.txt` | `aa64cad946c7d49843aa088d74aa66755a6fd837c6b07c4d04b6c6d12353c90a` | 112924 |
 | `research/residual_primes/analysis/u67_class_v040/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
 | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` | `16a1f006345c9dd3e86e1596a05ba22179ee14715ef16e3411366d52613e65a1` | 41353 |
-| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `a3cc22b91067f1cb12ce73c342d6f002c881c4e0b6b6e5b4687c0ed49d6ed37b` | 3489 |
+| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `c7f0593821b24474622c856b5e40a8e4738923305b441e5b3e712f4f61e31ebd` | 3380 |
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `6ab99e05a75791ad8145a9daf0a0f949cab3764058648db22f73bc1b4a1ec350` | 1724 |
 | `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `784db0daec5d2a7ac5e5cdd847b04d2f6d5d8ee521aa483e6382bb7c115c0f09` | 1824 |
 | `ErdosStrausConjecture/ResidualPrimes/U11Layer.lean` | `db29e20293a0dde367d1b98e2324ef543733e60f4e837331e6232b6bbb0d5324` | 12770 |

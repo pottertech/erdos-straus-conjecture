@@ -280,6 +280,22 @@ name-by-name recount over the per-file audit artifacts, the E-075
 convention; the private lemmas remain excluded and there are no new
 privates in this pass).
 
+E-084: the deficit's positive characterization lands as a
+six-theorem set: the floor `uDset_card_pos`, the divisor-lattice
+monotonicity `uDset_card_mono_dvd`, the M/u-restricted pigeonhole
+`uDset_pigeon_residue_fiber`, the prime-power collapsed count
+`card_divisors_prime_pow`, the witness family
+`uDset_two_three_pow_card`, and the negative determination
+`no_uniform_uDset_pigeon` (a uniform pigeonhole constant is provably
+false), with `card_eq_sum_uDset_fibers` and `uDset_two_odd_eq_one`
+as private support. The audit is regenerated over the module's 37
+audited declarations (34 theorems + the three defs; 37 lines: 35
+axiom lines + 2 axiom-free defs; no sorryAx). The audited count is
+72 audited src theorem names + 15 nano = **87**. The module's full
+declaration census is 38 theorem/lemma declarations (34 public +
+the 4 private lemmas) + the 3 defs; the private lemmas are not
+audited declarations.
+
 ## 4. Established in Paper 2 (R8 piece 3, module `ResidualPrimes.U3Boundary`)
 
 Machine-checked 2026-11-25; compile exit 0 (8477 jobs); axiom census (all
