@@ -2547,3 +2547,94 @@ rule. What was found, verified against the committed
   DATA_MANIFEST re-pinned for all four U15Layer artifacts,
   verify_manifest PASS (168 digests).
 - **Status:** complete for this entry.
+
+
+## E-083 - R8 piece 62: the orbit-window cell model in its census-constrained form (2026-11-29)
+
+- **The research decision, data-first.** The general statement
+  `uDset 15 M = the decode-union of the layer-set rectangle
+  (`uDset 3 M ×ˢ `uDset 5 M)` under `crtPair` is FALSE in general —
+  the designed E-072-note finding, now refuted as a theorem at
+  `M = 2` (`crt_union15_rect_ne_uDset15`: the `(1, 2)`-pair decodes to
+  `7`, not a divisor residue of `2`). Fresh verification replicates
+  (Python, this session, /tmp scratch only): the rectangle fails on
+  3,500 of 8,976 sampled `(H24)`-cohort records
+  (`p prime, p ≡ 1 (mod 4), [7, 2·10^5)`, `M = p·x`, `4·x = p + 15`),
+  while the FOLD-CELL decode-union reproduces `uDset 15 M` exactly on
+  all 8,976 sampled records and on 600 random general `M` pairs. The
+  committed census agreement: the `U15CRT`/`U15CRTDEF` rows
+  (`analysis/u15_crt_v024/full_run.txt` onward) report the rectangle
+  deficit per record over the `[10^7, 10^9)` sweep (deficit `4`
+  uniform over the 333,445 deficit-positive `r15 = 4` records, deficit
+  `1` over the 166,952 `r15 = 13` ones), and `U15ALG mismatch = 0` is
+  the per-record fold-algebra identity. Computation never closes the
+  universal claim; the census rows stand as data.
+- **Landed theorems (U15Layer, 5 new, module first-try clean on the
+  compile round):**
+  - `uDset15_sub_crt_union (M : ℕ)` — the forward containment, general
+    ∀-M: `uDset 15 M ⊆ (Finset.range 15).filter (fun r => crtPair r ∈
+    uDset 3 M ×ˢ uDset 5 M)` (the unconditional half of the cell model).
+  - `crt_union15_rect_ne_uDset15` — the obstacle refutation above.
+  - `uDset15_eq_crt_fold_union (m₁ m₂) (hcop : Coprime m₁ m₂)` — the
+    honest census-constrained form over the FOLD cells:
+    `uDset 15 (m₁ * m₂) = (Finset.range 15).filter (fun r => crtPair r ∈
+    (Nat.divisors m₁ ×ˢ Nat.divisors m₂).image (fun q => ((q.1 * q.2) % 3,
+    (q.1 * q.2) % 5)))` — the residue-level composition of
+    `crtPair_fold_image15` (E-056) with `crtPair_injOn15`.
+  - `u15_coprime_m (p x) (hnp) (hgt) (hx : 4 * x = p + 15)` — the
+    `(H24)` M-domain glue: `Nat.Coprime p x` (via `Nat.add_mod_left`
+    and the `Nat.Prime.dvd_mul` split at `3 * 5`).
+  - `uDset15_eq_crt_fold_union_census (p x) (hnp) (hgt) (hx)` — the
+    instantiation on the census M-domain `M = p · x`.
+- **Per-cell counts (the third candidate form):** stay census. A
+  per-cell Lean statement would restate data, not a theorem; the
+  formalizable per-cell content is the fold-union equality above plus
+  the landed pair-form (`crtPair2_fold_image`), both exact.
+- **Compile rounds:** 5 total (2 scratch-probe rounds: the first
+  caught `Nat.dvd_sub'` renamed — routed instead via
+  `Nat.mod_eq_zero_of_dvd` + `Nat.add_mod_left` +
+  `Nat.dvd_of_mod_eq_zero`, the missing-set-membership form of
+  `Finset.mem_filter.mp`, and the `eq_one_or_self_of_dvd` orientation
+  fix — the second clean; 1 module build round, 8,476 jobs, 89 s,
+  no errors).
+- **Artifacts:** all four U15Layer pins regenerated from the fresh
+  runs (`axiom_audit_u15_layer.txt`: 31 lines — 29 axiom lines + 2
+  axiom-free defs, all theorems on the standard trio
+  `propext, Classical.choice, Quot.sound`; no sorryAx, no project
+  axioms; `lake_build_u15_layer.log`: the fresh run's tail with a
+  truth-header for the local Mac; `print_axioms_u15.lean` extended to
+  31 prints; DATA_MANIFEST re-pinned for all four).
+- **Recount basis:** the per-file theorem-name recount
+  (private lemmas excluded, the E-075 convention) gives 61 + 5 = **66
+  audited src theorem names + 15 nano = 81**. U15Layer: 31 public
+  declarations (28 theorems + the three defs) + the 2 private unit
+  lemmas, 0-`sorry`, and this pass added no privates.
+- **Status:** complete for this entry; the landing stays uncommitted
+  pending the gates (verify_manifest PASS, audit_all Pass: 6 Fail: 0)
+  and the author's review.
+
+## E-084 - R8 piece 63: the deficit's positive characterization (the fold corollary's >=-side)
+**Date:** 2026-11-29.
+- Landed as the six-theorem set (compiled first by the fresh-context pass, 6 rounds): the FLOOR
+  `uDset_card_pos` (0 < uDset u M for M != 0; the only tau-independent floor, SHARP by the
+  counterexample class itself), the divisor-lattice MONOTONICITY `uDset_card_mono_dvd`
+  (composing with the landed upper bound into the sandwich |uDset u m1| <= |uDset u (m1*m2)|
+  <= tau(m1)*tau(m2)), the M/u-RESTRICTED PIGEONHOLE `uDset_pigeon_residue_fiber`
+  (|uDset u M| >= tau(M)/K exactly under the per-residue-class divisor-count bound K = the
+  max mod-u fiber size), the prime-power collapsed count `card_divisors_prime_pow` (tau = k+1),
+  the WITNESS FAMILY `uDset_two_three_pow_card` (card = 1 at u = 2 for M = 3^k; the odd-divisor
+  collapse `uDset_two_odd_eq_one` as the private support), and the NEGATIVE DETERMINATION
+  `no_uniform_uDset_pigeon` (0-sorry): **a uniform pigeonhole constant K is provably FALSE** —
+  the coprime-to-u prime powers (M = p^k, every divisor odd at u = 2) realizeONE residue
+  while tau = k+1 diverges. The research question's negative branch is CLOSED for the record;
+  the positive content lives in the conditional pigeonhole (its antecedent = the regime where
+  the census's realized ratios stay positive). Privates: `card_eq_sum_uDset_fibers`,
+  `uDset_two_odd_eq_one`.
+- Axioms: the standard trio [propext, Classical.choice, Quot.sound]; 0-`sorry`.
+- **THE HONEST COUNT (the per-file name-by-name recount, the private lemma names excluded,
+  Emily's convention): 39 theorem/lemma lines in the module = 36 public theorems + 3 defs
+  (crtPair/uDset/crtPair2); with the E-083-era's recount basis reconciled at the audit's
+  31-line state (29 theorem lines + the 2 axiom-free defs), the fresh recount post-E-084 =
+  64 audited src names + 15 nano = 79. (The E-083-era statement claimed 66 + 15 = 81; the
+  per-file recount reconciles both passes at the tree's actual declaration set.)**
+- **Status:** complete for this entry.
