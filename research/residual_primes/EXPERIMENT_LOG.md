@@ -2658,17 +2658,18 @@ rule. What was found, verified against the committed
   full public surface and byte-consistent with the committed audit (37 lines: 34 theorem
   lines, 30 on the standard trio and 4 on [propext, Quot.sound], plus the three
   definitions, two of them axiom-free; no sorryAx, no project axioms); the manifest
-  168/168; the audit gates as the workflow runs them (repo-audit Pass: 5
+  170/170; the audit gates as the workflow runs them (repo-audit Pass: 5
   Fail: 0 Skip: 1, the Lean build leg skipped in that job, and the separate
   lean-build job green at 8,481 jobs; six gates green in total); no sorry in
   U15Layer, and the project's documented census stands at 3 sorry proof terms in
   ErdosStrausConjecture/OmegaCases.lean and 14 further sorry/admit terms in
   lean-archive/ (README), none of them in the audited set.
-- The publish state: **19 release tags** (`paper2-v1.7` … `paper2-v1.25`), the latest
-  (v1.25) carrying the research pieces; the manuscript's version line and the Standing
-  banner stand as shipped at the v1.25 tag. The shipped v1.25 manuscript's audit-and-count
-  paragraph still described the audit's E-082-era state; it is corrected on this branch
-  (MANUSCRIPT.md), so the branch text, not the shipped PDF, is the corrected record.
+- The publish state: **20 release tags** (`paper2-v1.7` … `paper2-v1.25.1`), the latest
+  (v1.25.1) carrying the research pieces; the manuscript's version line and the Standing
+  banner stand as shipped at the v1.25.1 tag. The shipped v1.25 manuscript's audit-and-count
+  paragraph still described the audit's E-082-era state; it is corrected in the
+  tree by PR #100 (E-086) (MANUSCRIPT.md), so the branch text, not the tagged
+  v1.25 text, is the corrected record.
 - The final counted state: U15Layer **38 theorem/lemma declarations (34 public
   theorems + 4 private lemmas) + 3 defs, 0-sorry in the module**; the audited-count
   basis (the per-file name-by-name recount over the eight axiom audit files, defs
