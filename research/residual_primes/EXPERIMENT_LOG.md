@@ -2667,8 +2667,17 @@ rule. What was found, verified against the committed
 - The publish state: **19 release tags** (`paper2-v1.7` … `paper2-v1.25`), the latest
   (v1.25) carrying the research pieces; the manuscript's version line and the Standing
   banner stand as shipped at the v1.25 tag. The shipped v1.25 manuscript's audit-and-count
-  paragraph still described the audit's E-082-era state; it is corrected on this branch
-  (MANUSCRIPT.md), so the branch text, not the shipped PDF, is the corrected record.
+  paragraph still described the audit's E-082-era state. That paragraph was corrected at
+  `6fbc63b` and merged to main as PR #99; the version line `v1.25` to `v1.25.1` was
+  written at `f26b7cd`, the v1.25.1 release commit, and PR #100's only change to
+  MANUSCRIPT.md was to append "at head 29587bea" to that version line. The manuscript
+  as tagged at `paper2-v1.25.1` carries the corrected paragraph, so the published
+  v1.25.1 manuscript is the corrected record, not a stale one.
+- **Later state (2026-11-29):** the figures above are this pass's own, as written.
+  Since then the manifest has grown to 170/170 (the two extra pins, the fresh-run
+  artifact and the statement check, arrived with PR #100 at `de7b9ff`), and the
+  release tags stand at 20 through `paper2-v1.25.1`, tagged at `f26b7cd` on
+  2026-11-29.
 - The final counted state: U15Layer **38 theorem/lemma declarations (34 public
   theorems + 4 private lemmas) + 3 defs, 0-sorry in the module**; the audited-count
   basis (the per-file name-by-name recount over the eight axiom audit files, defs
@@ -2721,8 +2730,9 @@ rule. What was found, verified against the committed
   `bd7642e2…`, the corrected statement) and its output is now committed
   beside the audit as
   `ErdosStrausConjecture_src/u15_layer_audit_fresh_run.txt`, pinned in
-  DATA_MANIFEST and byte-identical to the committed audit (sha256
-  `c7f05938…`, 3,380 B). (ii) The build record
+  DATA_MANIFEST (sha256 `e0d4cdcc…`, 3,591 B: a three-line header and an
+  exit-code trailer around the run output; the 37 audit lines below the
+  header are byte-identical to the committed audit). (ii) The build record
   `ErdosStrausConjecture_src/lake_build_u15_layer.log` is re-pinned
   from the repair session's fresh `lake build
   ErdosStrausConjecture.ResidualPrimes.U15Layer` run (exit 0, 8,476

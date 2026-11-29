@@ -60,9 +60,24 @@ elif command -v lake &> /dev/null; then
     tail -5 "$BUILD_LOG"
     rm -f "$BUILD_LOG"
     if [ "$BUILD_RC" -eq 0 ]; then
-        LEAN_STATUS="PASS"
-        pass
-        echo "Lean build: PASS ✅"
+        # Statement-shape pin (E-086): check_u15_statement.lean ascribes the
+        # corrected shape of ResidualPrimes.no_uniform_uDset_pigeon; the
+        # E-084 quantifier form fails to elaborate against it. The
+        # ResidualPrimes modules sit outside the root build, so build the
+        # module first, then run the check. A failure here fails this leg.
+        U15_CHECK="research/residual_primes/ErdosStrausConjecture_src/check_u15_statement.lean"
+        lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > /dev/null 2>&1
+        U15_BUILD_RC=$?
+        if [ "$U15_BUILD_RC" -eq 0 ] && lake env lean "$U15_CHECK" > /dev/null 2>&1; then
+            LEAN_STATUS="PASS"
+            pass
+            echo "Lean build: PASS ✅"
+            echo "U15 statement-shape check: PASS ✅"
+        else
+            LEAN_STATUS="FAIL"
+            fail
+            echo "Lean build: FAIL ❌ (U15 statement-shape check failed: $U15_CHECK)"
+        fi
     else
         LEAN_STATUS="FAIL"
         fail
