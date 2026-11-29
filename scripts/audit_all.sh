@@ -66,9 +66,18 @@ elif command -v lake &> /dev/null; then
         # ResidualPrimes modules sit outside the root build, so build the
         # module first, then run the check. A failure here fails this leg.
         U15_CHECK="research/residual_primes/ErdosStrausConjecture_src/check_u15_statement.lean"
-        lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > /dev/null 2>&1
+        # Capture the U15 commands' output instead of discarding it
+        # (PR #102 review should-fix): a failure must be diagnosable
+        # from the audit log, the way the CI statement-pin step is.
+        U15_LOG=$(mktemp)
+        lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > "$U15_LOG" 2>&1
         U15_BUILD_RC=$?
-        if [ "$U15_BUILD_RC" -eq 0 ] && lake env lean "$U15_CHECK" > /dev/null 2>&1; then
+        U15_CHECK_RC=0
+        if [ "$U15_BUILD_RC" -eq 0 ]; then
+            lake env lean "$U15_CHECK" > "$U15_LOG" 2>&1
+            U15_CHECK_RC=$?
+        fi
+        if [ "$U15_BUILD_RC" -eq 0 ] && [ "$U15_CHECK_RC" -eq 0 ]; then
             LEAN_STATUS="PASS"
             pass
             echo "Lean build: PASS ✅"
@@ -76,8 +85,16 @@ elif command -v lake &> /dev/null; then
         else
             LEAN_STATUS="FAIL"
             fail
-            echo "Lean build: FAIL ❌ (U15 statement-shape check failed: $U15_CHECK)"
+            if [ "$U15_BUILD_RC" -ne 0 ]; then
+                echo "Lean build: FAIL ❌ (U15 module build failed: ErdosStrausConjecture.ResidualPrimes.U15Layer)"
+            else
+                echo "Lean build: FAIL ❌ (U15 statement-shape check failed: $U15_CHECK)"
+            fi
+            echo "--- U15 failure output ---"
+            cat "$U15_LOG"
+            echo "--- end U15 failure output ---"
         fi
+        rm -f "$U15_LOG"
     else
         LEAN_STATUS="FAIL"
         fail
