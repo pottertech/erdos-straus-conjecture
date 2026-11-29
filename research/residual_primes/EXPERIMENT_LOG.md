@@ -2610,9 +2610,13 @@ rule. What was found, verified against the committed
   audited src theorem names + 15 nano = 81**. U15Layer: 31 public
   declarations (28 theorems + the three defs) + the 2 private unit
   lemmas, 0-`sorry`, and this pass added no privates.
-- **Status:** complete for this entry; the landing stays uncommitted
-  pending the gates (verify_manifest PASS, audit_all Pass: 6 Fail: 0)
-  and the author's review.
+- **Status:** complete for this entry; landed and committed (the five
+  theorems are in U15Layer.lean and the audit is committed and pinned;
+  verify_manifest PASS; the gates as the workflow runs them: repo-audit
+  Pass: 5 Fail: 0 Skip: 1 with the Lean build leg skipped in that job,
+  and the separate lean-build job green). (Corrected in the E-085
+  review pass: this line first read "the landing stays uncommitted
+  pending the gates", which the landed state contradicts.)
 
 ## E-084 - R8 piece 63: the deficit's positive characterization (the fold corollary's >=-side)
 **Date:** 2026-11-29.
@@ -2654,14 +2658,15 @@ rule. What was found, verified against the committed
   full public surface and byte-consistent with the committed audit (37 lines: 34 theorem
   lines, 30 on the standard trio and 4 on [propext, Quot.sound], plus the three
   definitions, two of them axiom-free; no sorryAx, no project axioms); the manifest
-  168/168; the audit gates Pass: 6 Fail: 0 in CI, the Lean build leg among them (run
-  locally with that leg skipped they read Pass: 5 Fail: 0 Skip: 1); no sorry in
+  168/168; the audit gates as the workflow runs them (repo-audit Pass: 5
+  Fail: 0 Skip: 1, the Lean build leg skipped in that job, and the separate
+  lean-build job green at 8,481 jobs; six gates green in total); no sorry in
   U15Layer, and the project's documented census stands at 3 sorry proof terms in
   ErdosStrausConjecture/OmegaCases.lean and 14 further sorry/admit terms in
   lean-archive/ (README), none of them in the audited set.
 - The publish state: **19 release tags** (`paper2-v1.7` … `paper2-v1.25`), the latest
   (v1.25) carrying the research pieces; the manuscript's version line and the Standing
-  banner verified in the shipped PDFs. The shipped v1.25 manuscript's audit-and-count
+  banner stand as shipped at the v1.25 tag. The shipped v1.25 manuscript's audit-and-count
   paragraph still described the audit's E-082-era state; it is corrected on this branch
   (MANUSCRIPT.md), so the branch text, not the shipped PDF, is the corrected record.
 - The final counted state: U15Layer **38 theorem/lemma declarations (34 public
