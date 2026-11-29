@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.24 (2026-11-28: the tau-inequality E-081 and the fold corollary's final form E-082 incorporated on top of v1.23 as released at the `paper2-v1.23` tag — the corrected audit, the count 76, the u-hypothesis drop, the tau pointwise lemma, the tau-inequality, the m-coprimality drop)
+**Version:** v1.24 (2026-11-28: the tau-inequality E-081 and the fold corollary's final form E-082 incorporated on top of v1.23 as released at the `paper2-v1.23` tag — the corrected audit, the count 76, the u-hypothesis drop, the tau pointwise lemma, the tau-inequality, the m-coprimality drop; tagged in this state)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
