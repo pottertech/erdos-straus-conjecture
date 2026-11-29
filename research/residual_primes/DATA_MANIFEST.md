@@ -157,10 +157,10 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u67_class_v040/collision_margin_engine_v040.c` | `d25aa246bb194c75b9fd9f62506beb012d470766bc2b27a293a8c841792078ab` | 140462 |
 | `research/residual_primes/analysis/u67_class_v040/full_run.txt` | `aa64cad946c7d49843aa088d74aa66755a6fd837c6b07c4d04b6c6d12353c90a` | 112924 |
 | `research/residual_primes/analysis/u67_class_v040/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
-| `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` | `cd714dc2a6dc456f1cafaf8f2206097517168ba190c07364acb18485781d2b4a` | 28673 |
-| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `fccd9d09e9539d8d883870a4497889ed52702c52bbec9da260172ec2e84fdae1` | 2286 |
-| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `95a0f0a7b19eda067d63b3b9b7aabe20ea34bf227ec6433bc9a657fa2a99bd1b` | 1379 |
-| `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `bd43d7412f988e2ce9c611a3720f7a9e176439a06d13e2a2bb63c134e04f9946` | 1247 |
+| `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` | `16a1f006345c9dd3e86e1596a05ba22179ee14715ef16e3411366d52613e65a1` | 41353 |
+| `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u15_layer.txt` | `a3cc22b91067f1cb12ce73c342d6f002c881c4e0b6b6e5b4687c0ed49d6ed37b` | 3489 |
+| `research/residual_primes/ErdosStrausConjecture_src/lake_build_u15_layer.log` | `6ab99e05a75791ad8145a9daf0a0f949cab3764058648db22f73bc1b4a1ec350` | 1724 |
+| `research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean` | `784db0daec5d2a7ac5e5cdd847b04d2f6d5d8ee521aa483e6382bb7c115c0f09` | 1824 |
 | `ErdosStrausConjecture/ResidualPrimes/U11Layer.lean` | `db29e20293a0dde367d1b98e2324ef543733e60f4e837331e6232b6bbb0d5324` | 12770 |
 | `research/residual_primes/ErdosStrausConjecture_src/axiom_audit_u11_layer.txt` | `dcbdf3758a1698d6189723924535482333a19706f314b2f4ac12d9f125d73031` | 582 |
 | `research/residual_primes/ErdosStrausConjecture_src/lake_build_u11_layer.log` | `52373301989a17e7e601e7027292d64711adfc5aa5eeeef89a442b582361026a` | 42 |

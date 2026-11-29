@@ -25,3 +25,14 @@ import ErdosStrausConjecture.ResidualPrimes.U15Layer
 #print axioms ResidualPrimes.count_add_le_count_mul
 #print axioms ResidualPrimes.card_divisors_mul_le
 #print axioms ResidualPrimes.uDset_card_le_fold
+#print axioms ResidualPrimes.uDset15_sub_crt_union
+#print axioms ResidualPrimes.crt_union15_rect_ne_uDset15
+#print axioms ResidualPrimes.uDset15_eq_crt_fold_union
+#print axioms ResidualPrimes.u15_coprime_m
+#print axioms ResidualPrimes.uDset15_eq_crt_fold_union_census
+#print axioms ResidualPrimes.uDset_card_pos
+#print axioms ResidualPrimes.uDset_card_mono_dvd
+#print axioms ResidualPrimes.uDset_pigeon_residue_fiber
+#print axioms ResidualPrimes.card_divisors_prime_pow
+#print axioms ResidualPrimes.uDset_two_three_pow_card
+#print axioms ResidualPrimes.no_uniform_uDset_pigeon
