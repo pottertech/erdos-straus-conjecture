@@ -2686,10 +2686,10 @@ rule. What was found, verified against the committed
 - **The fresh-run byte-identity, now CONFIRMED.** The review's remaining open item (the
   audit-regeneration claim whose fresh run had no recorded output) is settled by this
   session's run: `lake env lean research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean`
-  executed at the current head, output recorded in `/tmp/ax_fresh_run.txt`, yields **37 lines
+  executed at head `29587bea`, output recorded in `/tmp/ax_fresh_run.txt` (not committed), yields **37 lines
   in exact ordered sequence-identity with the committed
   `axiom_audit_u15_layer.txt`** (`sorted-set identity = True`, `ordered identity = True`),
-  and **zero duplicate lines** the fresh run. The review's structural check (the 37 lines =
+  and **zero duplicate lines in** the fresh run. The review's structural check (the 37 lines =
   the script's 37 prints, same names, same order, sha256 `c7f05938…`/3,380 B as re-pinned)
   stands, and the byte-identity against a fresh run is now established rather than pending.
 - **The quantifier corrected on `no_uniform_uDset_pigeon`** (the review's high finding): the
@@ -2699,7 +2699,7 @@ rule. What was found, verified against the committed
   K * (uDset 2 M).card`: **every** constant K is refuted by the witness family, at
   `M = 3^(K+1)` (the divisor count `K + 2` via `card_divisors_prime_pow`; the single
   residue via `uDset_two_three_pow_card`), so `τ(M) ≤ K * (uDset 2 M).card` fails for each
-  K. Compiled clean in one round (8,476 jobs); the axiom trio
+  K. Compiled clean in one round (`lake build ErdosStrausConjecture.ResidualPrimes.U15Layer`, 8,476 jobs); the axiom trio
   [propext, Classical.choice, Quot.sound] unchanged; 0-`sorry`.
 - **The count reconciliation, confirmed at the fresh recount:** the nano log
   (`verification_nano/axiom_audit.log`) holds exactly **15 unique theorem names** (the
@@ -2708,3 +2708,23 @@ rule. What was found, verified against the committed
   72 audited src theorem names + the 3 defs — so the count basis **72 + 15 = 87**
   (the E-084/E-085 corrected figures stand; the review's recount is reproduced).
 - **Status:** complete for this entry.
+- **Review repair (PR #100 re-review, 2026-11-29):** three corrections
+  to this entry and its artifacts. (i) The fresh run above was made at
+  head `29587bea`, not at the head first written here, and its `/tmp`
+  output was not committed; the regeneration was re-run in the repair
+  session against the same module bytes (`U15Layer.lean` sha256
+  `bd7642e2…`, the corrected statement) and its output is now committed
+  beside the audit as
+  `ErdosStrausConjecture_src/u15_layer_audit_fresh_run.txt`, pinned in
+  DATA_MANIFEST and byte-identical to the committed audit (sha256
+  `c7f05938…`, 3,380 B). (ii) The build record
+  `ErdosStrausConjecture_src/lake_build_u15_layer.log` is re-pinned
+  from the repair session's fresh `lake build
+  ErdosStrausConjecture.ResidualPrimes.U15Layer` run (exit 0, 8,476
+  jobs, the module itself compiling in that run), replacing the tail
+  that predated the quantifier correction and was byte-identical for
+  the old and corrected statements. (iii) A statement-shape pin stands
+  at `ErdosStrausConjecture_src/check_u15_statement.lean`: its
+  `#check` ascription of the corrected statement fails to elaborate
+  if the theorem's shape changes; the repair session verified it
+  passes on the corrected statement and fails on the E-084 form.

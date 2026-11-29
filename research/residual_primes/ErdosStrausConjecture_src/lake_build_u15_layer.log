@@ -1,4 +1,4 @@
-# Build record: lake build ErdosStrausConjecture.ResidualPrimes.U15Layer, toolchain leanprover/lean4:v4.30.0, run 2026-11-29 on the local Mac (Skips-MacBook-Air.local). The output below is the tail of that command's output: the dependency jobs were already built and replay from the project build cache, and the one job that compiles is U15Layer itself.
+# Build record: lake build ErdosStrausConjecture.ResidualPrimes.U15Layer, toolchain leanprover/lean4:v4.30.0, run 2026-11-29 in the PR #100 review-repair session (Atlas's VM). The module source built is ErdosStrausConjecture/ResidualPrimes/U15Layer.lean at sha256 bd7642e2f60d5f786512ecf5957443cce6ea158a8bbdfca5590159515fe4ff3b (the corrected no_uniform_uDset_pigeon statement), the same bytes as at PR #100 head f26b7cd0 and at the repaired head. The output below is the tail of that command's output: the dependency jobs were already built and replay from the project build cache, and the one job that compiles is U15Layer itself.
 ⚠ [8475/8476] Replayed ErdosStrausConjecture.ResidualPrimes.U11Layer
 warning: ErdosStrausConjecture/ResidualPrimes/U11Layer.lean:45:47: unused variable `hx0`
 
@@ -15,9 +15,5 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: ErdosStrausConjecture/ResidualPrimes/U11Layer.lean:85:52: unused variable `hnp`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [8476/8476] Built ErdosStrausConjecture.ResidualPrimes.U15Layer (89s)
-Build completed successfully (8476 jobs).
-
-| Build record: lake build ErdosStrausConjecture.ResidualPrimes.U15Layer, toolchain leanprover/lean4:v4.30.0, run 2026-11-28 on the local Mac (the deficit >= side session). Tail: `grep -c "^error"` = 0, exit 0.
-✔ [8476/8476] Built ErdosStrausConjecture.ResidualPrimes.U15Layer (92s)
+✔ [8476/8476] Built ErdosStrausConjecture.ResidualPrimes.U15Layer (1562s)
 Build completed successfully (8476 jobs).

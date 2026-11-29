@@ -1,5 +1,22 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-29 — Paper 2 v1.25.1 review repair (PR #100 re-review, branch paper2-residual-primes)
+- Data events (per the DATA_MANIFEST closing rule): the U15Layer
+  build log re-pinned from a fresh `lake build
+  ErdosStrausConjecture.ResidualPrimes.U15Layer` run on the corrected
+  module (`U15Layer.lean` sha256 `bd7642e2…`, unchanged): log
+  `6ab99e05…` → `7f7996e2…` (1724 → 1678 bytes). Two artifacts added
+  and pinned: the fresh axiom-audit regeneration output
+  `ErdosStrausConjecture_src/u15_layer_audit_fresh_run.txt`
+  (byte-identical to the committed audit, `c7f05938…`, 3380 bytes)
+  and the statement-shape check
+  `ErdosStrausConjecture_src/check_u15_statement.lean` (`4e70b403…`,
+  797 bytes). verify_manifest PASS (170 digests).
+- Record corrections: EXPERIMENT_LOG E-086 (the fresh run's head
+  named as `29587bea` and its /tmp output marked not committed; the
+  8,476-job figure given its command; a missing word restored) and
+  MANUSCRIPT's version line (the run's head named there too).
+
 ## 2026-11-29 — Paper 2 close-out record corrections (PR #99 review pass, branch paper2-residual-primes)
 - Data event (per the DATA_MANIFEST closing rule): the U15Layer axiom
   audit carried a duplicated line (the census line for
