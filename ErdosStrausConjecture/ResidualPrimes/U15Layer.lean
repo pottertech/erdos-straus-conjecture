@@ -831,23 +831,27 @@ theorem uDset_two_three_pow_card (k : ℕ) : (uDset 2 (3 ^ k)).card = 1 := by
     Finset.card_singleton]
 
 /-- **No uniform pigeonhole constant (the honest negative characterization
-of the >= side).** The sought form
-`(uDset u M).card ≥ (Nat.divisors M).card / K` with a universal natural
-constant `K` is FALSE already at the fixed layer `u = 2`: the witness
-pair (`uDset_two_three_pow_card`: one residue realized; the divisor
-count `k + 1` from `card_divisors_prime_pow`) refutes the instance
-`τ(M) ≤ K * (uDset 2 M).card` at `M = 3`, `K = 1`, and the witness family
-covers every `k`. Hence the constant-`K` lower bound exists only in the
-conditional form `uDset_pigeon_residue_fiber` (the per-residue-class
-divisor-count bound), never as a universal constant. Proof-level
-statement (tactics only, no computational witness), independent of the
-Erdős–Straus conjecture: the negative branch of the research question,
-closed for the record. -/
+of the >= side; the quantifier corrected per the v1.25 review).** The
+sought form `(uDset u M).card ≥ (Nat.divisors M).card / K` with a
+universal natural constant `K` is FALSE already at the fixed layer
+`u = 2`: **every** constant `K` is refuted by the witness family — at
+`M = 3^(K+1)` the divisor count is `K + 2` (`card_divisors_prime_pow`)
+while `uDset 2 (3^(K+1))` realizes exactly one residue
+(`uDset_two_three_pow_card`), so `τ(M) ≤ K * (uDset 2 M).card` fails for
+each `K`. (The earlier E-084 statement `¬ ∀ K M, …` refuted only the
+single instance `K = 1` — a quantifier-scope slip caught in the v1.25
+review; this statement is the correct one.) Hence the constant-`K`
+lower bound exists only in the conditional form
+`uDset_pigeon_residue_fiber` (the per-residue-class divisor-count
+bound), never as a universal constant. The negative branch of the
+research question, closed for the record; independent of the
+Erdős–Straus conjecture. -/
 theorem no_uniform_uDset_pigeon :
-    ¬ ∀ (K M : ℕ), (Nat.divisors M).card ≤ K * (uDset 2 M).card := by
-  intro h
-  have hw : (Nat.divisors (3 ^ 1)).card ≤ 1 * (uDset 2 (3 ^ 1)).card := h 1 (3 ^ 1)
-  rw [card_divisors_prime_pow 3 (by decide) 1, uDset_two_three_pow_card,
+    ∀ (K : ℕ), ¬ ∀ (M : ℕ), (Nat.divisors M).card ≤ K * (uDset 2 M).card := by
+  intro K h
+  have hw : (Nat.divisors (3 ^ (K + 1))).card ≤
+      K * (uDset 2 (3 ^ (K + 1))).card := h (3 ^ (K + 1))
+  rw [card_divisors_prime_pow 3 (by decide) (K + 1), uDset_two_three_pow_card,
     Nat.mul_one] at hw
   omega
 
