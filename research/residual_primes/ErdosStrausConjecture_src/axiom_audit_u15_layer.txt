@@ -29,7 +29,6 @@
 'ResidualPrimes.uDset15_eq_crt_fold_union' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.u15_coprime_m' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.uDset15_eq_crt_fold_union_census' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ResidualPrimes.uDset15_eq_crt_fold_union_census' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.uDset_card_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.uDset_card_mono_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.uDset_pigeon_residue_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]

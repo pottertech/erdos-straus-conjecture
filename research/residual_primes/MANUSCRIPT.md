@@ -506,7 +506,7 @@ same change that strengthened the fold corollary; they are not part of
 the module state the audited count below reflects. Each was a
 product-closure statement about a positive integer whose prime divisors
 lie in the named residue set. The Lean joint audited set
-stands at **76**, 0-`sorry` (recounted name by name at the E-070
+stands at **87**, 0-`sorry` (recounted name by name at the E-070
 correction, PR #85/#87 — which regenerated the U15Layer axiom audit in
 full, finding 74 against the previously stated 82; the E-074 extension of
 the audit to all 25 declarations — including the fail-shape cell fact
@@ -518,7 +518,11 @@ adding one, and the two orbit closures' removal taking away two;
 E-081's tau-inequality `card_divisors_mul_le` adds one, restoring
 75: 60 audited src theorem names + the 15 nano theorems; E-082's
 fold corollary in its final form, `uDset_card_le_fold`, adds one,
-to 76: 61 audited src theorem names + the 15 nano theorems). The ResidualPrimes modules sit outside the
+to 76: 61 audited src theorem names + the 15 nano theorems;
+E-083's census-constrained cell model adds five, to 81: 66 audited
+src theorem names + the 15 nano theorems; E-084's deficit
+characterization adds six, to 87: 72 audited src theorem names +
+the 15 nano theorems). The ResidualPrimes modules sit outside the
 certified CI build (the root library and its ten-module certified set);
 U15Layer compiles separately, and its axiom audit and compile record are
 pinned in the manifest. The general exactness family is complete: the fold
@@ -591,18 +595,21 @@ untouched; computation never closes a universal claim). The per-layer span
 counts and the collision/cell observations stand as stated.
 
 *The audit, the count, and the strengthening (E-070/E-074–E-078, per the
-correction phase; E-081 and E-082).* The U15Layer axiom audit is regener­ated and
-committed as the output of the pinned print script: **26 lines** (24 axiom lines + 2
+correction phase; E-081 and E-082; the research pieces E-083 and
+E-084).* The U15Layer axiom audit is regenerated and
+committed as the output of the pinned print script: **37 lines** (35 axiom lines + 2
 axiom-free defs; no `sorryAx`, no project axioms) covering the module's
-23 theorems plus the three definitions (`crtPair`, `uDset`,
+34 theorems plus the three definitions (`crtPair`, `uDset`,
 `crtPair2`), two of them axiom-free. The count basis is
-the per-file name-by-name recount: **76** (61 audited src theorem names +
+the per-file name-by-name recount: **87** (72 audited src theorem names +
 the 15 nano theorems — the E-075 statement of 75 superseded when the two
 orbit-closure theorems were removed from the module at E-077, one for
 one against the fold corollary's restatement and the tau pointwise
 lemma; the count restored at E-081 by the tau-inequality
-`card_divisors_mul_le`, and the fold corollary's final form
-`uDset_card_le_fold` adding one at E-082). The strengthening program's first pieces: the fold deficit
+`card_divisors_mul_le`, the fold corollary's final form
+`uDset_card_le_fold` adding one at E-082, the census-constrained
+cell model adding five at E-083, and the deficit's positive
+characterization adding six at E-084). The strengthening program's first pieces: the fold deficit
 corollary in its strengthened form `uDset_card_le_fold'` (only the
 m-coprimality remains; the u-side hypotheses dropped — the image bound
 plus the toolchain divisor-count equality

@@ -1,5 +1,28 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-29 — Paper 2 close-out record corrections (PR #99 review pass, branch paper2-residual-primes)
+- Data event (per the DATA_MANIFEST closing rule): the U15Layer axiom
+  audit carried a duplicated line (the census line for
+  `uDset15_eq_crt_fold_union_census` printed twice: 38 lines against
+  the print script's 37 prints). The duplicate is removed; the audit
+  now stands at the script's 37 lines in print order. Audit:
+  `a3cc22b91067f1cb12ce73c342d6f002c881c4e0b6b6e5b4687c0ed49d6ed37b` →
+  `c7f0593821b24474622c856b5e40a8e4738923305b441e5b3e712f4f61e31ebd`
+  (3489 → 3380 bytes). verify_manifest PASS (168 digests).
+- Record corrections (no other artifact bytes changed): EXPERIMENT_LOG
+  E-085's validation, publish, and counted-state statements corrected
+  (the certified-build exclusion named beside the build's coverage;
+  the sorry claim scoped to U15Layer with the project's documented
+  census stated; the audit at 37 lines; the count unified at
+  87 = 72 audited src theorem names + 15 nano); E-084's count
+  paragraph corrected on the same basis and E-083's audit figure
+  framed as that entry's state; MANUSCRIPT's two count passages and
+  its audit paragraph brought to 87 and 37 lines; THEOREM_REGISTRY
+  gains the E-084 paragraph, bringing its chain to 87;
+  RESEARCH_PLAN's count line extended through E-085 and its R9 row
+  corrected; DATA_MANIFEST's introduction updated to the verifier's
+  standing PASS.
+
 ## 2026-11-28 — Paper 2 cleanup bundle: the record corrections from the E-081/E-082 review rounds (branch fix/erdos-cleanup-bundle)
 - Data event (per the DATA_MANIFEST closing rule): the U15Layer build
   log's header sentence corrected: the restored log is the tail of
