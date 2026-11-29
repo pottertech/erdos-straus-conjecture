@@ -1,3 +1,6 @@
+command: lake env lean research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean
+date -u: 2026-11-29T19:04:20Z
+head: 44cc7e19eebdd157bc14fa4ccb6cde94384f71f7 (main, merge of PR #100)
 'ResidualPrimes.u15_x_mod3_of_dvd' depends on axioms: [propext, Quot.sound]
 'ResidualPrimes.u15_x_mod5_of_dvd' depends on axioms: [propext, Quot.sound]
 'ResidualPrimes.u15_x_residue' depends on axioms: [propext, Quot.sound]
@@ -35,3 +38,4 @@
 'ResidualPrimes.card_divisors_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.uDset_two_three_pow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResidualPrimes.no_uniform_uDset_pigeon' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code: 0

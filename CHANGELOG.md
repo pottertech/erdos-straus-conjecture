@@ -1,5 +1,26 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-29 — Paper 2 v1.25.1 re-review follow-up (PR #100 items at de7b9ff6, branch fix/pr100-de7b-rereview-items)
+- Data events (per the DATA_MANIFEST closing rule): the U15Layer
+  build log re-pinned from a re-run of `lake build
+  ErdosStrausConjecture.ResidualPrimes.U15Layer` on main `44cc7e19`
+  (the merge of PR #100; module `U15Layer.lean` sha256 `bd7642e2…`,
+  unchanged): the log now opens with the run-produced capture lines
+  (command, `date -u`, head, module sha256, toolchain) above the
+  output tail, log `7f7996e2…` → `540b19de…` (1678 → 1481 bytes).
+  The fresh axiom-audit regeneration was re-run (`lake env lean
+  research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean`,
+  exit 0) and its artifact now carries the captured command line and
+  `date -u` timestamp above the 37 audit lines, which are unchanged:
+  `c7f05938…` → `e0d4cdcc…` (3380 → 3591 bytes). verify_manifest
+  PASS (170 digests).
+- Record corrections: DATA_MANIFEST's introduction brought to the
+  verifier's standing PASS (170 digests, was 168);
+  `scripts/audit_all.sh`'s Lean branch now builds the U15Layer
+  module and runs the `check_u15_statement.lean` statement-shape
+  pin as a gate (the `SKIP_LEAN_BUILD` path and the summary format
+  are unchanged).
+
 ## 2026-11-29 — Paper 2 close-out record corrections, second pass (PR #99 re-review follow-up, branch fix/paper2-record-corrections-second-pass)
 - Record corrections (no artifact bytes changed, no pin changes): the
   E-085 entry's audit-gates statement corrected to the workflow's own
