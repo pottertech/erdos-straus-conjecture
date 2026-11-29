@@ -2680,3 +2680,31 @@ rule. What was found, verified against the committed
 - **The standing banner, unchanged and final: the Erdős–Straus conjecture is open and
   is not proved by this program. Computation never closes a universal claim.**
 - **Status:** the program closed.
+
+## E-086 - the v1.25 review remediation (the byte-identity confirmed; the quantifier corrected)
+**Date:** 2026-11-29.
+- **The fresh-run byte-identity, now CONFIRMED.** The review's remaining open item (the
+  audit-regeneration claim whose fresh run had no recorded output) is settled by this
+  session's run: `lake env lean research/residual_primes/ErdosStrausConjecture_src/print_axioms_u15.lean`
+  executed at the current head, output recorded in `/tmp/ax_fresh_run.txt`, yields **37 lines
+  in exact ordered sequence-identity with the committed
+  `axiom_audit_u15_layer.txt`** (`sorted-set identity = True`, `ordered identity = True`),
+  and **zero duplicate lines** the fresh run. The review's structural check (the 37 lines =
+  the script's 37 prints, same names, same order, sha256 `c7f05938…`/3,380 B as re-pinned)
+  stands, and the byte-identity against a fresh run is now established rather than pending.
+- **The quantifier corrected on `no_uniform_uDset_pigeon`** (the review's high finding): the
+  E-084-era statement `¬ ∀ (K M : ℕ), (Nat.divisors M).card ≤ K * (uDset 2 M).card`
+  refuted only the `K = 1` instance (the proof hardcoded `h 1 (3^1)`) — a quantifier-scope
+  slip. The corrected statement is `∀ (K : ℕ), ¬ ∀ (M : ℕ), (Nat.divisors M).card ≤
+  K * (uDset 2 M).card`: **every** constant K is refuted by the witness family, at
+  `M = 3^(K+1)` (the divisor count `K + 2` via `card_divisors_prime_pow`; the single
+  residue via `uDset_two_three_pow_card`), so `τ(M) ≤ K * (uDset 2 M).card` fails for each
+  K. Compiled clean in one round (8,476 jobs); the axiom trio
+  [propext, Classical.choice, Quot.sound] unchanged; 0-`sorry`.
+- **The count reconciliation, confirmed at the fresh recount:** the nano log
+  (`verification_nano/axiom_audit.log`) holds exactly **15 unique theorem names** (the
+  line-wrapped display had suggested 17 physical lines; the unique-name count is 15),
+  and the eight `axiom_audit_*` files carry **75 distinct audited declarations** — the
+  72 audited src theorem names + the 3 defs — so the count basis **72 + 15 = 87**
+  (the E-084/E-085 corrected figures stand; the review's recount is reproduced).
+- **Status:** complete for this entry.
