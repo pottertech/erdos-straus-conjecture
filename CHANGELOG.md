@@ -1,5 +1,22 @@
 # Recent research entries (Paper 2 — living; the Paper-1 lineage above is frozen)
 
+## 2026-11-29 — Paper 2 close-out record corrections, second pass (PR #99 re-review follow-up, branch fix/paper2-record-corrections-second-pass)
+- Record corrections (no artifact bytes changed, no pin changes): the
+  E-085 entry's audit-gates statement corrected to the workflow's own
+  figures (repo-audit Pass: 5 Fail: 0 Skip: 1 with the Lean build leg
+  skipped in that job; the separate lean-build job green at 8,481
+  jobs), in RESEARCH_PLAN's R9 row as well; E-083's status line
+  corrected from "the landing stays uncommitted" to the landed state;
+  the E-085 publish bullet's "verified in the shipped PDFs" clause
+  dropped as unverifiable from the tree. The MANUSCRIPT version-line
+  item of the same pass (the count 79 to 87, marked as a post-tag
+  correction) was covered by PR #100 (E-086). The U15Layer axiom
+  audit's byte-identity with the producer's output, flagged as
+  outstanding in the first pass, is confirmed by the completed fresh
+  run recorded on PR #99 (build exit 0, 8,476 jobs; producer exit 0;
+  output byte-identical to the committed 37-line audit at the
+  standing pin).
+
 ## 2026-11-29 — Paper 2 v1.25.1 review repair (PR #100 re-review, branch paper2-residual-primes)
 - Data events (per the DATA_MANIFEST closing rule): the U15Layer
   build log re-pinned from a fresh `lake build
