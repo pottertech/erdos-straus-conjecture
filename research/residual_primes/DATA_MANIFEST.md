@@ -216,3 +216,10 @@ data event and requires a CHANGELOG entry.
 | `research/residual_primes/analysis/u31_rescue_v031/e088_record_verification.json` | `148b56c3004139a933efd7f8d9144e9cc343cb87efcab4466cbdd794487ca42a` | 38216 | the E-088 record-level verification artifact |
 | `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v262.c` | `7272463656b3a47e59018deed23395ea92ea041060bb26a2caa6aafe4d6a22f6` | 110453 | the E-088 record-level verification artifact |
 | `research/residual_primes/analysis/u31_rescue_v031/verified_dump_run.txt` | `5a672e7daf4123c26e166ba3a16f7e99cea46380ed7245711ff5483646efb7cc` | 52894 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/u31m1_dump_full_v263.txt` | `b5dbc9ad2419d9fee7c8b86e2e23001cdb4f880c08de745ee426f4d985d46705` | 34540 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/u31all_dump_v263.txt` | `7ccdbb41350fa7222b4a2cc0f84726272247a866ec1605dc5eb296ff2cadc35b` | 54556 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/e089_full_reclassification.json` | `795ed7cf765e2e27ecd9e6b322d960b8baf48126d0d068ccc5e1166fcbb38330` | 313 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v263_full.c` | `dd141cc6e7a8b666e694da40b196fe27fb383f42f622ef34ce74f916bf7df68b` | 110457 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/allcarriers_dump_v263.c` | `7b8d7007f689ec7871f30a16a6550ad1148451a1d9d83fa25a8daeb93eaee391` | 110470 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/full_v263_run.txt` | `9a96ae51f08ec7eec739bfdc5cd7c33a7276f1e8db7237d1ac0eb92aa5f6f946` | 61459 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/full_all_v263_run.txt` | `9a96ae51f08ec7eec739bfdc5cd7c33a7276f1e8db7237d1ac0eb92aa5f6f946` | 61459 | the E-089 full-population reclassification artifact |

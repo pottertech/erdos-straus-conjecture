@@ -2818,3 +2818,112 @@ census source.
 Gates at the head of this entry: the manifest verify (170 digests), the
 audit suite Pass: 6 Fail: 0, the U15Layer build 0-sorry. The standing
 banner is unchanged.
+
+---
+
+**E-089 (2026-11-30): the v1.26.2 review remediation — the collision–span
+equivalence stated; the census-true x′ semantics restored; the
+correction batch.**
+
+The independent review of v1.26.2 confirmed both E-088 resolutions
+("PASS mathematically"/"PASS") and required a tightly scoped correction
+release. The findings and dispositions:
+
+1. **M-01-R3 (the collision–span equivalence).** The reviewer's two
+   derivations verify: under `M > 0`, `u > 1`, `gcd(M, u) = 1`,
+   `D_u(M) ∩ (−D_u(M)) ≠ ∅` is EQUIVALENT to the census span criterion
+   `∃ P ∣ M² : P ≡ −M (mod u)` — collision ⟹ span via
+   `P = a·(M/b), Q = b·(M/a)` (valuations `α + e − β ≤ 2e`), span ⟹
+   collision via `g = gcd(P, M), a = P/g, b = M/g` and the cancellation
+   `g(a+b) ≡ 0 (mod u)` with `gcd(g, u) = 1`. The equivalence is stated
+   in the manuscript's framework with the recommended chain
+   (one-sided ⟹ centered ⟺ census-span, each constructively implying a
+   representation). Numeric spot-checks (u = 11 over several M) agree.
+   The Lean declaration `collision_iff_centered_span` with exactly this
+   specification is the recorded formalization follow-up — the existing
+   `CollisionReachability.lean` proves the pigeonhole ⟹ collision and
+   centered directions, not the window form.
+
+2. **M-02-R3 (the x′ semantics).** The engine source
+   (`collision_margin_engine_v015.c`, the v₂-bucket population site)
+   shows the census's `x′` is **x itself** — the v₂ buckets count
+   `v₂(x)` (`c = x; while (c % 2 == 0) c /= 2`), and the engines'
+   "(always odd here)" remark applies to u = 11 where
+   `x = (p+11)/4 = 6k+3` is forced odd. The v1.26.2 manuscript edit
+   that redefined `x′` as the odd part of x was WRONG and is withdrawn;
+   `v₂(x′) = 1` legitimately means `v₂(x) = 1` (the `{1, 2}` D-shapes).
+   The fold description now carries the 2-window note
+   (`x = 2^6`, p = 241, u = 15 gives `D₁₅(M) = {1, 2, 4, 8}` from the
+   2-window alone — the odd-prime fold alone reproduces `{1}`).
+
+3. **M-03-R3 (the gcd identity).** The general identity
+   `gcd(px, u) = gcd(p,u)·gcd(x,u)` is invalid (the reviewer's
+   counterexample `gcd(6·6, 12) = 12 ≠ 36` verifies); the manuscript now
+   argues coprimality multiplicatively ("the product of two integers
+   coprime to u is coprime to u") and states the range conclusion as
+   `p ∤ u` (the correct direction).
+
+4. **M-04-R3 (the fiber counterexample).** The pair (M = 8, u = 3,
+   K = 2) is NOT a counterexample (both fibers hold exactly K = 2
+   divisors; my v1.26.2 adoption of the prior review's example without
+   recomputing it is recorded as a process fault). The corrected
+   counterexample (M = 28, u = 3, K = 3) verifies: fibers
+   {1, 4, 7, 28} (4 divisors, exceeding K) and {2, 14} (2); τ(28) = 6 ≤
+   3·2 = 6; gcd(28, 3) = 1.
+
+5. **M-05-R3 (the u = 11 QR direction).** The manuscript's necessary
+   direction was INVERTED and vacuous-as-stated: `3 ∣ x` always
+   (`x = 6k+3`) and 3 is a QR mod 11, so "a QR-carrying factor exists"
+   never discriminates. The correct, non-vacuous statement — the Lean's
+   `u11_span_fails_of_qr_pure_x` (`U11Layer.lean:215`, checked) — runs:
+   QR-pure `x` ⟹ every divisor of `(px)²` misses the target residue ⟹
+   the span FAILS; contrapositively a spanning record carries an odd
+   prime factor with a NON-QR residue, sufficient exactly in the
+   classes {2, 6, 7, 10} (the parity lock).
+
+6. **M-06-R3 (the routes).** The route-census passage now states the
+   complete decomposition `P = p^j·e, j ∈ {0, 1, 2}, e ∣ x²` with the
+   complementary-pairing reduction (`Q = M²/P` swaps `j ↔ 2 − j`), the
+   two effective routes, and the ordinary-vs-squared-window distinction.
+
+7. **C-02-R3 (the sample scope).** The E-088 passage now separates the
+   173-record direct verification from the all-2,613 attribution (a
+   deductive consequence of the bucket accounting + the equivalence +
+   the classifications, not an independent re-measurement). A
+   full-range independent reclassification run
+   (`onesided_dump_v263_full.c`, the E-089 artifact if it completes)
+   is the available stronger check.
+
+8. **C-03-R3 (the superseded-row count).** The v1.26.2 prose said 11 by
+   miscounting the sentence it had just written; the table has exactly
+   10 marked rows (u = 31 … u = 67) — corrected to 10. (Both prior
+   reviews' counts of 9 and 11 were wrong; 10 verified by rows.)
+
+9. **The E-item batch** (E-02–E-18 of the review): the five-notions
+   count, `u = 15 = 3·5`, the set-not-multiset phrasing, the pres
+   label reconciliation (the scalar pres = the residue-class label;
+   lists flagged per-row), the self-referential section-7 pointer
+   replaced by the inline criterion, the s→x variable at the u = 7
+   certificate, the 2-part sentence replaced by the parity-slip-exempt
+   statement, the u = 15 inert-class phrasing (the unresolved cohort),
+   the E-088 heading neutralized, the τ(m₁)τ(m₂) notation, the
+   sufficient-implication phrasing on the fiber bound, the inventory
+   label v1.26.3, the dedicated-lane CI distinction, and the
+   set-product phrasing on the window products.
+
+The release-history-to-appendix move remains staged for the
+restructure pass. The standing banner is unchanged.
+
+10. **THE FULL-POPULATION RESULT (added on completion).** The
+    full-range independent reclassification ran to completion
+    (`onesided_all_v263`, ~200 s over `p ∈ [10^7, 10^9)`): all 2,613
+    collision-carrying "u = 31 failure"-labeled records dumped (the
+    engine's own U31COLLCHECK row confirms the count), recomputed
+    **fw = 27 for 2,613 of 2,613**
+    (`e089_full_reclassification.json`; the minimal-pair distribution
+    2,176/269/68/24/35/11/15/1/2/4/2/6 across pair classes 1..12, the
+    (1, 30) dominance 83.3% matching E-040). The v1.26.2 review's
+    C-02-R3 stronger check is delivered at full scale: the u = 31
+    collision-carrying population is, record by record, exactly the
+    fw = 27 spanner population, and no genuine `fw > 31` record
+    carries a u = 31 collision.
