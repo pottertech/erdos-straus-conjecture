@@ -69,9 +69,24 @@ elif command -v lake &> /dev/null; then
         # Capture the U15 commands' output instead of discarding it
         # (PR #102 review should-fix): a failure must be diagnosable
         # from the audit log, the way the CI statement-pin step is.
-        U15_LOG=$(mktemp)
-        lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > "$U15_LOG" 2>&1
-        U15_BUILD_RC=$?
+        U15_LOG=$(mktemp) || U15_LOG=""
+        # Clean the temp log up on interrupt as well as on the
+        # normal path, and fail plainly if no log could be created
+        # at all (PR #103 review minors).
+        if [ -n "$U15_LOG" ]; then
+            # EXIT removes the log; INT and TERM remove it and stop
+            # the audit, so an interrupt is not swallowed (PR #105
+            # review should-fix).
+            trap 'rm -f "$U15_LOG"' EXIT
+            trap 'rm -f "$U15_LOG"; exit 130' INT
+            trap 'rm -f "$U15_LOG"; exit 143' TERM
+        fi
+        if [ -n "$U15_LOG" ]; then
+            lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > "$U15_LOG" 2>&1
+            U15_BUILD_RC=$?
+        else
+            U15_BUILD_RC=1
+        fi
         U15_CHECK_RC=0
         if [ "$U15_BUILD_RC" -eq 0 ]; then
             lake env lean "$U15_CHECK" > "$U15_LOG" 2>&1
@@ -85,16 +100,21 @@ elif command -v lake &> /dev/null; then
         else
             LEAN_STATUS="FAIL"
             fail
-            if [ "$U15_BUILD_RC" -ne 0 ]; then
+            if [ -z "$U15_LOG" ]; then
+                echo "Lean build: FAIL ❌ (could not create a temp file for the U15 check output)"
+            elif [ "$U15_BUILD_RC" -ne 0 ]; then
                 echo "Lean build: FAIL ❌ (U15 module build failed: ErdosStrausConjecture.ResidualPrimes.U15Layer)"
             else
                 echo "Lean build: FAIL ❌ (U15 statement-shape check failed: $U15_CHECK)"
             fi
-            echo "--- U15 failure output ---"
-            cat "$U15_LOG"
-            echo "--- end U15 failure output ---"
+            if [ -n "$U15_LOG" ]; then
+                echo "--- U15 failure output ---"
+                cat "$U15_LOG"
+                echo "--- end U15 failure output ---"
+            fi
         fi
         rm -f "$U15_LOG"
+        trap - EXIT INT TERM
     else
         LEAN_STATUS="FAIL"
         fail
