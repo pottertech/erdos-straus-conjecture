@@ -37,7 +37,8 @@ review-accepted there; see `THEOREM_REGISTRY.md`):
 | Layer | Criterion | Meaning | Status |
 | --- | --- | --- | --- |
 | One-sided reachability | `−1 ∈ D_u(M)` | a parametric witness exists | machine-checked |
-| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence is machine-checked (R4's landed form), the full constructive centered criterion remains open (R4) |
+| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence is machine-checked (R4's landed form), the mathematical equivalence and constructive proof established;
+full Lean formalization pending (R4) |
 | Erdős–Straus representation | `4/p = 1/x + 1/y + 1/z` | explicit constructive solution | machine-checked |
 
 **The five notions this paper distinguishes** (the M-01 glossary; applied at
@@ -373,8 +374,8 @@ In the classes `p mod 11 ∈ {2, 6, 7, 10}` the non-QR carrier's
 existence is *automatic*: `x = (p+11)/4 ≡ 3p (mod 11)` with 3 a QR
 transports p's non-QR character to x, and x's factorization then carries a total
 multiplicity of the non-QR prime factors that is odd, so at least one
-non-QR prime factor occurs with an odd exponent (theproved aggregate
-parity statement — the census's observed per-record split by multiplicity
+non-QR prime factor occurs with an odd exponent (the total exponent sum of the non-QR primes is ≡ 1 (mod 2); the
+proved aggregate parity statement — the census's observed per-record split by multiplicity
 parity is the separate, census-level relationship) — so that
 condition cannot discriminate there. The committed cells refute the
 bare sufficiency as well (the v021-gate census `U11PCNT3`: at `r11 = 2`,
@@ -823,7 +824,7 @@ to the sweep exactly — the complete first-working distribution):
 > the (H24) residual **ZERO**.
 
 The per-link conditional rescue rates fluctuate across the late layers
-(the 15.38% floor at u = 67 against the 100% at u = 83) — the "asymptotic
+(the minimum observed late-layer rescue rate (15.38% at u = 67) at u = 67 against the 100% at u = 83) — the "asymptotic
 band" and "ladder floor" readings withdrawn as artifacts. The empirical statement:
 every hard-case prime in [10^7, 10^9) has F(p) ≤ 83 (the standing banner
 untouched; computation never closes a universal claim). The per-layer span
@@ -924,7 +925,7 @@ modules compile separately — a dedicated audit-and-pin lane, not the
 root library's certified CI build; the CI axiom gate applies before any
 count depends on a new result.
 
-**The current formalization inventory (v1.26.3): 87 audited theorem names — 72 audited src theorem names across the ResidualPrimes modules
+**The current formalization inventory (v1.26.5): 87 audited theorem names — 72 audited src theorem names across the ResidualPrimes modules
 and 15 nano theorems in `verification_nano/`; the U15Layer audit covers
 37 declarations (34 public theorems + the three definitions
 `crtPair`/`uDset`/`crtPair2`, two of them axiom-free; 35 axiom lines, 0
