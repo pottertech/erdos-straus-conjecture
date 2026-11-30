@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.4 (2026-11-30, the fourth review-remediation release — narrowly scoped per the v1.26.3 review: M-01-R4 the QR-purity theorem's p-QR hypothesis restored to the prose (the Lean's `hqr` argument); M-02-R4 the p-non-QR-class sufficiency claim retired as not census-faithful (the committed U11PCNT3 rows refute it) with the automatic-carrier observation stated; M-03-R4 the constructive centered-span-to-representation chain added (numerically verified); M-04-R4 the fw definition aligned with F(p); M-05-R4 the ceil formulation and the natural-number-division note; C-02-R4 the two failure-side invariants and the engine regression assertions; C-03-R4 the transition heading retired; F-01-R4 the formalization-status wording explicit (the window equivalence = mathematical, Lean pending); the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.4 points here)
+**Version:** v1.26.5 (2026-11-30, the fifth review-remediation release — the close-out per the v1.26.4 review (conditional acceptance, no high-severity defects): M-01-R5 F(p) defined with the explicit +∞ case (A(p), S(p)) making the failure-side invariants hypothesis-free; M-03-R5 the non-QR multiplicity-parity wording exact; M-05-R5 the 22,222 cohort's per-first-working-parameter nonparametric-only definition stated from the engine source; C-02-R5 the regression assertions as an indented code block with the proposed-not-executed status; C-03-R5 the zero-collision observations re-referenced to the proved invariant; C-04-R5 the collision-carrying subset (2,613) distinguished from the historical failure bucket (5,889); F-01/R5 the inventory label current; F-02-R5 the constructive criterion's status (mathematically established, Lean pending); the E-item batch; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.5 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -80,13 +80,22 @@ admissible parameter u: **F(p) > u ⟹ D_u(M) ∩ (−D_u(M)) = ∅** (by the
 definition of the first-working parameter and the equivalence — the
 absence of collisions among genuine failures is a mathematical
 invariant, not an empirical pattern), and **F(p) > u ⟹ 2|D_u(M)| ≤
-φ(u)** (the contrapositive of the pigeonhole sufficiency). Engine
-regression assertions for every layer:
+φ(u)** (the contrapositive of the pigeonhole sufficiency). Proposed engine regression assertions for every layer — stated
+mathematically here; they are NOT yet asserted in any census engine
+(implementing them is the recorded engine-lane follow-up, and they would
+have flagged the E-039 fate-gate defect automatically). With `F(p)` as
+defined above, the absent case is handled explicitly (`F(p) = +∞`, so
+the guard below is simply true there):
 
-if first_working_parameter > u:
-    assert not collision_present
-    assert 2 * divisor_residue_count <= phi_u
-assert collision_present == centered_span
+```python
+# Preconditions: u is admissible for p; collision_present and
+# centered_span are independently evaluated (the two legs of the
+# equivalence).
+assert collision_present == centered_span          # the equivalence, always
+if first_working_parameter <= u:                   # i.e. S(p) nonempty, F(p) finite
+    assert not collision_present                   # the no-collision invariant
+    assert 2 * divisor_residue_count <= phi_u      # the pigeonhole contrapositive
+```
 
 The research framework then reads:
 
@@ -122,12 +131,18 @@ problem is establishing the middle layer universally.
 itself (the census-labelling convention — see the u = 7 section's
 restored semantics: the engines' v₂ buckets read v₂(x)). `T` is the span
 candidate in the constructive span criterion `T ∣ M², T ≡ −M (mod u)`
-(`u7Span` in the Lean). `F(p)` is the first-working parameter: the least
-admissible u whose census span criterion holds (the tested predicate; the censused mechanism — the span criterion ∃ P ∣ M², P ≡ −M (mod u),
-stated exactly in the framework above — not the existence of any
-parametric solution). `fw` in the census records denotes
+(`u7Span` in the Lean). `F(p)` is the first-working parameter: for `A(p) = {3, 7, …, 2p−3}` the
+admissible set and `S(p) = {u ∈ A(p) : D_u(M) ∩ (−D_u(M)) ≠ ∅}` the
+successful set (the tested predicate: the census span criterion
+∃ P ∣ M², P ≡ −M (mod u), stated exactly in the framework above — a
+stronger property than the existence of any parametric solution),
+`F(p) = min S(p)` when `S(p) ≠ ∅` and **`F(p) = +∞` when `S(p) = ∅`**
+(M-01-R5: universal reachability — `S(p) ≠ ∅` for every residual prime —
+is the open question, so the ∞ case must be explicit for the
+failure-side invariants below to be hypothesis-free). `fw` in the census records denotes
 the same first-working quantity. Overlined residues (M̄, x̄) are residues
-modulo the layer u in context. `pres` in the census rows is the record's residue-signature label — the
+modulo the layer u in context; where two layers' `x` values co-occur,
+subscripts (x₃, x₇, x₁₁) read as each layer's own `(p+u)/4`. `pres` in the census rows is the record's residue-signature label — the
 residue class whose span-side target realizes, e.g. `pres = 7` at
 `r11 = 1` reading `7 = −4 (mod 11)` on the span-e targets; where a
 per-residue signature LIST is meant, the rows say so. `U15ALG` is the
@@ -169,7 +184,7 @@ which is the structure investigated in §5.
 | Hard-case sweep `[10^7, 10^9)` | 3,194,231 | verified sweep (three independent engines agree) |
 | (H24) hard cases | 2,364,031 | sweep artifact `h24_hard_cases` |
 | Mod-840 hard cases | 795,913 | ninth-review engine, re-executed, byte-verified |
-| Mod-840 nonparametric-only cohort | 22,222 | the focused starting cohort |
+| Mod-840 nonparametric-only cohort | 22,222 | third-party engine `cls = 2` rows (per-class sums 5,502+5,028+1,939+1,916+5,737+2,100) |
 | Pigeonhole-conclusive (Lane L1) | 3,177,642 (99.48%) | `analysis/collision_v01/` |
 | Delicate class | 16,589 (0.52%) | fingerprinted sample committed |
 | Delicate rescue census (E-011) | 16,589 / 16,589 pigeon-certified off-parameter (bound u ≤ 255) | `analysis/rescue_r8_v08/` |
@@ -197,9 +212,18 @@ reported at the time; the 10 table rows marked (superseded, E-072) carry the
 fate-list artifact's inflated residuals. The corrected chain is stated in
 the CORRECTED (E-072) note at the manuscript's close.
 
-**Scope guard.** The 22,222-prime cohort is a research starting point, not the
-complete unresolved domain: every cohort prime already has a valid
-representation; the eventual universal proof addresses all residual primes.
+**Scope guard and the cohort's precise definition (M-05-R5).** The
+"nonparametric-only" classification is PER-FIRST-WORKING-PARAMETER: the
+third-party engine partitions each record at its own `F(p)` by the
+span-witness scan bounded by M (the M²-divisor window, `d ≤ M`, target
+`d ≡ −M (mod u)`): cls 0 = the smallest qualifying witness divides M (a
+parametric witness), cls 2 = **no qualifying witness ≤ M divides M** —
+every witness of the centered-span criterion at the first-working layer
+has `P ∤ M`. It says nothing about other admissible parameters and is
+not a "no one-sided witness in range" claim. The 22,222-prime cohort is
+a research starting point, not the complete unresolved domain: every
+cohort prime already has a valid representation; the eventual universal
+proof addresses all residual primes.
 
 ## 5. Modulo-5 structural separation
 
@@ -332,7 +356,7 @@ discriminative predicate is the negation of QR-purity: since
 3 — itself a QR mod 11, so a "QR-carrying factor exists" is vacuous as a
 discriminator. The meaningful negative determination (the Lean theorem
 `u11_span_fails_of_qr_pure_x`, `U11Layer.lean:215`, machine-checked)
-runs under **both** its hypotheses `p ≡ QR (mod 11)` AND `x` QR-pure:
+runs under **both** its hypotheses `p mod 11 ∈ QR₁₁` AND `x` QR-pure:
 **for p mod 11 in QR₁₁, if every prime factor of `x` is a QR modulo 11,
 then every divisor of `M² = (p·x)²` is a QR; since M is then a QR and
 −1 is a non-QR mod 11, the target −M is a non-QR residue and the census
@@ -341,14 +365,17 @@ the p-QR hypothesis — without it p itself, a divisor of M², can carry
 the non-QR residue; the Lean declaration carries it as its `hqr`
 argument. The census corroboration is exact: in the p-QR classes the
 cnt = 0 cells — x QR-pure — are 100% fail rows.) The contrapositive
-carries the same restriction: `p ≡ QR (mod 11)` and a spanning u = 11
+carries the same restriction: `p mod 11 ∈ QR₁₁` and a spanning u = 11
 record ⟹ `x` carries a prime factor with a non-QR residue.
 
 **The sufficiency claim in the p-non-QR classes is retired (M-02-R4).**
 In the classes `p mod 11 ∈ {2, 6, 7, 10}` the non-QR carrier's
 existence is *automatic*: `x = (p+11)/4 ≡ 3p (mod 11)` with 3 a QR
-transports p's non-QR character to x, and x's factorization then
-necessarily contains a non-QR prime of odd total multiplicity — so that
+transports p's non-QR character to x, and x's factorization then carries a total
+multiplicity of the non-QR prime factors that is odd, so at least one
+non-QR prime factor occurs with an odd exponent (theproved aggregate
+parity statement — the census's observed per-record split by multiplicity
+parity is the separate, census-level relationship) — so that
 condition cannot discriminate there. The committed cells refute the
 bare sufficiency as well (the v021-gate census `U11PCNT3`: at `r11 = 2`,
 the one-non-QR-carrier cell holds 5,843 fail records). The discriminating
@@ -388,8 +415,10 @@ the route census and a single prime ground-truth exposed. The corrected
 u = 11 layer rescues precisely **67.47%** of the u = 7 failures. The
 consequences, stated in place: the earlier "67.80% collision census" is
 withdrawn (collisions among the *true* fw > 11 failers are 0, matching u = 7 —
-the u = 7 absence is now a measured census row rather than a standing
-principle); the parity lock, the count gradient, and the class-8 gap survive;
+the observed absence agrees with the general failure-side invariant
+established in the framework (F(p) > u ⟹ no collision), and the census
+rows are its computational validation rather than evidence needed to
+prove it); the parity lock, the count gradient, and the class-8 gap survive;
 and the |D| = φ(u)−1-implies-failure heuristic is retired as a detection
 heuristic, not a law.
 
@@ -554,7 +583,8 @@ verification covers the whole population, not only the E-088 sample. All 2,613 w
 they span (at 27), and the rescue scan covers them.
 
 **The delicate-class shape at u = 31 (E-040/E-041, re-scoped by E-088).**
-The mechanism census decodes the measured population — which E-088
+The mechanism census decodes the collision-carrying subset (the 2,613
+records — not the historical failure bucket, 5,889), which E-088
 identifies as the fw = 27 spanners carrying a u = 31 pair: the collision
 rate by `|D31|` is 0% below 6, 100% at 6/7/9, and 50.2% at the |D| ≥ 11
 mass bucket; **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
@@ -581,7 +611,7 @@ decay).* The chain closes exactly at both links: the u = 35 spans 691 +
 the residual 1,380 = 2,071 exact (the u = 35 layer rescues **33.37%**), and
 the u = 39 spans 733 + the residual 647 = 1,380 exact (the rescue
 **53.12%**). The still-failers are **647 = 0.027% of the hard-case
-class**. The pair-presence shares on each layer's fate-labeled population alternate (26.0% at 35, 46.7% at 39); at u = 31 the E-088 identification re-attributes the measured population to the fw = 27 spanners, so these shares describe pair-carrying on history-labeled cohorts, not on the corrected failer cohorts. The ladder's consolidated view (the residual
+class**. The pair-presence shares on each layer's fate-labeled population alternate (26.0% at 35, 46.7% at 39); at u = 31 the E-088/E-089 identification re-attributes the collision-carrying subset to the fw = 27 spanners, so these shares describe pair-carrying on history-labeled cohorts, not on the corrected failer cohorts. The ladder's consolidated view (the residual
 record counts and the per-layer rescue rates):
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
@@ -607,7 +637,7 @@ decade)* and **the general composite D-set form (E-047)**. The chain closes
 exactly at both prime links: the u = 43 spans 192 + the residual 455 =
 647 exact (the u = 43 layer rescues **29.68%**), and the u = 47 spans 303 +
 the residual 152 = 455 exact (the rescue **66.59%**). The still-failers
-are **152 = 0.006% of the hard-case class**. The pair-presence shares vary without an established trend — each measured against that layer's chain-critical fate-labeled population (the C-03 qualification: historical measurements on pre-correction buckets; the E-088 identification shows the u = 31 labeled population is the fw = 27 spanners — no failer-cohort trend is supportable): 26.0% at 35, 46.7% at 39, 23.1% at 43,
+are **152 = 0.006% of the hard-case class**. The pair-presence shares vary without an established trend — each measured against that layer's chain-critical fate-labeled population (the C-03 qualification: historical measurements on pre-correction buckets; the E-088/E-089 identification shows the u = 31 collision-carrying subset sits inside the fw = 27 spanners — no failer-cohort trend is supportable): 26.0% at 35, 46.7% at 39, 23.1% at 43,
 **65.2% at 47**. The consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
@@ -626,7 +656,7 @@ the E-035 bound subsumed.
 historical reading — withdrawn by the E-072 correction).* The chain
 closes exactly once more: the u = 51 spans 36 + the residual 116 =
 152 = the E-048 residual (the u = 51 layer rescues **23.68%**).
-The still-failers are **116 = 0.005% of the hard-case class**. The pair-presence share shifts on the fate-labeled populations (65.2% at 47 → 34.0% at 51). The
+The still-failers are **116 = 0.005% of the hard-case class**. The pair-presence share shifts on each layer's fate-labeled bucket (the population the engine's fate gate selected — not the corrected failer cohort) (65.2% at 47 → 34.0% at 51). The
 asymptotic-regime note, as recorded at E-050: the census ladder's per-link
 rescues have entered the sub-one-percent regime, so the census ladder
 ALONE will not drain the residual — the structure question (the
@@ -850,7 +880,7 @@ integer `M` — the Lean statement carries `(hM : M ≠ 0)`, the divisor set of
 zero being conventionally empty — the tau-independent floor of
 `(uDset u M).card` is the constant **1**, and it is sharp (`no_uniform_uDset_pigeon` is a 0-sorry
 negative determination: for **every** natural constant `K` there exists
-an `M` refuting `τ(M) ≤ K·|D_2(M)|` — the witness family `M = 3^(K+1)`
+an `M` refuting `τ(M) ≤ K·|D_2(M)|` — the witness family `M = 3^k` with `k = K + 1`
 realizes one residue while τ = k+1 diverges, so `|D_2(3^k)|/τ(3^k) =
 1/(k+1) → 0`. This construction does not satisfy the Erdős–Straus domain
 restriction `M = p(p+u)/4`, so it does not rule out a stronger bound
@@ -910,8 +940,9 @@ divisor of M a unit mod u (the inverse set D⁻¹ in the equivalence and the
 totient bound in the pigeonhole need exactly this), plus `0 < M` so the
 divisor set is nonempty. The review's
 boxed criterion is proved mathematically (accepted; the Lean form
-`collision_iff_centered_span` pending); the factorization-window form
-(`∏ q^[−e, e]` = D·D⁻¹) remains the R4-lane extension.
+`collision_iff_centered_span` pending); the factorization-window form (D·D⁻¹, a set product over the modular
+power sets {q^j mod u : −e_q ≤ j ≤ e_q}) remains the R4-lane
+extension.
 
 Machine-checked 2026-11-26 (R8, joint audited set 15 + 35 + 5 = 55, all
 results on the axiom trio `[propext, Classical.choice, Quot.sound]`, with

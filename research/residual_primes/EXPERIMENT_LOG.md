@@ -2990,3 +2990,67 @@ The reviewer-proposed formalization package
 recorded as the next Lean-lane candidate set; none exist yet in the
 repository (checked by grep), so no count-basis change occurs this
 release (87 = 72 + 15 stands). The standing banner is unchanged.
+
+---
+
+**E-091 (2026-11-30): the v1.26.4 review remediation — the close-out
+corrections (conditional acceptance; no high-severity defects).**
+
+The v1.26.4 review closed all high-severity mathematical findings. The
+close-out list, worked:
+
+1. **M-01-R5 (F(p)'s definition).** `F(p) = min S(p)` with
+   `A(p) = {3, 7, …, 2p−3}`, `S(p) = {u ∈ A(p) : D_u(M) ∩ (−D_u(M)) ≠ ∅}`,
+   and the explicit `F(p) = +∞` when `S(p) = ∅` — the failure-side
+   invariants are now hypothesis-free (they no longer implicitly assume
+   universal reachability).
+
+2. **M-05-R5 (the 22,222 cohort's semantics, decoded from the source).**
+   `sweep_exact/third_party_independent_mod840.cpp`'s `classify` at each
+   record's first-working parameter partitions records by the span-witness
+   scan (the M²-divisor window, d ≤ M, d ≡ −M (mod u)): cls 0 = the
+   smallest qualifying witness divides M (parametric); cls 2 =
+   **no qualifying witness ≤ M divides M** — every centered-span witness
+   at the first-working layer is nonparametric. The per-class cls-2 sums
+   (5,502 + 5,028 + 1,939 + 1,916 + 5,737 + 2,100) = 22,222 exactly. The
+   classification is per-first-working-layer and says nothing about other
+   admissible parameters — the manuscript's population row and scope guard
+   now state exactly this.
+
+3. **M-03-R5 (the multiplicity parity).** The wording now states the
+   proved aggregate: the TOTAL multiplicity of the non-QR prime factors
+   is odd (the sum of their exponents ≡ 1 (mod 2)), so at least one
+   occurs with an odd exponent — distinguished from the census's
+   observed per-record multiplicity/success relationship.
+
+4. **C-02-R5 (the assertions).** The regression assertions are an
+   indented code block, carry the preconditions, handle the `F(p) = +∞`
+   case explicitly, and are labeled PROPOSED-not-executed (implementing
+   them = the engine-lane follow-up; they would have flagged the E-039
+   defect automatically).
+
+5. **C-03-R5 (the invariant reference).** The "measured census row
+   rather than a standing principle" passages now state that the observed
+   absence AGREES with the proved failure-side invariant — the census
+   rows are its computational validation, not evidence needed to prove
+   it.
+
+6. **C-04-R5 (the two populations).** The collision-carrying subset
+   (2,613) is verbally distinguished from the historical failure bucket
+   (5,889) at the load-bearing sites; the layer-share sentences name
+   their buckets as the fate-gate-selected populations.
+
+7. **F-01/F-02-R5.** The inventory label is current (v1.26.5); the
+   opening table's constructive-criterion status reads "the mathematical
+   equivalence and constructive proof are established, the full Lean
+   formalization pending"; the reviewer's four-theorem package remains
+   the recorded Lean-lane candidate set (none exist yet — 87 = 72 + 15
+   stands).
+
+8. **The E-items.** E-05 (the QR₁₁ notation, both instances), E-09 (the
+   minimum observed late-layer rate), E-10 (k = K + 1 explicit), E-12
+   (the window product as a set of modular powers), E-06 (the per-layer
+   x subscript convention noted).
+
+The freeze decision follows a successful targeted re-review of this
+release. The standing banner is unchanged.
