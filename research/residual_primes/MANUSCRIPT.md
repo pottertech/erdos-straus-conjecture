@@ -344,7 +344,8 @@ The u = 7 hard core — the 414,261 fail records, **17.52% of the (H24)
 class** — is fully rescued off-parameter by the E-011 census (zero
 no-pigeon records at any admissible `u' ≤ 255`).
 
-*The u = 11 layer (E-021–E-026, the first composite-compatible prime layer — u = 11 is prime; the composite layers begin at u = 15).* The same
+*The u = 11 layer (E-021–E-026; the u = 11 prime layer — the composite
+layers begin at u = 15).* The same
 program run at the next H24-compatible layer, `u = 11`, with the census
 corrected once and the correction stated in place (the historical trace lives
 in the log entries; the facts below are the corrected ones).
@@ -617,9 +618,9 @@ E-011 procedure verbatim) returns
 > delicate 2,613 — rescued 2,613 (100%) — pigeon-without-collision 0 —
 > no-site 0,
 
-the exact analog of the original 16,589/16,589 row, so the census's
-representation-completeness over the (H24) class holds through the new
-regime with zero uncovered records.
+the exact analog of the original 16,589/16,589 row, so the census's representation-completeness over the (H24) class holds
+with zero uncovered records (the observations re-referenced to the
+proved failure-side invariant per C-03-R5).
 
 *The chain links at u = 35 and u = 39 (E-043/E-044, the ladder's
 decay).* The chain closes exactly at both links: the u = 35 spans 691 +

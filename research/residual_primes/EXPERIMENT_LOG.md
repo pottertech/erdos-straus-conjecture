@@ -3106,3 +3106,8 @@ Every finding verified before adoption:
 
 Gates: the manifest 181/181, the audit Pass: 6 Fail: 0. The count basis
 87 = 72 + 15 stands. The freeze follows this release's re-review.
+
+    (E-092 addendum: the E-08/E-09 wording edits from the same pass were
+    twice lost to the stale-write pattern before persisting; the final
+    tree carries them — "the u = 11 prime layer" and the
+    representation-completeness sentence re-referenced to the invariant.)
