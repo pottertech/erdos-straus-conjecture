@@ -3188,3 +3188,28 @@ declarations (collision_iff_centered_span,
 centered_span_constructs_representation, the failure-side invariants),
 the census-engine regression implementation, and the journal-style
 restructure.
+
+
+**E-094 close-out (2026-11-30): the FINAL ACCEPTANCE review — PASS.**
+
+The v1.26.8 acceptance review approved the manuscript freeze across every
+gate: all previous blockers CLOSED, all principal proofs PASS, release
+provenance PASS ("the obsolete version references are now confined to
+historical discussion"), the mathematical framework chain
+(one-sided ⟹ centered ⟺ census span ⟹ representation) intact, no
+universal reachability claim established or improperly introduced.
+Disposition table: the remediation cycle CLOSED, the freeze at v1.26.8
+APPROVED, no v1.26.9, no further mathematical review.
+
+The frozen baseline = the tree at tag paper2-v1.26.8. The remaining
+editorial items (the u = 47 historical-census row split across pages in
+the rendered PDF, the release-history metadata length, the abstract, the
+Sections 6–9 restructure, the typography) are explicitly journal-prep
+work — they must NOT reopen the frozen release. The post-freeze research
+phase (universal reachability, universal pigeonhole sufficiency, the Lean
+declarations, the census regressions, dedicated formalization CI, the
+journal restructure) proceeds separately from the manuscript.
+
+The frozen record stands behind the standing banner: the Erdős–Straus
+conjecture is open and is not proved by this program; computation never
+closes a universal claim.
