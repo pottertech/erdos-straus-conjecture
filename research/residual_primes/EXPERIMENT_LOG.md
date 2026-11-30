@@ -2927,3 +2927,66 @@ restructure pass. The standing banner is unchanged.
     collision-carrying population is, record by record, exactly the
     fw = 27 spanner population, and no genuine `fw > 31` record
     carries a u = 31 collision.
+
+---
+
+**E-090 (2026-11-30): the v1.26.3 review remediation — the QR-purity
+hypothesis restored; the non-QR-class sufficiency retired; the
+constructive chain completed.**
+
+The v1.26.3 review confirmed the equivalence, the x′ semantics, the gcd
+argument, the windows, the counterexample, and the E-089
+full-population verification (all PASS), and required a narrowly scoped
+correction release:
+
+1. **M-01-R4 (the release blocker — verified before adoption).** The
+   QR-purity statement requires `p mod 11 ∈ QR₁₁`: without it, p itself
+   divides (px)² and can carry the non-QR residue. A numeric
+   counterexample without the hypothesis (p = 13, p ≡ 2 = non-QR, x = 3
+   QR-pure; the non-QR divisors of M² include 13, 39, 117) reproduces
+   the reviewer's diagnosis; the Lean's `u11_span_fails_of_qr_pure_x`
+   carries the hypothesis as its `hqr` argument — the manuscript prose
+   dropped it and is corrected to restate both hypotheses and the
+   contrapositive under the same restriction.
+
+2. **M-02-R4 (the sufficiency — RETIRED on the committed evidence).** In
+   the classes p ≡ {2, 6, 7, 10} (mod 11) the non-QR carrier's existence
+   is automatic: `x ≡ 3p (mod 11)` with 3 a QR transports the
+   non-QR character to x, forcing a non-QR prime of odd multiplicity in
+   its factorization. The committed `U11PCNT3` rows (u11_gate_v021)
+   refute the bare sufficiency: at `r11 = 2`, the one-non-QR-carrier
+   cell holds 5,843 fail records. The "sufficient in exactly
+   {2, 6, 7, 10}" reading is withdrawn as not census-faithful; the
+   per-cell structure (the carrier's multiplicity parity against the
+   count gradient) is what the census actually records.
+
+3. **M-03-R4 (the constructive chain).** The centered-span witness
+   `PQ = M², P ≡ Q ≡ −M (mod u)` yields
+   `y = (M+P)/u, z = (M+Q)/u` with
+   `1/y + 1/z = u(2M+P+Q)/(M(2M+P+Q)) = u/M` — hence
+   `4/p = 1/x + 1/y + 1/z` — verified numerically (u = 11). The
+   framework chain is now self-contained.
+
+4. **C-02-R4 (the failure-side invariants).** F(p) > u ⟹ no u-collision
+   (by the equivalence) and F(p) > u ⟹ 2|D_u(M)| ≤ φ(u) (the
+   contrapositive of the pigeonhole) — stated with the engine
+   regression assertions; these encode the fate-gate defect's detection
+   rule permanently.
+
+5. The remaining corrections: M-04-R4 (the fw definition aligned with
+   F(p)), M-05-R4 (the ⌈τ/K⌉ integer form and the natural-number
+   division note), F-01-R4 (the formalization-status wording — the
+   window equivalence mathematical, `collision_iff_centered_span` Lean
+   pending; the machine-checked references name exact declarations),
+   C-03-R4 (the transition heading retired), E-05/E-08/E-11/E-12/E-14
+   (the s→x variable, the ≡ glyph, the E-088/E-089 attribution,
+   the one-directional phrasing, and the malformed U11Layer table row
+   re-wrapped to a single logical line), and E-15 (the provenance
+   references in the appendix).
+
+The reviewer-proposed formalization package
+(`collision_iff_centered_span`, `centered_span_constructs_representation`,
+`first_working_gt_no_collision`, `first_working_gt_card_le_half_phi`) is
+recorded as the next Lean-lane candidate set; none exist yet in the
+repository (checked by grep), so no count-basis change occurs this
+release (87 = 72 + 15 stands). The standing banner is unchanged.

@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.3 (2026-11-30, the third review-remediation release: the v1.26.2 review's corrections — the collision–span equivalence stated with the framework chain (M-01-R3, verified numerically; the Lean declaration `collision_iff_centered_span` the recorded follow-up), the census-true x′ semantics restored (x′ = x, the engine's v₂(x) buckets; the 2-window in the fold, M-02-R3), the gcd-identity and divisibility-direction repairs (M-03-R3), the corrected fiber counterexample (M = 28, M-04-R3), the u = 11 QR-direction reconciled with `u11_span_fails_of_qr_pure_x` (M-05-R3), the route decomposition stated (M-06-R3), the E-088 sample-vs-deductive scoping (C-02-R3), the superseded-row count 10 (C-03-R3), and the editorial batch; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.3 points here)
+**Version:** v1.26.4 (2026-11-30, the fourth review-remediation release — narrowly scoped per the v1.26.3 review: M-01-R4 the QR-purity theorem's p-QR hypothesis restored to the prose (the Lean's `hqr` argument); M-02-R4 the p-non-QR-class sufficiency claim retired as not census-faithful (the committed U11PCNT3 rows refute it) with the automatic-carrier observation stated; M-03-R4 the constructive centered-span-to-representation chain added (numerically verified); M-04-R4 the fw definition aligned with F(p); M-05-R4 the ceil formulation and the natural-number-division note; C-02-R4 the two failure-side invariants and the engine regression assertions; C-03-R4 the transition heading retired; F-01-R4 the formalization-status wording explicit (the window equivalence = mathematical, Lean pending); the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.4 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -58,8 +58,8 @@ every occurrence of the word span below):
 - **One-sided criterion**: ∃ d ∣ M with d ≡ −1 (mod u); it constructs a
   parametric solution (z = my) AND satisfies the census's centered-span
   window (P = M/d) — the E-088 bridge.
-- **First-working-parameter (fw) classification**: the layer at which a
-  record's parametric span first succeeds.
+- **First-working-parameter (fw) classification**: the least admissible
+  parameter at which the centered census span criterion succeeds.
 
 **The collision–span equivalence (M-01-R3; verified numerically and by
 the reviewer's derivations).** Under `M > 0`, `u > 1`, `gcd(M, u) = 1`
@@ -75,16 +75,40 @@ gives `P = a·(M/b)`, `Q = b·(M/a)` — both divide `M²` (valuations:
 same for Q, using the inverses). Span ⟹ collision: given `P ∣ M²` with
 `P ≡ −M`, set `g = gcd(P, M)`, `a = P/g`, `b = M/g` — valuations give
 `a, b ∣ M` — and `g(a+b) ≡ 0 (mod u)` with `gcd(g, u) = 1` (as `g ∣ M`)
-cancels to `a + b ≡ 0 (mod u)`. The research framework then reads:
+cancels to `a + b ≡ 0 (mod u)`. Two failure-side invariants follow immediately (C-02-R4), for every
+admissible parameter u: **F(p) > u ⟹ D_u(M) ∩ (−D_u(M)) = ∅** (by the
+definition of the first-working parameter and the equivalence — the
+absence of collisions among genuine failures is a mathematical
+invariant, not an empirical pattern), and **F(p) > u ⟹ 2|D_u(M)| ≤
+φ(u)** (the contrapositive of the pigeonhole sufficiency). Engine
+regression assertions for every layer:
+
+if first_working_parameter > u:
+    assert not collision_present
+    assert 2 * divisor_residue_count <= phi_u
+assert collision_present == centered_span
+
+The research framework then reads:
 
 > One-sided reachability (−1 ∈ D_u(M)) ⟹ centered reachability
 > (D_u(M) ∩ (−D_u(M)) ≠ ∅) ⟺ the census span criterion
 > (∃ P ∣ M²: P ≡ −M (mod u)) — each constructively implying an
 > Erdős–Straus representation.
 
+**The constructive chain, completed (M-03-R4).** Given a span witness
+`PQ = M²` with `P ≡ Q ≡ −M (mod u)`, define
+`y = (M+P)/u` and `z = (M+Q)/u` — positive integers by the congruences —
+and then `1/y + 1/z = u/(M+P) + u/(M+Q) = u(2M+P+Q)/(M² + M(P+Q) + PQ) =
+u(2M+P+Q)/(M(2M+P+Q)) = u/M`, since `PQ = M²`. With
+`x = (p+u)/4` and `M = px` this yields
+`4/p = 1/x + 1/y + 1/z` — verified numerically (u = 11: the witness
+constructions produce exact identities). The chain is self-contained:
+one-sided ⟹ centered ⟺ census-span ⟹ a representation.
+
 (A mathematical clarification, not a proof of universal reachability.
-The Lean formalization `collision_iff_centered_span` with exactly this
-specification is the recorded formalization follow-up; the existing
+The Lean formalization `collision_iff_centered_span` — and
+`centered_span_constructs_representation` for the chain just given —
+remain the recorded formalization follow-ups; the existing
 `CollisionReachability.lean` proves the pigeonhole ⟹ collision direction
 and the centered equivalences, not yet the window form.) Each census
 count below states which predicate it evaluates.
@@ -241,7 +265,7 @@ vacuous under the predicate — the two results must not be conflated.
 `n` span outright. For `r7 ∈ {3, 6}` the certificate is `{1, n, x, n·x}`
 (four residues pairwise distinct: at `r7 = 3`, `x ≡ 6`, `n·x ≡ 4`; at
 `r7 = 6`, `x ≡ 5`, `n·x ≡ 2`). For `r7 = 5` that certificate collapses —
-`s ≡ 2n (mod 7)` gives `x ≡ 3`, `n·x ≡ 1`, only three distinct residues —
+`x ≡ 2n (mod 7)` gives `x ≡ 3`, `n·x ≡ 1`, only three distinct residues —
 and the correct certificate is `{1, 2, n, 2n}`: since `n ≡ 1 (mod 8)`,
 `x = (n+7)/4` is even, so `2 | x` and `2n | n·x`, giving residues
 `{1, 2, 5, 3}` — four distinct. This is exactly the split the Lean proof
@@ -306,16 +330,32 @@ the quadratic residues are `QR = {1, 3, 4, 5, 9}` (with −1 a non-residue,
 discriminative predicate is the negation of QR-purity: since
 `x = (p+11)/4 = 6k+3` for every `p = 24k+1`, `x` always carries the factor
 3 — itself a QR mod 11, so a "QR-carrying factor exists" is vacuous as a
-discriminator. The meaningful necessary condition (the Lean theorem
-`u11_span_fails_of_qr_pure_x`, machine-checked) runs the other way:
-**if every odd prime factor of `x` carries a QR residue mod 11 (x is
-QR-pure), then no divisor of `(p·x)²` carries a non-QR residue and the
-SPAN FAILS** — contrapositively, a spanning u = 11 record carries an odd
-prime factor with a NON-QR residue; the census-level reading holds
-0-mismatch over the tested population. That non-QR-carrier condition is
-*sufficient* for the span in exactly the classes `r11 ∈ {2, 6, 7, 10}`
-(the span-side there: the parity lock on the non-QR carrier's
-multiplicity decides). In the
+discriminator. The meaningful negative determination (the Lean theorem
+`u11_span_fails_of_qr_pure_x`, `U11Layer.lean:215`, machine-checked)
+runs under **both** its hypotheses `p ≡ QR (mod 11)` AND `x` QR-pure:
+**for p mod 11 in QR₁₁, if every prime factor of `x` is a QR modulo 11,
+then every divisor of `M² = (p·x)²` is a QR; since M is then a QR and
+−1 is a non-QR mod 11, the target −M is a non-QR residue and the census
+span criterion fails.** (M-01-R4 correction: the v1.26.3 prose dropped
+the p-QR hypothesis — without it p itself, a divisor of M², can carry
+the non-QR residue; the Lean declaration carries it as its `hqr`
+argument. The census corroboration is exact: in the p-QR classes the
+cnt = 0 cells — x QR-pure — are 100% fail rows.) The contrapositive
+carries the same restriction: `p ≡ QR (mod 11)` and a spanning u = 11
+record ⟹ `x` carries a prime factor with a non-QR residue.
+
+**The sufficiency claim in the p-non-QR classes is retired (M-02-R4).**
+In the classes `p mod 11 ∈ {2, 6, 7, 10}` the non-QR carrier's
+existence is *automatic*: `x = (p+11)/4 ≡ 3p (mod 11)` with 3 a QR
+transports p's non-QR character to x, and x's factorization then
+necessarily contains a non-QR prime of odd total multiplicity — so that
+condition cannot discriminate there. The committed cells refute the
+bare sufficiency as well (the v021-gate census `U11PCNT3`: at `r11 = 2`,
+the one-non-QR-carrier cell holds 5,843 fail records). The discriminating
+structure inside those classes is the non-QR carrier's multiplicity
+parity interacting with the count gradient — a per-cell census fact, not
+a sign condition; the earlier "sufficient in exactly {2, 6, 7, 10}"
+reading is withdrawn as not census-faithful. In the
 QR classes `{1, 3, 4, 5, 9}` the condition is necessary-not-sufficient, and
 the impure cells decompose further: the parity lock (the non-QR odd-prime
 multiplicities are even in the QR-n̄ classes, odd in the non-QR classes,
@@ -330,7 +370,7 @@ span-e targets).
 `P = p^j·e` with `j ∈ {0, 1, 2}` and `e ∣ x²` (`gcd(p, x) = 1`). The
 complementary divisor `Q = M²/P` swaps `j ↔ 2 − j`, so the `j = 2` branch
 pairs with the `j = 0` branch through their co-divisors: two *effective*
-routes, `P = e` (`e ∣ x²`, `e ≡ −M̄`) and `P = p·e` (`e ≣ −x̄`), with the
+routes, `P = e` (`e ∣ x²`, `e ≡ −M̄`) and `P = p·e` (`e ≡ −x̄`), with the
 ordinary-divisor window (`e ∣ x`) as the core case and a small minority
 requiring the full squared window (`e ∤ x`, `e ∣ x²`) — the census isolates
 that minority at 2.0% of `r11 = 1`, 0.7% at `r11 = 4`, 1.46% at `r11 = 2`,
@@ -456,7 +496,8 @@ and 5 — the nonnegativity of the E-030 deficit as a theorem — with the
 D-set-as-Finset foundation `uDset` now available at any modulus). The Lean
 joint audited set stands at **65**.
 
-*The u = 31 program (E-039–E-041, the collision-regime transition).* The
+*The u = 31 program (E-039–E-041): corrected census classification and
+collision structure.* The
 chain's admissible layers are exactly the `u ≡ 3 (mod 4)` parameters — the
 u = 29 skip is structural once more: `u = 29 = 1 (mod 4)` forces
 `p + 29 = 24k + 30`, never divisible by 4 evenly for `p = 24k + 1`, so no
@@ -482,8 +523,10 @@ outside {7, 11, 15, 19, 23, 31} — a set that includes the fw = 27 spanners
    P = −M (mod 31) (since d = −1 and M is a unit mod 31), which is exactly
    the census's centered-span window at u = 31 — so every pair-carrier
    satisfies the span window there, and the machine-checked
-   collision ⟹ centered-span chain (R4/R5) extends this to every collision
-   pair. A genuine `fw > 31` record therefore cannot carry any u = 31
+   pigeonhole ⟹ collision ⟶ opposite-pair chain (R4/R5,
+   `CollisionReachability.lean` — the collision ⟹ window-span extension is
+   the mathematical equivalence above, its Lean declaration the recorded
+   follow-up) extends this to every collision pair. A genuine `fw > 31` record therefore cannot carry any u = 31
    collision.
 2. *Empirical — the record sample (E-088) and the FULL population
    (E-089).* A dump-and-verify run of the committed v0.31 engine
@@ -517,8 +560,7 @@ rate by `|D31|` is 0% below 6, 100% at 6/7/9, and 50.2% at the |D| ≥ 11
 mass bucket; **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
 Each (1, 30) carrier satisfies the one-sided criterion `−1 ∈ D31(M)`
 (the divisor 1 carries the (1, …) side always, and 30 = −1 (mod 31)), is
-pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the
-E-088 verification — spans at u = 27 with the u = 31 span window also
+pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
 satisfied: the pair carries a constructive one-sided witness at u = 31
 (the z = my solution) AND the centered-span window divisor (P = M/d).
 The historical reading that this population "fails the parametric span at
@@ -788,9 +830,7 @@ finset-machinery route staged, landed at E-082 on the E-081
 inequality. The remaining strengthening, the deficit's positive
 characterization, landed at E-084: the floor is the constant 1 (sharp,
 with the uniform-pigeonhole constant provably absent — every constant K
-refuted by the prime-power witness family), the M/u-restricted pigeonhole
-is exact under its fiber-bound antecedent, and the unrestricted domain's
-negative determination holds.
+refuted by the prime-power witness family), the M/u-restricted pigeonhole follows from its fiber-bound antecedent (a one-directional implication; the converse is false), and the unrestricted domain's negative determination holds.
 
 *The research pieces (E-083/E-084).* The remaining program content
 landed as theorems. The **orbit-window cell model** (E-083): the forward
@@ -829,8 +869,10 @@ first fiber, exceeding K = 3, while τ(28) = 6 ≤ 3·2 = 6 satisfies the
 aggregate bound exactly; gcd(28, 3) = 1. Note the pair M = 8, K = 2 does
 NOT work — both of its fibers hold exactly K divisors).
 The multiplication inequality is the theorem's stated form;
-for `K > 0` its division corollary reads `|D_u(M)| ≥ τ(M)/K`, with K a
-positive integer (natural-number division needs the qualifier).
+for `K > 0` its rational-division corollary reads `|D_u(M)| ≥ τ(M)/K`
+(τ/(K) as a rational; K a positive integer) — and in integer form the
+strongest equivalent bound is `|D_u(M)| ≥ ⌈τ(M)/K⌉` (natural-number
+division in Lean truncates; name the intended ring).
 
 *Independent validation (E-020, R9).* A standalone Pollard-rho +
 Miller-Rabin reimplementation (no shared code with the C engines)
@@ -867,7 +909,8 @@ hypotheses: `0 < u` and `gcd(M, u) = 1` — the divisibility makes every
 divisor of M a unit mod u (the inverse set D⁻¹ in the equivalence and the
 totient bound in the pigeonhole need exactly this), plus `0 < M` so the
 divisor set is nonempty. The review's
-boxed criterion is machine-checked; the factorization-window form
+boxed criterion is proved mathematically (accepted; the Lean form
+`collision_iff_centered_span` pending); the factorization-window form
 (`∏ q^[−e, e]` = D·D⁻¹) remains the R4-lane extension.
 
 Machine-checked 2026-11-26 (R8, joint audited set 15 + 35 + 5 = 55, all
@@ -878,9 +921,7 @@ results on the axiom trio `[propext, Classical.choice, Quot.sound]`, with
 | --- | --- | --- |
 | `ResidualPrimes.U3Boundary` (5 theorems) | the u = 3 layer: the constructive even-`x` span at `T = 2`, the predicate exclusion, the composed iff (its even side vacuous under the predicate) | E-012; comment-only edits reviewed in PR #32 |
 | `ResidualPrimes.U7Layer` (13 theorems) | the u = 7 layer: the per-class span/pigeon theorems at `r7 = 3/5/6`, the three conditional 5-window spans, the 2-orbit closure lemma, and both directions of the composition-level iff (`u7_span_fails_of_orbit_primes`, `u7_pigeon_of_orbit_breaker` with the `{n, x, q, 2q}` four-residue pigeon) | E-013/E-015/E-019 |
-| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x` in `U11Layer.lean`: for QR-n̄ classes with
-QR-pure `x` — `x` is always odd at u = 11 — no divisor of `(p·x)²`
-carries a non-QR residue, so the span criterion fails — the E-022 census fact as a theorem) | E-025/E-027 |
+| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x` in `U11Layer.lean`: for QR-n̄ classes with QR-pure `x` — `x` is always odd at u = 11 — no divisor of `(p·x)²` carries a non-QR residue, so the span criterion fails; the E-022 census fact as a theorem) | E-025/E-027 |
 
 The iff's machine-checked directions cover the failing classes under a
 span-test hypothesis; the census statement above names the population each
@@ -917,5 +958,12 @@ nor its predecessor establishes the Erdős–Straus conjecture.
 
 ## Appendix
 
-Data, algorithms, and reproducibility: `DATA_MANIFEST.md` (SHA-256 manifest,
-re-runnable via `tests/verify_manifest.py`).
+**Provenance (E-15).** Repository: `github.com/pottertech/erdos-straus-conjecture`
+(branch `paper2-residual-primes`; the release tag `paper2-v1.26.4` points at
+this manuscript's tree). The record series: the tags `paper2-v1.7` through
+`paper2-v1.26.4`. Datasets, algorithms, and reproducibility:
+`DATA_MANIFEST.md` (the SHA-256 manifest, re-runnable via
+`tests/verify_manifest.py`; 181 pinned rows). The Lean evidence:
+`ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
+`ErdosStrausConjecture_src/axiom_audit_*.txt` and
+`verification_nano/axiom_audit.log`.
