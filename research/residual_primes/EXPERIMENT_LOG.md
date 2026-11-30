@@ -3111,3 +3111,45 @@ Gates: the manifest 181/181, the audit Pass: 6 Fail: 0. The count basis
     twice lost to the stale-write pattern before persisting; the final
     tree carries them — "the u = 11 prime layer" and the
     representation-completeness sentence re-referenced to the invariant.)
+
+---
+
+**E-093 (2026-11-30): the v1.26.6 review remediation — the freeze-candidate
+release (v1.26.7).**
+
+The v1.26.6 review: conditional PASS; all high-severity blockers CLOSED;
+the recommendation = make the localized corrections, then freeze.
+Verified and applied:
+
+1. **M-03-R7 (the cls-partition precedence).** Verified directly in the
+   engine source (`third_party_independent_mod840.cpp`):
+   `int cls = c.par ? (c.non ? 1 : 0) : 2;` — cls 0 = every qualifying
+   witness ≤ M divides M (parametric witness exists AND no nonparametric
+   witness); cls 1 = both witness classes exist (the precedence prefers
+   cls 1 whenever a nonparametric witness exists, exactly as the review
+   requested); cls 2 = no qualifying witness divides M. The manuscript's
+   "smallest qualifying witness" cls-0 phrasing (which conflated the
+   engine's separate first-witness table with the all-witness intrinsic
+   classification) replaced by the actual partition.
+
+2. **F-02-R7.** The stale `(v1.26.5): 87` inventory label made
+   version-free ("The current formalization inventory: 87 audited
+   theorem names..."), per the review's preference and consistent with
+   the release-metadata single-source rule the appendix now states.
+
+3. **E-02/E-03/E-06/E-07.** The `F(p)` forward reference corrected to
+   "as defined below"; the sentence boundary inserted before the
+   definition ("The first-working parameter of the prime p is then..."),
+   completing the M-02-R6 parenthetical; the u = 11 layer redundancy
+   removed; the duplicated 2,176/2,613 statistic removed (the
+   collision-PRESENCE rates sentence now states its population once).
+
+Deferred per the review's own framing: E-01 (the publication-edition
+restructure), E-04 (the renderer's row splitting), the journal-style
+restructuring, the Lean follow-ups (collision_iff_centered_span,
+centered_span_constructs_representation, the failure-side invariants),
+and the census-engine regression implementation.
+
+The freeze disposition: the next acceptance review restricted to the
+changed passages and the release-integrity checks; no further
+remediation cycles.

@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.6 (2026-11-30, the correction-only release per the v1.26.5 review (HOLD — targeted corrections; no research expansion): M-01-R6 the regression guard corrected from <= to > with the added F(p) = u collision assertion and the truth-table cases; M-02-R6 the reversed implication-strength characterization corrected (the centered criterion = more general than the one-sided divisor criterion, which implies it); M-03-R6 the M_u parameter-dependency notation + the "not requiring the existence of a successful parameter" phrasing; M-04-R6 the cls-1 case documented and the cls-2 = one-sided-absence identity stated; C-03-R6 the |D31|-rate denominators identified (the historical bucket's |D|-cells vs the collision-carrying subset); R-01/E-11/E-12 the appendix provenance synchronized to the current release; E-02 the opening table's pending-status restored to its row; E-03/E-04 the cross-references aligned; E-08/E-10 the wording; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.6 points here)
+**Version:** v1.26.7 (2026-11-30, the final correction release of the remediation cycle — freeze-candidate per the v1.26.6 review's conditional PASS (no high-severity defects; "the next acceptance review should be restricted to the changed passages and release-integrity checks"): M-03-R7 the cls-partition precedence verified IN THE ENGINE SOURCE (`cls = par ? (non ? 1 : 0) : 2` in `third_party_independent_mod840.cpp`: cls 0 = every qualifying witness divides M (parametric witness exists, no nonparametric witness); cls 1 = both classes (the precedence prefers 1 whenever a nonparametric witness exists); cls 2 = no qualifying witness divides M — the "smallest witness" phrasing replaced by the actual all-witness predicate); F-02-R7 the inventory label made version-free per the release-metadata single-source rule (the stale v1.26.5 reference removed); E-02 the F(p) forward reference corrected to below; E-03 the sentence boundary inserted before the definition; E-06 the u = 11 layer redundancy removed; E-07 the duplicated 2,176/2,613 statistic removed; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.7 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -83,8 +83,7 @@ invariant, not an empirical pattern), and **F(p) > u ⟹ 2|D_u(M)| ≤
 φ(u)** (the contrapositive of the pigeonhole sufficiency). Proposed engine regression assertions for every layer — stated
 mathematically here; they are NOT yet asserted in any census engine
 (implementing them is the recorded engine-lane follow-up, and they would
-have flagged the E-039 fate-gate defect automatically). With `F(p)` as
-defined above, the absent case is handled explicitly (`F(p) = +∞`, so
+have flagged the E-039 fate-gate defect automatically). With `F(p)` as defined below, the absent case is handled explicitly (`F(p) = +∞`, so
 the guard below is simply true there):
 
 ```python
@@ -139,7 +138,9 @@ successful set (the tested predicate: the census span criterion
 ∃ P ∣ M², P ≡ −M (mod u), stated exactly in the framework above —
 equivalent to opposite-residue reachability by the collision–span
 equivalence, and a more general condition than the one-sided divisor
-criterion, which implies it rather than the reverse)
+criterion, which implies it rather than the reverse).
+
+The first-working parameter of the prime `p` is then
 `F(p) = min S(p)` when `S(p) ≠ ∅` and **`F(p) = +∞` when `S(p) = ∅`**,
 where `M_u = p(p+u)/4` records the parameter dependency:
 `S(p) = {u ∈ A(p) : D_u(M_u) ∩ (−D_u(M_u)) ≠ ∅}` (M-01-R5/M-03-R6:
@@ -222,10 +223,14 @@ the CORRECTED (E-072) note at the manuscript's close.
 "nonparametric-only" classification is PER-FIRST-WORKING-PARAMETER: the
 third-party engine partitions each record at its own `F(p)` by the
 span-witness scan bounded by M (the M²-divisor window, `d ≤ M`, target
-`d ≡ −M (mod u)`): cls 0 = the smallest qualifying witness divides M (a
-parametric witness, i.e. a one-sided witness at this layer); cls 1 = both
-witness classes exist ≤ M; cls 2 = **no qualifying witness ≤ M divides
-M** — every witness of the centered-span criterion at the
+`d ≡ −M (mod u)`): cls 0 = every
+qualifying witness ≤ M divides M (a parametric witness exists — i.e. a
+one-sided witness at this layer — AND no nonparametric witness);
+cls 1 = both witness classes exist ≤ M (the source's precedence picks
+this over cls 0 whenever a nonparametric witness exists — verify:
+`cls = par ? (non ? 1 : 0) : 2`, read directly from
+`third_party_independent_mod840.cpp`); cls 2 = **no qualifying witness
+≤ M divides M** — every witness of the centered-span criterion at the
 first-working layer is nonparametric. The cls-2 condition is exactly the
 absence of a one-sided witness at that layer, by the reversible identity
 `P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)` (P = M/d with d ≡ −1; both
@@ -344,8 +349,8 @@ The u = 7 hard core — the 414,261 fail records, **17.52% of the (H24)
 class** — is fully rescued off-parameter by the E-011 census (zero
 no-pigeon records at any admissible `u' ≤ 255`).
 
-*The u = 11 layer (E-021–E-026; the u = 11 prime layer — the composite
-layers begin at u = 15).* The same
+*The u = 11 prime layer (E-021–E-026; the composite layers begin at
+u = 15).* The same
 program run at the next H24-compatible layer, `u = 11`, with the census
 corrected once and the correction stated in place (the historical trace lives
 in the log entries; the facts below are the corrected ones).
@@ -603,7 +608,7 @@ cells (the denominator = the historical failure bucket's |D|-cells —
 subset, whose members carry a collision by definition) is 0% below 6,
 100% at 6/7/9, and 50.2% at the |D| ≥ 11 mass bucket; the
 minimal-pair distribution's population IS the collision-carrying
-subset (2,613, with 2,176 = 83.3% at the (1, 30) pair); **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
+subset (2,613); **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
 Each (1, 30) carrier satisfies the one-sided criterion `−1 ∈ D31(M)`
 (the divisor 1 carries the (1, …) side always, and 30 = −1 (mod 31)), is
 pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
@@ -940,7 +945,7 @@ modules compile separately — a dedicated audit-and-pin lane, not the
 root library's certified CI build; the CI axiom gate applies before any
 count depends on a new result.
 
-**The current formalization inventory (v1.26.5): 87 audited theorem names — 72 audited src theorem names across the ResidualPrimes modules
+**The current formalization inventory: 87 audited theorem names — 72 audited src theorem names across the ResidualPrimes modules
 and 15 nano theorems in `verification_nano/`; the U15Layer audit covers
 37 declarations (34 public theorems + the three definitions
 `crtPair`/`uDset`/`crtPair2`, two of them axiom-free; 35 axiom lines, 0
