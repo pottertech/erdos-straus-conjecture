@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.5 (2026-11-30, the fifth review-remediation release — the close-out per the v1.26.4 review (conditional acceptance, no high-severity defects): M-01-R5 F(p) defined with the explicit +∞ case (A(p), S(p)) making the failure-side invariants hypothesis-free; M-03-R5 the non-QR multiplicity-parity wording exact; M-05-R5 the 22,222 cohort's per-first-working-parameter nonparametric-only definition stated from the engine source; C-02-R5 the regression assertions as an indented code block with the proposed-not-executed status; C-03-R5 the zero-collision observations re-referenced to the proved invariant; C-04-R5 the collision-carrying subset (2,613) distinguished from the historical failure bucket (5,889); F-01/R5 the inventory label current; F-02-R5 the constructive criterion's status (mathematically established, Lean pending); the E-item batch; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.5 points here)
+**Version:** v1.26.6 (2026-11-30, the correction-only release per the v1.26.5 review (HOLD — targeted corrections; no research expansion): M-01-R6 the regression guard corrected from <= to > with the added F(p) = u collision assertion and the truth-table cases; M-02-R6 the reversed implication-strength characterization corrected (the centered criterion = more general than the one-sided divisor criterion, which implies it); M-03-R6 the M_u parameter-dependency notation + the "not requiring the existence of a successful parameter" phrasing; M-04-R6 the cls-1 case documented and the cls-2 = one-sided-absence identity stated; C-03-R6 the |D31|-rate denominators identified (the historical bucket's |D|-cells vs the collision-carrying subset); R-01/E-11/E-12 the appendix provenance synchronized to the current release; E-02 the opening table's pending-status restored to its row; E-03/E-04 the cross-references aligned; E-08/E-10 the wording; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.6 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -37,8 +37,7 @@ review-accepted there; see `THEOREM_REGISTRY.md`):
 | Layer | Criterion | Meaning | Status |
 | --- | --- | --- | --- |
 | One-sided reachability | `−1 ∈ D_u(M)` | a parametric witness exists | machine-checked |
-| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence is machine-checked (R4's landed form), the mathematical equivalence and constructive proof established;
-full Lean formalization pending (R4) |
+| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence machine-checked (R4); the window equivalence + the constructive chain established mathematically; full Lean formalization pending (R4) |
 | Erdős–Straus representation | `4/p = 1/x + 1/y + 1/z` | explicit constructive solution | machine-checked |
 
 **The five notions this paper distinguishes** (the M-01 glossary; applied at
@@ -93,9 +92,11 @@ the guard below is simply true there):
 # centered_span are independently evaluated (the two legs of the
 # equivalence).
 assert collision_present == centered_span          # the equivalence, always
-if first_working_parameter <= u:                   # i.e. S(p) nonempty, F(p) finite
+if first_working_parameter > u:                    # the invariant: F(p) > u
     assert not collision_present                   # the no-collision invariant
     assert 2 * divisor_residue_count <= phi_u      # the pigeonhole contrapositive
+if first_working_parameter == u:                   # F(p) = u: the span holds HERE
+    assert collision_present                       # by definition of F(p)
 ```
 
 The research framework then reads:
@@ -135,12 +136,16 @@ candidate in the constructive span criterion `T ∣ M², T ≡ −M (mod u)`
 (`u7Span` in the Lean). `F(p)` is the first-working parameter: for `A(p) = {3, 7, …, 2p−3}` the
 admissible set and `S(p) = {u ∈ A(p) : D_u(M) ∩ (−D_u(M)) ≠ ∅}` the
 successful set (the tested predicate: the census span criterion
-∃ P ∣ M², P ≡ −M (mod u), stated exactly in the framework above — a
-stronger property than the existence of any parametric solution),
-`F(p) = min S(p)` when `S(p) ≠ ∅` and **`F(p) = +∞` when `S(p) = ∅`**
-(M-01-R5: universal reachability — `S(p) ≠ ∅` for every residual prime —
-is the open question, so the ∞ case must be explicit for the
-failure-side invariants below to be hypothesis-free). `fw` in the census records denotes
+∃ P ∣ M², P ≡ −M (mod u), stated exactly in the framework above —
+equivalent to opposite-residue reachability by the collision–span
+equivalence, and a more general condition than the one-sided divisor
+criterion, which implies it rather than the reverse)
+`F(p) = min S(p)` when `S(p) ≠ ∅` and **`F(p) = +∞` when `S(p) = ∅`**,
+where `M_u = p(p+u)/4` records the parameter dependency:
+`S(p) = {u ∈ A(p) : D_u(M_u) ∩ (−D_u(M_u)) ≠ ∅}` (M-01-R5/M-03-R6:
+universal reachability — `S(p) ≠ ∅` for every residual prime — is the
+open question, so the ∞ case must be explicit for the failure-side invariants stated
+above to hold without assuming the existence of a successful parameter; the admissibility and domain hypotheses still apply). `fw` in the census records denotes
 the same first-working quantity. Overlined residues (M̄, x̄) are residues
 modulo the layer u in context; where two layers' `x` values co-occur,
 subscripts (x₃, x₇, x₁₁) read as each layer's own `(p+u)/4`. `pres` in the census rows is the record's residue-signature label — the
@@ -218,10 +223,15 @@ the CORRECTED (E-072) note at the manuscript's close.
 third-party engine partitions each record at its own `F(p)` by the
 span-witness scan bounded by M (the M²-divisor window, `d ≤ M`, target
 `d ≡ −M (mod u)`): cls 0 = the smallest qualifying witness divides M (a
-parametric witness), cls 2 = **no qualifying witness ≤ M divides M** —
-every witness of the centered-span criterion at the first-working layer
-has `P ∤ M`. It says nothing about other admissible parameters and is
-not a "no one-sided witness in range" claim. The 22,222-prime cohort is
+parametric witness, i.e. a one-sided witness at this layer); cls 1 = both
+witness classes exist ≤ M; cls 2 = **no qualifying witness ≤ M divides
+M** — every witness of the centered-span criterion at the
+first-working layer is nonparametric. The cls-2 condition is exactly the
+absence of a one-sided witness at that layer, by the reversible identity
+`P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)` (P = M/d with d ≡ −1; both
+directions hold since M is a unit mod u). The classification is
+per-first-working-layer and says nothing about other admissible
+parameters — not a "no one-sided witness in range" claim. The 22,222-prime cohort is
 a research starting point, not the complete unresolved domain: every
 cohort prime already has a valid representation; the eventual universal
 proof addresses all residual primes.
@@ -586,9 +596,13 @@ they span (at 27), and the rescue scan covers them.
 **The delicate-class shape at u = 31 (E-040/E-041, re-scoped by E-088).**
 The mechanism census decodes the collision-carrying subset (the 2,613
 records — not the historical failure bucket, 5,889), which E-088
-identifies as the fw = 27 spanners carrying a u = 31 pair: the collision
-rate by `|D31|` is 0% below 6, 100% at 6/7/9, and 50.2% at the |D| ≥ 11
-mass bucket; **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
+identifies as the fw = 27 spanners carrying a u = 31 pair: the collision-PRESENCE rate by `|D31|` over the HISTORICAL census
+cells (the denominator = the historical failure bucket's |D|-cells —
+5,889 records split by |D| — NOT the 2,613-record collision-carrying
+subset, whose members carry a collision by definition) is 0% below 6,
+100% at 6/7/9, and 50.2% at the |D| ≥ 11 mass bucket; the
+minimal-pair distribution's population IS the collision-carrying
+subset (2,613, with 2,176 = 83.3% at the (1, 30) pair); **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
 Each (1, 30) carrier satisfies the one-sided criterion `−1 ∈ D31(M)`
 (the divisor 1 carries the (1, …) side always, and 30 = −1 (mod 31)), is
 pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
@@ -824,7 +838,7 @@ to the sweep exactly — the complete first-working distribution):
 > the (H24) residual **ZERO**.
 
 The per-link conditional rescue rates fluctuate across the late layers
-(the minimum observed late-layer rescue rate (15.38% at u = 67) at u = 67 against the 100% at u = 83) — the "asymptotic
+(the minimum observed late-layer rescue rate (15.38% at u = 67) against the 100% at u = 83) — the "asymptotic
 band" and "ladder floor" readings withdrawn as artifacts. The empirical statement:
 every hard-case prime in [10^7, 10^9) has F(p) ≤ 83 (the standing banner
 untouched; computation never closes a universal claim). The per-layer span
@@ -991,11 +1005,11 @@ nor its predecessor establishes the Erdős–Straus conjecture.
 ## Appendix
 
 **Provenance (E-15).** Repository: `github.com/pottertech/erdos-straus-conjecture`
-(branch `paper2-residual-primes`; the release tag `paper2-v1.26.4` points at
-this manuscript's tree). The record series: the tags `paper2-v1.7` through
-`paper2-v1.26.4`. Datasets, algorithms, and reproducibility:
+(branch `paper2-residual-primes`; the release tag `paper2-v1.26.6` points at this manuscript's tree). The record series: the tags `paper2-v1.7` through `paper2-v1.26.6`. Datasets, algorithms, and reproducibility:
 `DATA_MANIFEST.md` (the SHA-256 manifest, re-runnable via
-`tests/verify_manifest.py`; 181 pinned rows). The Lean evidence:
-`ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
+`tests/verify_manifest.py`; 181 pinned rows). The current release metadata (the version, the date, the tag, the manifest
+row count, the audited theorem count) is generated from the release
+build's single source at publication time (R-01-R6) — not hand-synced
+across paragraphs. The Lean evidence: `ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
 `ErdosStrausConjecture_src/axiom_audit_*.txt` and
 `verification_nano/axiom_audit.log`.

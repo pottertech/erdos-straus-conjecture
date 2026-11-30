@@ -3054,3 +3054,55 @@ close-out list, worked:
 
 The freeze decision follows a successful targeted re-review of this
 release. The standing banner is unchanged.
+
+---
+
+**E-092 (2026-11-30): the v1.26.5 review remediation — the correction-only
+close (v1.26.6).**
+
+The v1.26.5 review: HOLD — targeted corrections; the principal proofs
+PASS; one high-priority technical blocker, all mine (M-01-R6 — the
+regression-guard's comparison operator reversed in my own fenced block).
+Every finding verified before adoption:
+
+1. **M-01-R6 (the blocker).** My `if first_working_parameter <= u:`
+   guard asserts the no-collision invariant exactly backwards: at
+   u = F(p) the collision exists by F(p)'s definition, so the printed
+   guard would reject precisely the span successes. Fixed to
+   `if first_working_parameter > u:` with the reviewer's truth table
+   (F(p) > u → the invariant applies; F(p) = u → the collision asserted;
+   F(p) < u → nothing asserted; F(p) = +∞ → the no-collision side never
+   contradicted) plus the additional `F(p) = u ⟹ collision_present`
+   check. A manuscript-level code defect only — the engines are
+   unaffected (the assertions are proposed-not-executed, as disclosed).
+
+2. **M-02-R6.** My "a stronger property than the existence of any
+   parametric solution" was reversed: the centered census criterion is
+   the MORE GENERAL condition — the one-sided divisor criterion implies
+   it (P = M/d), not the reverse. Corrected with the reviewer's wording.
+
+3. **M-04-R6.** The cls-2 = one-sided-absence identity stated explicitly
+   (`P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)`, both directions, M a
+   unit mod u) and the engine's cls = 1 case (both witness classes exist)
+   documented alongside cls 0/cls 2.
+
+4. **C-03-R6.** The |D31| collision rates' denominators identified: the
+   0%/100%/50.2% rates run over the historical failure bucket's |D|-
+   cells (5,889 records split by |D|), while the minimal-pair
+   distribution's population is the collision-carrying subset (2,613;
+   2,176 = 83.3% at (1, 30)).
+
+5. **R-01-R6/E-11/E-12.** The appendix provenance synchronized to the
+   current release tag, and the release-metadata single-source rule
+   recorded (the version/date/tag/manifest-count/theorem-count fields
+   generated from the publication's metadata source, never hand-synced).
+
+6. **M-03-R6/E-02..E-12.** The M_u parameter-dependency notation; the
+   "not requiring the existence of a successful parameter" phrasing (the
+   admissibility and domain hypotheses still apply); the cross-references
+   aligned to the actual definition order; the opening table's
+   pending-status returned to its row (an embedded newline had split the
+   row in the rendered PDF); the duplicated late-layer phrase removed.
+
+Gates: the manifest 181/181, the audit Pass: 6 Fail: 0. The count basis
+87 = 72 + 15 stands. The freeze follows this release's re-review.
