@@ -99,9 +99,9 @@ itself (the census-labelling convention — see the u = 7 section's
 restored semantics: the engines' v₂ buckets read v₂(x)). `T` is the span
 candidate in the constructive span criterion `T ∣ M², T ≡ −M (mod u)`
 (`u7Span` in the Lean). `F(p)` is the first-working parameter: the least
-admissible u whose census span criterion holds (the tested predicate; the
-censused mechanism — the centered-span window of section 7 — not the
-existence of any parametric solution). `fw` in the census records denotes
+admissible u whose census span criterion holds (the tested predicate; the censused mechanism — the span criterion ∃ P ∣ M², P ≡ −M (mod u),
+stated exactly in the framework above — not the existence of any
+parametric solution). `fw` in the census records denotes
 the same first-working quantity. Overlined residues (M̄, x̄) are residues
 modulo the layer u in context. `pres` in the census rows is the record's residue-signature label — the
 residue class whose span-side target realizes, e.g. `pres = 7` at
