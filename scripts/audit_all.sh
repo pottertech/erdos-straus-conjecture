@@ -74,7 +74,12 @@ elif command -v lake &> /dev/null; then
         # normal path, and fail plainly if no log could be created
         # at all (PR #103 review minors).
         if [ -n "$U15_LOG" ]; then
-            trap 'rm -f "$U15_LOG"' EXIT INT TERM
+            # EXIT removes the log; INT and TERM remove it and stop
+            # the audit, so an interrupt is not swallowed (PR #105
+            # review should-fix).
+            trap 'rm -f "$U15_LOG"' EXIT
+            trap 'rm -f "$U15_LOG"; exit 130' INT
+            trap 'rm -f "$U15_LOG"; exit 143' TERM
         fi
         if [ -n "$U15_LOG" ]; then
             lake build ErdosStrausConjecture.ResidualPrimes.U15Layer > "$U15_LOG" 2>&1
