@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.1 (2026-11-29, the review-remediation release on the close-out: the research pieces E-083/E-084 — the census-constrained cell model, the fold corollary's final form — and the review remediation E-086, with PRs #101/#102/#105's record corrections incorporated; the count basis 87 = 72 audited src theorem names + 15 nano, the no_uniform_uDset_pigeon quantifier corrected, the audit byte-identity confirmed by a fresh recorded run; the tag paper2-v1.26 points here)
+**Version:** v1.26.2 (2026-11-30, the second review-remediation release: the v1.26 and v1.26.1 review remediations — the count basis 87 = 72 audited src theorem names + 15 nano; the no_uniform_uDset_pigeon quantifier corrected; the audit byte-identity confirmed by a fresh recorded run; the v1.26.1 review's blockers M-01-R2 and M-02-R2 resolved at the census source and the record level (E-088); the tag paper2-v1.26.2 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -48,15 +48,22 @@ every occurrence of the word span below):
 - **Centered divisor-span witness**: the same pair condition read as a
   reachability statement; the implication One-sided ⟹ Centered ⟹
   Representation above is about this notion.
-- **Parametric span**: the z=my/parametric criterion the census engines
-  evaluate at a fixed layer — a narrower predicate than centered
-  reachability.
+- **Parametric span (the census's evaluated predicate)**: the
+  centered-span window the census engines evaluate at a fixed layer —
+  ∃ P ∣ M² with P ≡ −M (mod u) (Q = M²/P exact, both ≡ −M): a predicate
+  distinct from the existence of any z = my parametric solution.
+- **One-sided criterion**: ∃ d ∣ M with d ≡ −1 (mod u); it constructs a
+  parametric solution (z = my) AND satisfies the census's centered-span
+  window (P = M/d) — the E-088 bridge.
 - **First-working-parameter (fw) classification**: the layer at which a
   record's parametric span first succeeds.
 
-In particular, a record can carry an opposite-residue collision at layer u
-while failing the parametric span at that same layer — the predicates are
-distinct, and each census count below states which one it evaluates.
+The predicates are distinct, and each census count below states which one
+it evaluates. (The v1.26.1 instance qualifier that a record can carry a
+collision "while failing the parametric span" is withdrawn by E-088: the
+one-sided criterion constructively satisfies the census's span window at
+the same layer, and the u = 31 census's failure labels were the fw = 27
+population's stale fate-bookkeeping.)
 
 One-sided ⟹ centered; centered ⟹ representation (constructive). The open
 problem is establishing the middle layer universally.
