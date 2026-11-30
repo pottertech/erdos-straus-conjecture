@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.7 (2026-11-30, the final correction release of the remediation cycle — freeze-candidate per the v1.26.6 review's conditional PASS (no high-severity defects; "the next acceptance review should be restricted to the changed passages and release-integrity checks"): M-03-R7 the cls-partition precedence verified IN THE ENGINE SOURCE (`cls = par ? (non ? 1 : 0) : 2` in `third_party_independent_mod840.cpp`: cls 0 = every qualifying witness divides M (parametric witness exists, no nonparametric witness); cls 1 = both classes (the precedence prefers 1 whenever a nonparametric witness exists); cls 2 = no qualifying witness divides M — the "smallest witness" phrasing replaced by the actual all-witness predicate); F-02-R7 the inventory label made version-free per the release-metadata single-source rule (the stale v1.26.5 reference removed); E-02 the F(p) forward reference corrected to below; E-03 the sentence boundary inserted before the definition; E-06 the u = 11 layer redundancy removed; E-07 the duplicated 2,176/2,613 statistic removed; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.7 points here)
+**Version:** v1.26.8 (2026-11-30, the FREEZE RELEASE per the v1.26.7 review's mathematical PASS ("we are done with the mathematical remediation cycle"): R-01-R8 the appendix release references synchronized to this final tag (no published tag overwritten; a fresh immutable tag paper2-v1.26.8 is cut); E-01-R8 the consolidated-ladder heading reads "per-layer population shares"; E-02-R8 the witness-scan's P ≤ M restriction stated in the absence descriptions; the remediation cycle is CLOSED — Paper 2 now frozen as the living research record of the census program, with the universal reachability obligation correctly open under the standing banner, the Lean follow-ups and the journal restructure recorded as separate future activities; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.8 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -230,8 +230,10 @@ cls 1 = both witness classes exist ≤ M (the source's precedence picks
 this over cls 0 whenever a nonparametric witness exists — verify:
 `cls = par ? (non ? 1 : 0) : 2`, read directly from
 `third_party_independent_mod840.cpp`); cls 2 = **no qualifying witness
-≤ M divides M** — every witness of the centered-span criterion at the
-first-working layer is nonparametric. The cls-2 condition is exactly the
+≤ M divides M** — every witness of the
+centered-span criterion at the first-working layer is nonparametric (all
+qualifying witnesses ≤ M — the canonical smaller member of each
+complementary divisor pair). The cls-2 condition is exactly the
 absence of a one-sided witness at that layer, by the reversible identity
 `P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)` (P = M/d with d ≡ −1; both
 directions hold since M is a unit mod u). The classification is
@@ -632,8 +634,7 @@ decay).* The chain closes exactly at both links: the u = 35 spans 691 +
 the residual 1,380 = 2,071 exact (the u = 35 layer rescues **33.37%**), and
 the u = 39 spans 733 + the residual 647 = 1,380 exact (the rescue
 **53.12%**). The still-failers are **647 = 0.027% of the hard-case
-class**. The pair-presence shares on each layer's fate-labeled population alternate (26.0% at 35, 46.7% at 39); at u = 31 the E-088/E-089 identification re-attributes the collision-carrying subset to the fw = 27 spanners, so these shares describe pair-carrying on history-labeled cohorts, not on the corrected failer cohorts. The ladder's consolidated view (the residual
-record counts and the per-layer rescue rates):
+class**. The pair-presence shares on each layer's fate-labeled population alternate (26.0% at 35, 46.7% at 39); at u = 31 the E-088/E-089 identification re-attributes the collision-carrying subset to the fw = 27 spanners, so these shares describe pair-carrying on history-labeled cohorts, not on the corrected failer cohorts. The ladder's consolidated view (the residual record counts and the per-layer population shares):
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
@@ -1011,11 +1012,12 @@ nor its predecessor establishes the Erdős–Straus conjecture.
 ## Appendix
 
 **Provenance (E-15).** Repository: `github.com/pottertech/erdos-straus-conjecture`
-(branch `paper2-residual-primes`; the release tag `paper2-v1.26.6` points at this manuscript's tree). The record series: the tags `paper2-v1.7` through `paper2-v1.26.6`. Datasets, algorithms, and reproducibility:
+(branch `paper2-residual-primes`; the release tag `paper2-v1.26.8` points at this manuscript's tree). The record series: the tags `paper2-v1.7` through `paper2-v1.26.8`. Datasets, algorithms, and reproducibility:
 `DATA_MANIFEST.md` (the SHA-256 manifest, re-runnable via
-`tests/verify_manifest.py`; 181 pinned rows). The current release metadata (the version, the date, the tag, the manifest
+`tests/verify_manifest.py`; 181 pinned rows). The final release metadata (the version, the date, the tag, the manifest
 row count, the audited theorem count) is generated from the release
-build's single source at publication time (R-01-R6) — not hand-synced
-across paragraphs. The Lean evidence: `ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
+build's single source at publication time (R-01-R6/R8) — the stale
+v1.26.6/v1.26.7 appendix references were caught by the pre-release PDF
+probes, not by hand-syncing. The Lean evidence: `ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
 `ErdosStrausConjecture_src/axiom_audit_*.txt` and
 `verification_nano/axiom_audit.log`.

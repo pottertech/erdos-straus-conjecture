@@ -3153,3 +3153,38 @@ and the census-engine regression implementation.
 The freeze disposition: the next acceptance review restricted to the
 changed passages and the release-integrity checks; no further
 remediation cycles.
+
+---
+
+**E-094 (2026-11-30): the v1.26.7 review — the FREEZE release (v1.26.8).
+The remediation cycle is CLOSED.**
+
+The v1.26.7 review: mathematical PASS across every area; "we are done
+with the mathematical remediation cycle"; the disposition = freeze after
+the release-metadata correction. Applied:
+
+1. **R-01-R8.** The appendix's two stale `paper2-v1.26.6` references
+   (the current-release tag + the historical-series endpoint) synced to
+   the final tag; a FRESH immutable tag paper2-v1.26.8 is cut — no
+   published tag overwritten, per the review's instruction. The
+   single-source note now records that the stale references were caught
+   by the pre-release PDF probes.
+
+2. **E-01-R8.** The consolidated-ladder heading: "the residual record
+   counts and the per-layer population shares" (the percentages are
+   shares of the original 2,364,031 H24 population, not conditional
+   rescue rates at each layer).
+
+3. **E-02-R8.** The witness-scan's P ≤ M restriction stated in the
+   nonparametric-absence descriptions (the canonical smaller member of
+   each complementary divisor pair).
+
+Post-freeze status: the mathematical remediation cycle (E-087–E-093)
+sits behind this release; the universal reachability obligation remains
+open under the standing banner — the Erdős–Straus conjecture is open and
+is not proved by this program; computation never closes a universal
+claim. Future activities, NOT part of this manuscript: the Lean
+declarations (collision_iff_centered_span,
+centered_span_constructs_representation, the failure-side invariants),
+the census-engine regression implementation, and the journal-style
+restructure.
