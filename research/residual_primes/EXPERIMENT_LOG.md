@@ -2743,3 +2743,78 @@ rule. What was found, verified against the committed
   `#check` ascription of the corrected statement fails to elaborate
   if the theorem's shape changes; the repair session verified it
   passes on the corrected statement and fails on the E-084 form.
+
+---
+
+**E-088 (2026-11-30): the v1.26.1 review remediation — the u = 31 collision
+population identification (R8-adjacent, manuscript + census lane).**
+
+The independent review of v1.26.1 raised two release blockers: M-01-R2
+(the 2,176-record one-sided-versus-parametric-span contradiction) and
+M-02-R2 (the false four-residue certificate at u = 7 for p ≡ 5 (mod 7)).
+Both are resolved; the resolution of the first required going to the
+census source.
+
+1. **M-02-R2 (the certificate).** The reviewer's counterexample verifies:
+   for `4·x = n + 7` with `n ≡ 5 (mod 7)`, `x ≡ 2n (mod 7)` collapses
+   `{1, n, x, n·x}` to three residues (`x ≡ 3`, `n·x ≡ 1`). The repair is
+   the certificate `{1, 2, n, 2n}` — valid since `n ≡ 1 (mod 8)` makes
+   `x = (n+7)/4` even, so `2 ∣ x` and `2n ∣ n·x`, giving `{1, 2, 5, 3}` —
+   four distinct. **The Lean was correct throughout**:
+   `u7_pigeon_of_mod7_five` carries the explicit hypothesis
+   `(hx2 : 2 ∣ x)` and certifies `{1, n, x, 2}`; the v1.26 prose wrongly
+   generalized the class-3/6 certificate to all three classes. The
+   manuscript's u = 7 certificate description is corrected per class.
+
+2. **M-01-R2 (the collision population).** The reviewer's derivation is
+   sound: a divisor `d ∣ M` with `d ≡ −1 (mod u)` (with `4x = p + u`,
+   `M = px`) constructs the exact parametric solution
+   `t = (d+1)/u, y = (M/d)t, z = Mt` (note z = my), verifying
+   `1/y + 1/z = u/M` and `4/p = 1/x + 1/y + 1/z`. The census source
+   (`collision_margin_engine_v031.c`) shows the span criterion it
+   evaluates is the centered-span window: ∃ P ∣ M² (the 2e power-window
+   over x's primes and p²) with `P ≡ −M (mod u)` — for a one-sided record
+   the divisor `P = M/d` has that residue and sits in the window, so the
+   one-sided criterion CONSTRUCTIVELY satisfies the census's span window
+   at the same u. A record carrying a (1, 30) pair at u = 31 therefore
+   cannot genuinely fail the span there. The engine's own U31-block
+   labels a record a "u = 31 failure" when its first-working parameter is
+   outside {7, 11, 15, 19, 23, 31} — a set that includes the fw = 27
+   spanners (the label predates the E-072 correction that established the
+   3,818-record fw = 27 population).
+
+3. **Record-level verification** (the reviewer's prescribed steps 2–4):
+   a dump-and-verify build of the committed v0.31 engine
+   (`onesided_dump_v262.c` in `analysis/u31_rescue_v031/`, unmodified
+   census logic + a (1, 30)-pair dump) extracted the 173 pair-carrying
+   "u = 31 failure" records of the [10^7, 6·10^7) prefix
+   (`u31m1_dump.txt`, `verified_dump_run.txt`); an independent Python
+   recomputation of the census criteria
+   (`e088_record_verification.json`) returns **fw = 27 for 173 of 173**
+   and verifies both witness identities exactly for every extracted
+   divisor witness. The reviewer's C-04 hypothesis — that all 2,613
+   could be the fw = 27 population — is confirmed on the sample and is
+   the only possibility structurally (a pair-carrier passes the span
+   window, so no true fw > 31 record can carry a u = 31 collision).
+
+4. **Disposition.** The manuscript's v1.26/v1.26.1 claims that the 2,613
+   collision-carrying records "fail the parametric span at u = 31" are
+   WITHDRAWN (they were measurements on the fate-labeled population —
+   in composition the fw = 27 spanners); the "zero-collision era ends"
+   reading is withdrawn (the genuine-failer zero-collision regime
+   extends through u = 31); the collision-share trend sentences are
+   re-scoped to pair-presence on fate-labeled cohorts. The reviewer's
+   proposed `one_sided_implies_parametric_span` is COVERED by the
+   existing machine-checked chain for the span direction (the
+   collision ⟹ centered-span theorems of `CollisionReachability.lean`
+   apply to any pair, (1, 30) included) and by the explicit
+   window-divisor construction `P = M/d` recorded here; a dedicated
+   Lean statement of the one-sided-to-window bridge is available as a
+   follow-up and is not required to reconcile the census record. The
+   remaining v1.26.1-review items (M-03–M-08 qualifications, C-02/C-03
+   percentages and denominators, C-05 phrasing, the E-item editorials,
+   the notation block) are corrected in the same manuscript pass.
+
+Gates at the head of this entry: the manifest verify (170 digests), the
+audit suite Pass: 6 Fail: 0, the U15Layer build 0-sorry. The standing
+banner is unchanged.

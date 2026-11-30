@@ -212,3 +212,7 @@ line is paper-v1.12, as MANUSCRIPT.md and THEOREM_REGISTRY.md state;
 the hashes in this manifest, not a tag name, are the freeze. Paper 2
 adds research engines beside them. Any change to a hash above is a
 data event and requires a CHANGELOG entry.
+| `research/residual_primes/analysis/u31_rescue_v031/u31m1_dump.txt` | `bd7bcd65629a931598d1598378fa2147fbd48d2f4d3b7f43b5720a208069cba8` | 2595 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/e088_record_verification.json` | `148b56c3004139a933efd7f8d9144e9cc343cb87efcab4466cbdd794487ca42a` | 38216 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v262.c` | `7272463656b3a47e59018deed23395ea92ea041060bb26a2caa6aafe4d6a22f6` | 110453 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/verified_dump_run.txt` | `5a672e7daf4123c26e166ba3a16f7e99cea46380ed7245711ff5483646efb7cc` | 52894 | the E-088 record-level verification artifact |
