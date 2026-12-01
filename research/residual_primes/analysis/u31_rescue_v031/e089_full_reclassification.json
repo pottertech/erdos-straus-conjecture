@@ -1,0 +1,22 @@
+{
+ "source": "onesided_all_v263 over p in [1e7, 1e9)",
+ "engine_collcheck_row": 2613,
+ "records_dumped": 2613,
+ "minpair_distribution": {
+  "2": 269,
+  "1": 2176,
+  "6": 11,
+  "3": 68,
+  "5": 35,
+  "4": 24,
+  "12": 6,
+  "7": 15,
+  "11": 2,
+  "10": 4,
+  "9": 2,
+  "8": 1
+ },
+ "fw_distribution": {
+  "27": 2613
+ }
+}

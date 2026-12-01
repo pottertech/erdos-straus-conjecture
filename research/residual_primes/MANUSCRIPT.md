@@ -4,7 +4,7 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
-**Version:** v1.26.1 (2026-11-29, the review-remediation release on the close-out: the research pieces E-083/E-084 — the census-constrained cell model, the fold corollary's final form — and the review remediation E-086, with PRs #101/#102/#105's record corrections incorporated; the count basis 87 = 72 audited src theorem names + 15 nano, the no_uniform_uDset_pigeon quantifier corrected, the audit byte-identity confirmed by a fresh recorded run; the tag paper2-v1.26 points here)
+**Version:** v1.26.8 (2026-11-30, the FREEZE RELEASE per the v1.26.7 review's mathematical PASS ("we are done with the mathematical remediation cycle"): R-01-R8 the appendix release references synchronized to this final tag (no published tag overwritten; a fresh immutable tag paper2-v1.26.8 is cut); E-01-R8 the consolidated-ladder heading reads "per-layer population shares"; E-02-R8 the witness-scan's P ≤ M restriction stated in the absence descriptions; the remediation cycle is CLOSED — Paper 2 now frozen as the living research record of the census program, with the universal reachability obligation correctly open under the standing banner, the Lean follow-ups and the journal restructure recorded as separate future activities; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.8 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
 framework; this paper investigates whether that framework can resolve the
@@ -37,10 +37,10 @@ review-accepted there; see `THEOREM_REGISTRY.md`):
 | Layer | Criterion | Meaning | Status |
 | --- | --- | --- | --- |
 | One-sided reachability | `−1 ∈ D_u(M)` | a parametric witness exists | machine-checked |
-| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence is machine-checked (R4's landed form), the full constructive centered criterion remains open (R4) |
+| Centered reachability | `D ∩ (−D) ≠ ∅` | an admissible divisor-span witness exists | accepted math; the collision-pair equivalence machine-checked (R4); the window equivalence + the constructive chain established mathematically; full Lean formalization pending (R4) |
 | Erdős–Straus representation | `4/p = 1/x + 1/y + 1/z` | explicit constructive solution | machine-checked |
 
-**The four notions this paper distinguishes** (the M-01 glossary; applied at
+**The five notions this paper distinguishes** (the M-01 glossary; applied at
 every occurrence of the word span below):
 
 - **Opposite-residue collision**: `D_u(M) ∩ (−D_u(M)) ≠ ∅` — the centered
@@ -48,18 +48,116 @@ every occurrence of the word span below):
 - **Centered divisor-span witness**: the same pair condition read as a
   reachability statement; the implication One-sided ⟹ Centered ⟹
   Representation above is about this notion.
-- **Parametric span**: the z=my/parametric criterion the census engines
-  evaluate at a fixed layer — a narrower predicate than centered
-  reachability.
-- **First-working-parameter (fw) classification**: the layer at which a
-  record's parametric span first succeeds.
+- **Census span criterion (the centered-span window)**: the predicate
+  the census engines evaluate at a fixed layer — ∃ P ∣ M² with
+  P ≡ −M (mod u) (Q = M²/P exact, both ≡ −M). By the collision-span
+  equivalence below this is **equivalent** to centered reachability
+  under the admissibility hypotheses — not merely implied by it. It is
+  distinct from the z = my parametric construction, which is the
+  one-sided criterion's route (M-01-R2/M-01-R3).
+- **One-sided criterion**: ∃ d ∣ M with d ≡ −1 (mod u); it constructs a
+  parametric solution (z = my) AND satisfies the census's centered-span
+  window (P = M/d) — the E-088 bridge.
+- **First-working-parameter (fw) classification**: the least admissible
+  parameter at which the centered census span criterion succeeds.
 
-In particular, a record can carry an opposite-residue collision at layer u
-while failing the parametric span at that same layer — the predicates are
-distinct, and each census count below states which one it evaluates.
+**The collision–span equivalence (M-01-R3; verified numerically and by
+the reviewer's derivations).** Under `M > 0`, `u > 1`, `gcd(M, u) = 1`
+(the admissibility hypotheses):
+
+```
+D_u(M) ∩ (−D_u(M)) ≠ ∅  ⟺  ∃ P ∣ M² : P ≡ −M (mod u)
+```
+
+Collision ⟹ span: a collision pair `a, b ∣ M` with `a + b ≡ 0 (mod u)`
+gives `P = a·(M/b)`, `Q = b·(M/a)` — both divide `M²` (valuations:
+`α + e − β ≤ 2e`), `PQ = M²`, and `P ≡ a·M·b⁻¹ ≡ −M (mod u)` (and the
+same for Q, using the inverses). Span ⟹ collision: given `P ∣ M²` with
+`P ≡ −M`, set `g = gcd(P, M)`, `a = P/g`, `b = M/g` — valuations give
+`a, b ∣ M` — and `g(a+b) ≡ 0 (mod u)` with `gcd(g, u) = 1` (as `g ∣ M`)
+cancels to `a + b ≡ 0 (mod u)`. Two failure-side invariants follow immediately (C-02-R4), for every
+admissible parameter u: **F(p) > u ⟹ D_u(M) ∩ (−D_u(M)) = ∅** (by the
+definition of the first-working parameter and the equivalence — the
+absence of collisions among genuine failures is a mathematical
+invariant, not an empirical pattern), and **F(p) > u ⟹ 2|D_u(M)| ≤
+φ(u)** (the contrapositive of the pigeonhole sufficiency). Proposed engine regression assertions for every layer — stated
+mathematically here; they are NOT yet asserted in any census engine
+(implementing them is the recorded engine-lane follow-up, and they would
+have flagged the E-039 fate-gate defect automatically). With `F(p)` as defined below, the absent case is handled explicitly (`F(p) = +∞`, so
+the guard below is simply true there):
+
+```python
+# Preconditions: u is admissible for p; collision_present and
+# centered_span are independently evaluated (the two legs of the
+# equivalence).
+assert collision_present == centered_span          # the equivalence, always
+if first_working_parameter > u:                    # the invariant: F(p) > u
+    assert not collision_present                   # the no-collision invariant
+    assert 2 * divisor_residue_count <= phi_u      # the pigeonhole contrapositive
+if first_working_parameter == u:                   # F(p) = u: the span holds HERE
+    assert collision_present                       # by definition of F(p)
+```
+
+The research framework then reads:
+
+> One-sided reachability (−1 ∈ D_u(M)) ⟹ centered reachability
+> (D_u(M) ∩ (−D_u(M)) ≠ ∅) ⟺ the census span criterion
+> (∃ P ∣ M²: P ≡ −M (mod u)) — each constructively implying an
+> Erdős–Straus representation.
+
+**The constructive chain, completed (M-03-R4).** Given a span witness
+`PQ = M²` with `P ≡ Q ≡ −M (mod u)`, define
+`y = (M+P)/u` and `z = (M+Q)/u` — positive integers by the congruences —
+and then `1/y + 1/z = u/(M+P) + u/(M+Q) = u(2M+P+Q)/(M² + M(P+Q) + PQ) =
+u(2M+P+Q)/(M(2M+P+Q)) = u/M`, since `PQ = M²`. With
+`x = (p+u)/4` and `M = px` this yields
+`4/p = 1/x + 1/y + 1/z` — verified numerically (u = 11: the witness
+constructions produce exact identities). The chain is self-contained:
+one-sided ⟹ centered ⟺ census-span ⟹ a representation.
+
+(A mathematical clarification, not a proof of universal reachability.
+The Lean formalization `collision_iff_centered_span` — and
+`centered_span_constructs_representation` for the chain just given —
+remain the recorded formalization follow-ups; the existing
+`CollisionReachability.lean` proves the pigeonhole ⟹ collision direction
+and the centered equivalences, not yet the window form.) Each census
+count below states which predicate it evaluates.
 
 One-sided ⟹ centered; centered ⟹ representation (constructive). The open
 problem is establishing the middle layer universally.
+
+**Notation.** `D(m)` unqualified denotes the ordinary positive-divisor set
+`{d : d ∣ m}`; `D_u(M)` (also `uDset u M`) denotes the divisor-residue set
+`{d mod u : d ∣ M}`; `τ(M)` is the number of positive divisors of M. `x = (p+u)/4` with `M = p·x`; `x'` in the census records denotes `x`
+itself (the census-labelling convention — see the u = 7 section's
+restored semantics: the engines' v₂ buckets read v₂(x)). `T` is the span
+candidate in the constructive span criterion `T ∣ M², T ≡ −M (mod u)`
+(`u7Span` in the Lean). `F(p)` is the first-working parameter: for `A(p) = {3, 7, …, 2p−3}` the
+admissible set and `S(p) = {u ∈ A(p) : D_u(M) ∩ (−D_u(M)) ≠ ∅}` the
+successful set (the tested predicate: the census span criterion
+∃ P ∣ M², P ≡ −M (mod u), stated exactly in the framework above —
+equivalent to opposite-residue reachability by the collision–span
+equivalence, and a more general condition than the one-sided divisor
+criterion, which implies it rather than the reverse).
+
+The first-working parameter of the prime `p` is then
+`F(p) = min S(p)` when `S(p) ≠ ∅` and **`F(p) = +∞` when `S(p) = ∅`**,
+where `M_u = p(p+u)/4` records the parameter dependency:
+`S(p) = {u ∈ A(p) : D_u(M_u) ∩ (−D_u(M_u)) ≠ ∅}` (M-01-R5/M-03-R6:
+universal reachability — `S(p) ≠ ∅` for every residual prime — is the
+open question, so the ∞ case must be explicit for the failure-side invariants stated
+above to hold without assuming the existence of a successful parameter; the admissibility and domain hypotheses still apply). `fw` in the census records denotes
+the same first-working quantity. Overlined residues (M̄, x̄) are residues
+modulo the layer u in context; where two layers' `x` values co-occur,
+subscripts (x₃, x₇, x₁₁) read as each layer's own `(p+u)/4`. `pres` in the census rows is the record's residue-signature label — the
+residue class whose span-side target realizes, e.g. `pres = 7` at
+`r11 = 1` reading `7 = −4 (mod 11)` on the span-e targets; where a
+per-residue signature LIST is meant, the rows say so. `U15ALG` is the
+E-031 fold identity: the realized CRT-pair set at u = 15 = 3·5 equals
+the divisor-product's paired-residue image (engine-verified 0-mismatch;
+machine-checked under coprimality). H24 = the hard-case class: p ≡ 1
+(mod 24), 5 ∤ p, and every odd prime factor of (p+3)/4 is 1 (mod 3)
+(factor 2 exempt).
 
 **Known sufficient condition.** `|D_u(M)| > φ(u)/2` implies the collision
 (pigeonhole; `−D` is the image of `D` under a bijection of the unit group).
@@ -93,7 +191,7 @@ which is the structure investigated in §5.
 | Hard-case sweep `[10^7, 10^9)` | 3,194,231 | verified sweep (three independent engines agree) |
 | (H24) hard cases | 2,364,031 | sweep artifact `h24_hard_cases` |
 | Mod-840 hard cases | 795,913 | ninth-review engine, re-executed, byte-verified |
-| Mod-840 nonparametric-only cohort | 22,222 | the focused starting cohort |
+| Mod-840 nonparametric-only cohort | 22,222 | third-party engine `cls = 2` rows (per-class sums 5,502+5,028+1,939+1,916+5,737+2,100) |
 | Pigeonhole-conclusive (Lane L1) | 3,177,642 (99.48%) | `analysis/collision_v01/` |
 | Delicate class | 16,589 (0.52%) | fingerprinted sample committed |
 | Delicate rescue census (E-011) | 16,589 / 16,589 pigeon-certified off-parameter (bound u ≤ 255) | `analysis/rescue_r8_v08/` |
@@ -117,13 +215,33 @@ which is the structure investigated in §5.
 | the orbit-window cell facts (E-067/E-068) | the (mod 3, mod 5) pair-orbit closures (the mod-5 QR pair {1,4}, the mod-3 two-orbit), landed as theorems at E-067/E-068 and removed from U15Layer at E-077 | `ErdosStrausConjecture/ResidualPrimes/U15Layer.lean` |
 
 The layer-census rows from E-039 on print the residuals and rescue rates as
-reported at the time; the ten rows marked (superseded, E-072) carry the
+reported at the time; the 10 table rows marked (superseded, E-072) carry the
 fate-list artifact's inflated residuals. The corrected chain is stated in
 the CORRECTED (E-072) note at the manuscript's close.
 
-**Scope guard.** The 22,222-prime cohort is a research starting point, not the
-complete unresolved domain: every cohort prime already has a valid
-representation; the eventual universal proof addresses all residual primes.
+**Scope guard and the cohort's precise definition (M-05-R5).** The
+"nonparametric-only" classification is PER-FIRST-WORKING-PARAMETER: the
+third-party engine partitions each record at its own `F(p)` by the
+span-witness scan bounded by M (the M²-divisor window, `d ≤ M`, target
+`d ≡ −M (mod u)`): cls 0 = every
+qualifying witness ≤ M divides M (a parametric witness exists — i.e. a
+one-sided witness at this layer — AND no nonparametric witness);
+cls 1 = both witness classes exist ≤ M (the source's precedence picks
+this over cls 0 whenever a nonparametric witness exists — verify:
+`cls = par ? (non ? 1 : 0) : 2`, read directly from
+`third_party_independent_mod840.cpp`); cls 2 = **no qualifying witness
+≤ M divides M** — every witness of the
+centered-span criterion at the first-working layer is nonparametric (all
+qualifying witnesses ≤ M — the canonical smaller member of each
+complementary divisor pair). The cls-2 condition is exactly the
+absence of a one-sided witness at that layer, by the reversible identity
+`P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)` (P = M/d with d ≡ −1; both
+directions hold since M is a unit mod u). The classification is
+per-first-working-layer and says nothing about other admissible
+parameters — not a "no one-sided witness in range" claim. The 22,222-prime cohort is
+a research starting point, not the complete unresolved domain: every
+cohort prime already has a valid representation; the eventual universal
+proof addresses all residual primes.
 
 ## 5. Modulo-5 structural separation
 
@@ -186,11 +304,29 @@ vacuous under the predicate — the two results must not be conflated.
 
 *The u = 7 layer (E-013/E-016, the population split).* For
 `4·x = n + 7`, `n ≡ 1 (mod 24)`: the residue classes `r7 ∈ {3, 5, 6}` of
-`n` span outright (a four-residue certificate `{1, n, x, n·x}`, pairwise
-distinct in each class). The remaining classes `r7 ∈ {1, 2, 4}` —
+`n` span outright. For `r7 ∈ {3, 6}` the certificate is `{1, n, x, n·x}`
+(four residues pairwise distinct: at `r7 = 3`, `x ≡ 6`, `n·x ≡ 4`; at
+`r7 = 6`, `x ≡ 5`, `n·x ≡ 2`). For `r7 = 5` that certificate collapses —
+`x ≡ 2n (mod 7)` gives `x ≡ 3`, `n·x ≡ 1`, only three distinct residues —
+and the correct certificate is `{1, 2, n, 2n}`: since `n ≡ 1 (mod 8)`,
+`x = (n+7)/4` is even, so `2 | x` and `2n | n·x`, giving residues
+`{1, 2, 5, 3}` — four distinct. This is exactly the split the Lean proof
+carries: `u7_pigeon_of_mod7_three`/`u7_pigeon_of_mod7_six` certify
+`{1, n, x, n·x}` for the classes 3 and 6, while
+`u7_pigeon_of_mod7_five` takes the hypothesis `2 ∣ x` and certifies
+`{1, n, x, 2}` (E-088 correction: the v1.26 prose wrongly claimed the
+{1, n, x, n·x} certificate for all three classes; an independent review
+caught the collapse at `r7 = 5` — the Lean was correct throughout). The remaining classes `r7 ∈ {1, 2, 4}` —
 1,194,364 sweep records — split at a composition-level boundary that the
-v0.14 census tests on the 5-free population: for the 795,913 records with
-`5 ∤ x'` (381,652 span + 414,261 fail), the u = 7 span holds **exactly
+v0.14 census tests on the 5-free population. Here `x'` denotes **`x` itself** — the census records' labelling
+convention (the engine's v₂ buckets count `v₂(x)`: the source computes
+`c = x; while (c % 2 == 0) c /= 2`; the engines' "(always odd here)"
+remark refers to u = 11, where `x = (p+11)/4 = 6k+3` is indeed always
+odd). The 2-adic valuation `v₂(x') = v₂(x) ≥ 1` is the sweep's meaningful
+statistic (the D -set 2-shapes `{1, 2}` at `v₂ = 1`, `{1, 2, 4}` at
+`v₂ ≥ 2`, come from the powers `2^j, 0 ≤ j ≤ v₂(x)` in the divisor
+window — the parity-slip exemption applies to the ODD-prime scans, not to
+the divisor window): for the 795,913 records with `5 ∤ x'` (381,652 span + 414,261 fail), the u = 7 span holds **exactly
 when `x'` has an odd prime divisor with residue `3`, `5`, or `6 (mod 7)`**
 (0-mismatch; per-class cells 259,654 / 260,036 / 276,223). The remaining
 398,451 spanners carry `v₅(x') ≥ 1` and satisfy the same condition by
@@ -215,7 +351,8 @@ The u = 7 hard core — the 414,261 fail records, **17.52% of the (H24)
 class** — is fully rescued off-parameter by the E-011 census (zero
 no-pigeon records at any admissible `u' ≤ 255`).
 
-*The u = 11 layer (E-021–E-026, the first composite-compatible prime layer — u = 11 is prime; the composite layers begin at u = 15).* The same
+*The u = 11 prime layer (E-021–E-026; the composite layers begin at
+u = 15).* The same
 program run at the next H24-compatible layer, `u = 11`, with the census
 corrected once and the correction stated in place (the historical trace lives
 in the log entries; the facts below are the corrected ones).
@@ -232,11 +369,39 @@ and the u = 11 layer's own span total is 279,515 (11.82% of H24).
 
 **The Legendre split and the QR-purity dichotomy (E-021/E-022).** At mod 11
 the quadratic residues are `QR = {1, 3, 4, 5, 9}` (with −1 a non-residue,
-`11 ≡ 3 (mod 4)`), and the span condition reads on the odd-part composition:
-the census-level necessary direction — a QR-carrying odd prime factor of `x'`
-is required for the u = 11 span — holds 0-mismatch over the tested population,
-and is *sufficient* in exactly the classes `r11 ∈ {2, 6, 7, 10}` (the
-span-side there: the QR status of the first non-QR odd prime decides). In the
+`11 ≡ 3 (mod 4)`), and the span condition reads on the odd-prime-factor composition. The
+discriminative predicate is the negation of QR-purity: since
+`x = (p+11)/4 = 6k+3` for every `p = 24k+1`, `x` always carries the factor
+3 — itself a QR mod 11, so a "QR-carrying factor exists" is vacuous as a
+discriminator. The meaningful negative determination (the Lean theorem
+`u11_span_fails_of_qr_pure_x`, `U11Layer.lean:215`, machine-checked)
+runs under **both** its hypotheses `p mod 11 ∈ QR₁₁` AND `x` QR-pure:
+**for p mod 11 in QR₁₁, if every prime factor of `x` is a QR modulo 11,
+then every divisor of `M² = (p·x)²` is a QR; since M is then a QR and
+−1 is a non-QR mod 11, the target −M is a non-QR residue and the census
+span criterion fails.** (M-01-R4 correction: the v1.26.3 prose dropped
+the p-QR hypothesis — without it p itself, a divisor of M², can carry
+the non-QR residue; the Lean declaration carries it as its `hqr`
+argument. The census corroboration is exact: in the p-QR classes the
+cnt = 0 cells — x QR-pure — are 100% fail rows.) The contrapositive
+carries the same restriction: `p mod 11 ∈ QR₁₁` and a spanning u = 11
+record ⟹ `x` carries a prime factor with a non-QR residue.
+
+**The sufficiency claim in the p-non-QR classes is retired (M-02-R4).**
+In the classes `p mod 11 ∈ {2, 6, 7, 10}` the non-QR carrier's
+existence is *automatic*: `x = (p+11)/4 ≡ 3p (mod 11)` with 3 a QR
+transports p's non-QR character to x, and x's factorization then carries a total
+multiplicity of the non-QR prime factors that is odd, so at least one
+non-QR prime factor occurs with an odd exponent (the total exponent sum of the non-QR primes is ≡ 1 (mod 2); the
+proved aggregate parity statement — the census's observed per-record split by multiplicity
+parity is the separate, census-level relationship) — so that
+condition cannot discriminate there. The committed cells refute the
+bare sufficiency as well (the v021-gate census `U11PCNT3`: at `r11 = 2`,
+the one-non-QR-carrier cell holds 5,843 fail records). The discriminating
+structure inside those classes is the non-QR carrier's multiplicity
+parity interacting with the count gradient — a per-cell census fact, not
+a sign condition; the earlier "sufficient in exactly {2, 6, 7, 10}"
+reading is withdrawn as not census-faithful. In the
 QR classes `{1, 3, 4, 5, 9}` the condition is necessary-not-sufficient, and
 the impure cells decompose further: the parity lock (the non-QR odd-prime
 multiplicities are even in the QR-n̄ classes, odd in the non-QR classes,
@@ -246,11 +411,17 @@ residue signature `pres = 7` runs at 5.93% against 17.01–21.24% for the other
 pres at equal counts, with the algebraic reading `7·9 ≡ 8 (mod 11)` on the
 span-e targets).
 
-**The route census (E-023).** The span criterion at u = 11 decomposes into two
-routes (`d = e | x'` with `e ≡ −M̄`, and `d = p·e` with `e ≡ −x̄`); the census
-is exact 0-mismatch and isolates a small minority whose hits live only in the
-`x'^2`-window (2.0% at `r11 = 1`, 0.7% at `r11 = 4`, 1.46% at `r11 = 2`,
-zero elsewhere — concentrated in the classes that also fail at u = 7).
+**The route census (E-023).** The span criterion at u = 11 — ∃ P ∣
+`p²x²` with `P ≡ −M (mod 11)` — has the complete divisor decomposition
+`P = p^j·e` with `j ∈ {0, 1, 2}` and `e ∣ x²` (`gcd(p, x) = 1`). The
+complementary divisor `Q = M²/P` swaps `j ↔ 2 − j`, so the `j = 2` branch
+pairs with the `j = 0` branch through their co-divisors: two *effective*
+routes, `P = e` (`e ∣ x²`, `e ≡ −M̄`) and `P = p·e` (`e ≡ −x̄`), with the
+ordinary-divisor window (`e ∣ x`) as the core case and a small minority
+requiring the full squared window (`e ∤ x`, `e ∣ x²`) — the census isolates
+that minority at 2.0% of `r11 = 1`, 0.7% at `r11 = 4`, 1.46% at `r11 = 2`,
+zero elsewhere (concentrated in the classes that also fail at u = 7). The
+census is exact 0-mismatch.
 
 **The fate-gate correction (E-024), stated in place.** The first u = 11
 census (E-021 part 1) gated its cells on `first(p) ≠ 11` rather than on the
@@ -263,14 +434,18 @@ the route census and a single prime ground-truth exposed. The corrected
 u = 11 layer rescues precisely **67.47%** of the u = 7 failures. The
 consequences, stated in place: the earlier "67.80% collision census" is
 withdrawn (collisions among the *true* fw > 11 failers are 0, matching u = 7 —
-the u = 7 absence is now a measured census row rather than a standing
-principle); the parity lock, the count gradient, and the class-8 gap survive;
+the observed absence agrees with the general failure-side invariant
+established in the framework (F(p) > u ⟹ no collision), and the census
+rows are its computational validation rather than evidence needed to
+prove it); the parity lock, the count gradient, and the class-8 gap survive;
 and the |D| = φ(u)−1-implies-failure heuristic is retired as a detection
 heuristic, not a law.
 
-**The fw = 7 fate cells (E-026).** The u = 7 layer's span rate is
-composition-independent across the u = 11 residue classes: the fw = 7 spanner
-population sits at 213,553–217,315 per class (82.5%, spread 1.7%). The
+**The fw = 7 fate cells (E-026).** The observed u = 7 first-working proportions are similar across the
+populated u = 11 residue classes: the fw = 7 spanner population sits at
+213,553–217,315 per class (82.5%, spread 1.7%) — an observed similarity of
+proportions, not an established independence (no contingency test is
+claimed). The
 class-constant ~116.3k QR-pure population of the QR classes (E-021 part 2's
 mixed reading) decomposes exactly into 92,419 fw = 7 spanners + 23,816
 fw > 11 failers per class — the QR-pure records split 79.5% span-at-7 /
@@ -283,10 +458,16 @@ first squarefree-composite parameter, `u = 15 = 3·5` (composite parameters with
 `p ≡ 1 (mod 4)` are integral for the (H24) class exactly when `u ≡ 3 (mod 4)`
 (this makes `4 | p(p+u)`), which removes `u = 5` a priori; within the permitted
 range `3 ≤ u ≤ 2p − 3` these parameters also satisfy the required coprimality
-`gcd(u, p) = 1` — the only positive multiple of `p` in range is `p` itself,
-which has the wrong residue modulo 4; the congruence alone does not give
-admissibility (`u = 3p` has the right residue and fails coprimality, and lies
-out of range) — the layer chain runs 3, 7, 11, 15, 19, …). Two findings
+`gcd(u, M) = 1` (M = p·x with `x = (p+u)/4`). The argument: the only positive
+multiple of `p` in range is `p` itself, which has the wrong residue modulo 4,
+therefore `p ∤ u` (u is not a
+multiple of p — the range's only p-multiple is p itself, of the wrong
+mod-4 residue), and since p is prime `gcd(p, u) = 1`. As `u` is odd,
+`gcd(4, u) = 1`, and `4x = p + u` gives `gcd(x, u) = gcd(p, u) = 1`. The
+product of two integers coprime to `u` is coprime to `u`, hence
+`gcd(px, u) = 1`.
+The congruence alone does not give admissibility (`u = 3p` has the right
+residue and fails coprimality, and lies out of range) — the layer chain runs 3, 7, 11, 15, 19, …). Two findings
 carry the layer:
 
 **Three populated classes, one structural exclusion, one inert class
@@ -295,8 +476,9 @@ carry the layer:
 empty and the gap is structural: its H24 primes (`p ≡ 97 (mod 120)`) carry
 `5 | (p + 3)/4` always, so the hard-case predicate (every odd prime factor
 `≡ 1 (mod 3)`) rejects the whole class — the same shape as the class-8 gap of
-the u = 11 layer. The class `r15 = 13` is populated but inert at this layer:
-none of its records spans or fails at `u = 15`, all 788,565 having been
+the u = 11 layer. The class `r15 = 13` is populated but contributes nothing to this layer's
+unresolved cohort: none of its records enters the u = 15 first-working
+census — all 788,565 having been
 resolved earlier (`fw ∈ {7, 11}`). Admissibility is automatic here: for the
 sweep primes `M15 = 4p² (mod 15)` is always a unit, so no record is
 inadmissible, and the `fw = 3` boundary of E-012 extends (`fw = 3` count =
@@ -318,8 +500,8 @@ the Chinese remainder the structural question: the divisor-residue set
 algebra explains it completely: writing each residue as its CRT pair in the
 8-element pair group `(Z/3)`* × `(Z/5)`*, for every prime `q | x'` with pair
 `g_q = (q (mod 3), q (mod 5))` and exponent `e_q` the divisor window is
-`{1, g_q, …, g_q^{e_q}}`; the pair set is the product closure of those windows
-scaled by the p-classes `(1, 1), (p (mod 3), p (mod 5))`. This generation
+`{1, g_q, …, g_q^{e_q}}`; the pair set is the SET-PRODUCT closure of those
+windows scaled by the p-classes `(1, 1), (p (mod 3), p (mod 5))`. This generation
 reproduces `D15` for **every record — 0 mismatches over 2,364,031**. The fail
 shapes decode as orbit windows: the fail D-sets `{1, 2, 4}` and
 `{1, 2, 4, 8}` are exactly the `(2, 2)`-orbit cut at the 2-exponent windows,
@@ -328,21 +510,24 @@ mechanizing the deficit cells (`deficit = |D3|·|D5| − the window size`).
 **The span-side mechanism (E-032).** The spanner shapes are fixed again: at
 `r15 = 4` every spanner carries the **full unit group** (`|D| = 8`, all
 27,488 records — the maximal pigeonhole certificate); `r15 = 1` has six
-shapes. Every spanner is certified by the x′-window hit, the p-scaled window,
-or both — at `r15 = 4` the off-orbit p-pair `(1, 4)` is itself a generator
+shapes. Every spanner is certified by the x-window hit, the p-scaled window, or both — at `r15 = 4` the off-orbit p-pair `(1, 4)` is itself a generator
 needed for 19.1% of the spans — and the off-orbit odd-prime pairs number
 0–4 per spanner with the mode 1–2: **one off-orbit odd-prime pair suffices
 for about half the spans** of each class, while 2,563 spans need none (the
 orbit + the p-scale sufficing).
 
 *The prime-layer chain (E-034–E-037).* The census ladder extends to the
-next prime layers, `u = 19` and `u = 23`. The prime layers differ from the
-composite ones in two ways, both theorems now: the coprimality is automatic
-(the E-034 module `U15Layer.lean` proves `x` and `M = p·x` coprime to `u = 15`
-for `4·x = p + 15` — the census analog `admfail = 0` holds at 19 and 23, and
-no structural class exclusions exist — all 18 (resp. 22) unit classes
-populated, total 2,364,031 exact), and the `fw = 3` boundary holds at every
-layer (`fw = 3` count = 0). The rescue chain closes exactly at both layers:
+next prime layers, `u = 19` and `u = 23`. Three separate facts, of different kinds (E-088 split): (a) *general
+arithmetic* — in-range coprimality is automatic for EVERY admissible
+parameter, prime or composite (the M-03 argument above: the only multiple
+of p in range is p itself, of the wrong mod-4 residue; not a
+prime-layer-specific property); (b) *machine-checked* — `U15Layer.lean`
+proves `x` and `M = p·x` coprime to u = 15 for `4·x = p + 15`, and the
+`fw = 3` boundary holds at every layer (`fw = 3` count = 0); (c) *empirical
+coverage* — the census analog `admfail = 0` holds at 19 and 23, and no
+structural class exclusions were observed there (all 18 resp. 22 unit
+classes populated, total 2,364,031 exact) — an observation about those
+layers' census populations, not a theorem transfer from u = 15. The rescue chain closes exactly at both layers:
 the u = 19 spans 42,804 + the true `fw > 19` failers 32,183 = 74,987 = the
 u = 15 still-failers exact (the u = 19 layer rescues **57.08%**), and the
 u = 23 spans 21,626 + the residual 10,557 = 32,183 exact (the u = 23 layer
@@ -359,7 +544,8 @@ and 5 — the nonnegativity of the E-030 deficit as a theorem — with the
 D-set-as-Finset foundation `uDset` now available at any modulus). The Lean
 joint audited set stands at **65**.
 
-*The u = 31 program (E-039–E-041, the collision-regime transition).* The
+*The u = 31 program (E-039–E-041): corrected census classification and
+collision structure.* The
 chain's admissible layers are exactly the `u ≡ 3 (mod 4)` parameters — the
 u = 29 skip is structural once more: `u = 29 = 1 (mod 4)` forces
 `p + 29 = 24k + 30`, never divisible by 4 evenly for `p = 24k + 1`, so no
@@ -370,51 +556,85 @@ u = 31 the spans 4,668 + the true `fw > 31` failers 2,071 = 6,739. The
 u = 31 layer rescues **69.27%**; the residual is now **0.088%** of the
 hard-case class. Two new facts at this layer:
 
-**The zero-collision era ends (E-039).** The true failers at u = 7, 11, 15,
-19, 23 carried zero collision pairs — an orbit-window regime — but at u = 31
-the census counts **2,613 collision-carrying records** — they carry the
-centered pair condition at u = 31 while failing the *parametric* span at
-u = 31 (the two predicates are distinct per the glossary above; the opening
-implication One-sided ⟹ Centered ⟹ Representation is untouched), and all
-2,613 were pigeon-rescued off-parameter (E-041). The count's base is the pre-correction bucket: the census
-carried 5,889 records past u = 31 as its failer set, and the 2,613 are 44.4%
-of that bucket. The corrected chain splits the bucket into the 3,818 records
-that span at u = 27 and the 2,071 true `fw > 31` failers, so the 44.4% is
-not a share of the failers at u = 31: the 2,613 outnumber that whole set,
-and at least 542 of them are among the u = 27 spanners. The committed data
-does not split the 2,613 between the bucket's two parts; the count itself
-stands, as E-072 records, and the mechanism census and the rescue below are
-measurements on this counted population.
+**The u = 31 pair census and its population (E-039; re-attributed to the
+fw = 27 spanners by E-088).** The true failers at u = 7, 11, 15, 19, 23 carried zero collision
+pairs. At u = 31 the census's post-pass counts 2,613 collision-carrying
+records — and an independent review, followed by a record-level
+verification (E-088), shows these are **not span-failers at u = 31**: the
+census's u = 31 fate-classification predates the E-072 correction and
+labels a record a "u = 31 failure" whenever its first-working parameter is
+outside {7, 11, 15, 19, 23, 31} — a set that includes the fw = 27 spanners
+(the E-072 population). Two facts close the question:
 
-**The delicate-class shape re-emerges (E-040/E-041).** The mechanism census
-decodes the regime, on the same counted population: the collision rate by
-`|D31|` is 0% below 6, 100% at
-6/7/9, and 50.2% at the |D| ≥ 11 mass bucket; **the (1, 30) unit pair
-dominates — 2,176 of 2,613 = 83.3%** — exactly the *one-sided criterion*
-`−1 ∈ D31(M)` (the divisor 1 carries the (1, …) side always, and
-30 = −1 (mod 31)). The collision-carrying failers are pigeonhole-insufficient
-at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), carry the pair, and fail the parametric
-span — **the delicate-class structure of the opening section, re-emerging at
-a fresh layer as a per-layer fact**. And the E-011 rescue framework covers
+1. *Structural.* A (1, 30) pair at u = 31 means some divisor d | M with
+   d = −1 (mod 31). Then the divisor P = M/d is a divisor of M² with
+   P = −M (mod 31) (since d = −1 and M is a unit mod 31), which is exactly
+   the census's centered-span window at u = 31 — so every pair-carrier
+   satisfies the span window there, and the machine-checked
+   pigeonhole ⟹ collision ⟶ opposite-pair chain (R4/R5,
+   `CollisionReachability.lean` — the collision ⟹ window-span extension is
+   the mathematical equivalence above, its Lean declaration the recorded
+   follow-up) extends this to every collision pair. A genuine `fw > 31` record therefore cannot carry any u = 31
+   collision.
+2. *Empirical — the record sample (E-088) and the FULL population
+   (E-089).* A dump-and-verify run of the committed v0.31 engine
+   (`onesided_dump_v262`, the E-088 record) extracted the 173 (1, 30)-pair
+   records of the [10^7, 6·10^7) prefix classified as u = 31 "failures":
+   an independent recomputation returned **fw = 27 for 173 of 173**, and
+   the one-sided witness construction (t = (d+1)/31, y = (M/d)·t,
+   z = M·t — note z = my with m = d) verifies `1/y + 1/z = 31/M` and
+   `4/p = 1/x + 1/y + 1/z` **exactly for every extracted witness**.
+   E-089 then ran the FULL-range independent reclassification
+   (`onesided_all_v263` over `p ∈ [10^7, 10^9)`): all 2,613
+   collision-carrying "u = 31 failure"-labeled records dumped (the
+   engine's own U31COLLCHECK row agrees at 2,613; the minimal-pair
+   distribution 2,176 at (1, 30) — 83.3% — matching E-040) and
+   recomputed **fw = 27 for 2,613 of 2,613**
+   (`e089_full_reclassification.json`). The review's requested
+   stronger check is delivered at full scale.
+
+So the u = 31 collision measurements are a property of the fw = 27
+population (the E-072 split's 3,818-record part), not of the u = 31
+failers, and the zero-collision regime for genuine failers extends through
+u = 31. Scope of the attribution: the full-range independent reclassification
+of all 2,613 records (E-089) returns fw = 27 for every one — the direct
+verification covers the whole population, not only the E-088 sample. All 2,613 were pigeon-rescued off-parameter (E-041) — consistent:
+they span (at 27), and the rescue scan covers them.
+
+**The delicate-class shape at u = 31 (E-040/E-041, re-scoped by E-088).**
+The mechanism census decodes the collision-carrying subset (the 2,613
+records — not the historical failure bucket, 5,889), which E-088
+identifies as the fw = 27 spanners carrying a u = 31 pair: the collision-PRESENCE rate by `|D31|` over the HISTORICAL census
+cells (the denominator = the historical failure bucket's |D|-cells —
+5,889 records split by |D| — NOT the 2,613-record collision-carrying
+subset, whose members carry a collision by definition) is 0% below 6,
+100% at 6/7/9, and 50.2% at the |D| ≥ 11 mass bucket; the
+minimal-pair distribution's population IS the collision-carrying
+subset (2,613); **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
+Each (1, 30) carrier satisfies the one-sided criterion `−1 ∈ D31(M)`
+(the divisor 1 carries the (1, …) side always, and 30 = −1 (mod 31)), is
+pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
+satisfied: the pair carries a constructive one-sided witness at u = 31
+(the z = my solution) AND the centered-span window divisor (P = M/d).
+The historical reading that this population "fails the parametric span at
+u = 31" is withdrawn; the delicate-class structure remains the correct
+description of the fw = 27 population's pair-carrying shape. And the E-011 rescue framework covers
 them exactly: the off-parameter pigeon-rescue scan (the v0.31 engine, the
 E-011 procedure verbatim) returns
 
 > delicate 2,613 — rescued 2,613 (100%) — pigeon-without-collision 0 —
 > no-site 0,
 
-the exact analog of the original 16,589/16,589 row, so the census's
-representation-completeness over the (H24) class holds through the new
-regime with zero uncovered records.
+the exact analog of the original 16,589/16,589 row, so the census's representation-completeness over the (H24) class holds
+with zero uncovered records (the observations re-referenced to the
+proved failure-side invariant per C-03-R5).
 
 *The chain links at u = 35 and u = 39 (E-043/E-044, the ladder's
 decay).* The chain closes exactly at both links: the u = 35 spans 691 +
 the residual 1,380 = 2,071 exact (the u = 35 layer rescues **33.37%**), and
 the u = 39 spans 733 + the residual 647 = 1,380 exact (the rescue
 **53.12%**). The still-failers are **647 = 0.027% of the hard-case
-class**. The collision shares continue their layer alternation: 26.0% at
-35, **46.7% at 39** — the delicate-regime population oscillates
-while the record counts fall. The ladder's consolidated view (the residual
-record counts and the per-layer rescue rates):
+class**. The pair-presence shares on each layer's fate-labeled population alternate (26.0% at 35, 46.7% at 39); at u = 31 the E-088/E-089 identification re-attributes the collision-carrying subset to the fw = 27 spanners, so these shares describe pair-carrying on history-labeled cohorts, not on the corrected failer cohorts. The ladder's consolidated view (the residual record counts and the per-layer population shares):
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → the residual
@@ -424,23 +644,22 @@ with the Ladder Consolidation note: from u = 31 onward the census carries
 the chain-critical cells only (the class counts, the |D| histograms, the
 collision counter — the full mask arrays would need 800 MB+ at the wider
 residues, and the mask-shape detail is established at the earlier layers),
-and every assertion row (the admissibility, the fw = 3 boundary, the
-zero-... the collision-rate rows) is pinned per layer. The per-layer
-span-rate decay (82.48%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%, 0.03%)
-with the per-link rescue rates (11.82%... 69.27%, 33.37%, 53.12%) leaves
+and every assertion row (the admissibility, the fw = 3 boundary, the collision-rate rows) is pinned per layer. The per-layer
+population shares — the first-working count over the initial 2,364,031
+H24 population (82.48%, 11.82%, 2.53%, 1.81%, 0.91%, 0.16%, 0.20%, 0.03%,
+0.03%) — with the conditional per-layer rescue rates — the first-working
+count over the incoming residual (67.47% at u = 11, 44.35% at u = 15,
+69.27% at u = 31, 33.37% at u = 35, 53.12% at u = 39) — leave
 the remaining 647 records under the future layers and the honest statement
-the banner carries.
+the banner carries. The two measurements are distinct; neither substitutes
+for the other (E-088 correction: this passage previously conflated them).
 
 *The chain links at u = 43 and u = 47 (E-046/E-048, the ladder's late
 decade)* and **the general composite D-set form (E-047)**. The chain closes
 exactly at both prime links: the u = 43 spans 192 + the residual 455 =
 647 exact (the u = 43 layer rescues **29.68%**), and the u = 47 spans 303 +
 the residual 152 = 455 exact (the rescue **66.59%**). The still-failers
-are **152 = 0.006% of the hard-case class**. The collision shares continue
-their oscillation with an upward drift — each measured against that layer's
-chain-critical counted population (the C-03 qualification: historical
-measurements on the pre-correction buckets, not recomputed statistics of
-the corrected cohorts): 26.0% at 35, 46.7% at 39, 23.1% at 43,
+are **152 = 0.006% of the hard-case class**. The pair-presence shares vary without an established trend — each measured against that layer's chain-critical fate-labeled population (the C-03 qualification: historical measurements on pre-correction buckets; the E-088/E-089 identification shows the u = 31 collision-carrying subset sits inside the fw = 27 spanners — no failer-cohort trend is supportable): 26.0% at 35, 46.7% at 39, 23.1% at 43,
 **65.2% at 47**. The consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
@@ -455,11 +674,11 @@ the pair routing via `Nat.mod_mod_of_dvd`), with the u = 35 bound (5 × 7) as
 the corollary — the Lean joint audited set stands at **68**, 0-`sorry`, and
 the E-035 bound subsumed.
 
-*The chain link at u = 51 (E-050, the asymptotic regime).* The chain
+*The chain link at u = 51 (E-050; the "asymptotic regime" heading was a
+historical reading — withdrawn by the E-072 correction).* The chain
 closes exactly once more: the u = 51 spans 36 + the residual 116 =
 152 = the E-048 residual (the u = 51 layer rescues **23.68%**).
-The still-failers are **116 = 0.005% of the hard-case class**. The
-collision share alternates on (65.2% at 47 → 34.0% at 51). The
+The still-failers are **116 = 0.005% of the hard-case class**. The pair-presence share shifts on each layer's fate-labeled bucket (the population the engine's fate gate selected — not the corrected failer cohort) (65.2% at 47 → 34.0% at 51). The
 asymptotic-regime note, as recorded at E-050: the census ladder's per-link
 rescues have entered the sub-one-percent regime, so the census ladder
 ALONE will not drain the residual — the structure question (the
@@ -478,12 +697,11 @@ residual to zero at u = 83 (the CORRECTED note at the close). The consolidated c
 and the zero-collision rows hold at
 `fw3 = 0` everywhere with the admissibility automatic per E-034.
 
-*The chain link at u = 55 (E-052, the band confirmed).* The chain closes
+*The chain link at u = 55 (E-052; the "band confirmed" heading was a
+historical reading — withdrawn).* The chain closes
 exactly once more: the u = 55 spans 49 + the residual 67 = 116 = the
 E-050 residual (the u = 55 layer rescues **42.24%**). The still-failers
-are **67 = 0.003% of the hard-case class**. The collision share
-alternates (34.0% at 51 → 40.5% at
-55). The consolidated chain:
+are **67 = 0.003% of the hard-case class**. The pair-presence share shifts on the fate-labeled populations (34.0% at 51 → 40.5% at 55). The consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
@@ -494,19 +712,26 @@ collision counter) pinned per layer; the asymptotic-regime reading of the
 u = 51 note is superseded (E-072), as that note now records.
 
 *The exactness program (E-054–E-057, the census algebra formalized).* The
-pair-window algebra's structure is now a theorem. The fold skeleton
-(`uDset_fold_image`): for the fold of coprime factorizations
-`D_u(m₁ · m₂)` is **exactly the image of the divisor-pair product** under
-`(d₁, d₂) ↦ (d₁ · d₂) % u` (the divisor split via
-`Nat.gcd_mul_gcd_eq_iff_dvd_mul_of_coprime`). The fold's CRT-pair form
+pair-window algebra's structure is now a theorem. The fold skeleton (`uDset_fold_image`): for the fold of coprime
+factorizations `D_u(m₁ · m₂)` is **exactly the image of the divisor-pair
+product** under `(d₁, d₂) ↦ (d₁ · d₂) % u` (the divisor split via
+`Nat.gcd_mul_gcd_eq_iff_dvd_mul_of_coprime`). Window note (M-02-R3): the
+fold ranges over the FULL divisor windows — for each prime factor q of
+either factor (2 included) the window runs `q^j, 0 ≤ j ≤ e_q`; a
+factorization like `x = 2^6` (p = 241, u = 15) has an EMPTY odd-prime
+window yet `D₁₅(241·64) = {1, 2, 4, 8}` — the 2-window `{1, 2, 4, 8, …}`
+is what generates it. No reconstruction from odd primes alone. The fold's CRT-pair form
 (`crtPair_fold_image15`, the general `crtPair2_fold_image`): the realized
 `(u₁, u₂)`-pairs at any composite layer are **exactly the divisor-product's
 paired-residue image** — the exact statement of the census algebra
-**U15ALG mismatch = 0** (the E-031 fold, engine-verified 0-mismatch), and it
-holds unconditionally. The deficit corollary (`uDset15_card_le_fold`): the
+**U15ALG mismatch = 0** (the E-031 fold, engine-verified 0-mismatch). The
+Lean statements (`crtPair_fold_image15`, `crtPair2_fold_image`) carry the
+coprimality hypothesis `(hcop : Nat.Coprime m₁ m₂)` — the identity is
+established independently of the computational census, under the stated
+applicability hypotheses (E-088 correction: the earlier prose called it
+unconditional). The deficit corollary (`uDset15_card_le_fold`): the
 composite layer's residues never exceed the **full divisor-product count**
-`∏ (e_q + 1)` — the product of the two factors' divisor counts,
-`|D(m₁)| · |D(m₂)|` — via the CRT decode's
+`∏ (e_q + 1)` — the product of the two factors' divisor counts, `τ(m₁)τ(m₂)` — via the CRT decode's
 injectivity on the bounded residues. The supporting pieces: the mem-level
 CRT-pair routing (`uDset_mem_crt_pair`), the **general** decode injectivity
 (`crtPair2_injOn_lt`, any nonzero coprime `a, b` — the general form of
@@ -555,15 +780,16 @@ the 15 nano theorems). The ResidualPrimes modules sit outside the
 certified CI build (the root library and its ten-module certified set);
 U15Layer compiles separately, and its axiom audit and compile record are
 pinned in the manifest. The general exactness family is complete: the fold
-skeleton, the pair form (unconditional), the deficit corollary
-(strengthened at E-077, final form at E-082).
+skeleton, the pair form (machine-checked under the coprimality hypothesis
+— the census-independent statement, not a hypothesis-free one), the deficit
+corollary (strengthened at E-077, final form at E-082; the only
+hypothesis-free member of the family).
 
-*The chain link at u = 59 (E-061, the band steadies).* The chain closes
+*The chain link at u = 59 (E-061; the "band steadies" heading was a
+historical reading — withdrawn).* The chain closes
 exactly once more: the u = 59 spans 44 + the residual 23 = 67 = the
 E-052 residual (the u = 59 layer rescues **65.67%**). The still-failers
-are **23 = 0.001% of the hard-case class**. The collision share
-alternates on (40.5% at 55 →
-51.3% at 59). The consolidated chain:
+are **23 = 0.001% of the hard-case class**. The pair-presence share shifts on the fate-labeled populations (40.5% at 55 → 51.3% at 59). The consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
@@ -573,8 +799,7 @@ alternates on (40.5% at 55 →
 *The chain link at u = 63 (E-063, the composite drop).* The chain closes
 exactly once more: the u = 63 spans 10 + the residual 13 = 23 = the
 E-061 residual (the u = 63 layer rescues **43.48%**). The
-still-failers are **13 = 0.001% of the hard-case class**. The collision
-share alternates on (51.3% at 59 → 38.6% at 63). The consolidated chain:
+still-failers are **13 = 0.001% of the hard-case class**. The pair-presence share shifts on the fate-labeled populations (51.3% at 59 → 38.6% at 63). The consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
 > 23 (0.91%) → 27 (0.16%) → 31 (0.20%) → 35 (0.03%) → 39 (0.03%) → 43 (0.01%) →
@@ -586,7 +811,7 @@ close.* The chain closes exactly once more: the u = 67 spans 2 + the
 residual 11 = 13 = the E-063 residual (the u = 67 layer rescues
 **15.38%**; two records at u = 67). The still-failers are **11 = 0.0005%
 of the hard-case class**.
-The collision share alternates on (38.6% at 63 → 17.5% at 67). The
+The pair-presence share shifts on the fate-labeled populations (38.6% at 63 → 17.5% at 67). The
 consolidated chain:
 
 > u = 3 (0) → 7 (82.48%) → 11 (11.82%) → 15 (2.53%) → 19 (1.81%) →
@@ -595,10 +820,12 @@ consolidated chain:
 > 67 (0.00008%) → the residual **11 (0.0005%)**.
 
 Honest verdict, recorded, as corrected at E-072: the chain closes to
-zero at u = 83. The per-link rescues fluctuate (15.4% to 100%) rather
-than decaying to a floor, and the four tail links (71/75/79/83) were
-never built by the census engines; they stand in the committed v0.28
-BYU table. The "resolution floor" reading first recorded here is
+zero at u = 83. The per-link conditional rescue rates (over the incoming
+residuals) fluctuate across the late layers — 43.48% (u = 63),
+15.38% (u = 67), 54.55% (u = 71), 40% (u = 75), 33.33% (u = 79),
+100% (u = 83) — rather than decaying to a floor, and the four tail links
+(71/75/79/83) were never built by the census engines; they stand in the
+committed v0.28 BYU table. The "resolution floor" reading first recorded here is
 withdrawn.
 
 **CORRECTED (E-072, the fate-list artifact):** the chain arithmetic in
@@ -610,15 +837,16 @@ derived from the committed v0.28 BYU table (which sums
 to the sweep exactly — the complete first-working distribution):
 
 > u = 3 (830,200, the F(p) = 3 class) → 7 (82.48%) → 11 (67.47%) →
-> 15 (44.35%) → 19 (57.08%) → 23 (67.19%) → **27 (3,818; 36.17%)** →
+> 15 (44.35%) → 19 (57.08%) → 23 (67.20%) → **27 (3,818; 36.17%)** →
 > 31 (4,668; 69.27%) → 35 (691; 33.37%) → 39 (733; 53.12%) →
 > 43 (192; 29.68%) → 47 (303; 66.59%) → 51 (36; 23.68%) →
 > 55 (49; 42.24%) → 59 (44; 65.67%) → 63 (10; 43.48%) → 67 (2; 15.38%) →
 > 71 (6; 54.55%) → 75 (2; 40%) → 79 (1; 33.33%) → 83 (2; 100%) →
 > the (H24) residual **ZERO**.
 
-The per-link rescues fluctuate (15.4% to 100%) — the "asymptotic band" and
-"ladder floor" readings withdrawn as artifacts. The empirical statement:
+The per-link conditional rescue rates fluctuate across the late layers
+(the minimum observed late-layer rescue rate (15.38% at u = 67) against the 100% at u = 83) — the "asymptotic
+band" and "ladder floor" readings withdrawn as artifacts. The empirical statement:
 every hard-case prime in [10^7, 10^9) has F(p) ≤ 83 (the standing banner
 untouched; computation never closes a universal claim). The per-layer span
 counts stand as stated; the collision/cell figures are historical
@@ -654,9 +882,7 @@ finset-machinery route staged, landed at E-082 on the E-081
 inequality. The remaining strengthening, the deficit's positive
 characterization, landed at E-084: the floor is the constant 1 (sharp,
 with the uniform-pigeonhole constant provably absent — every constant K
-refuted by the prime-power witness family), the M/u-restricted pigeonhole
-is exact under its fiber-bound antecedent, and the unrestricted domain's
-negative determination holds.
+refuted by the prime-power witness family), the M/u-restricted pigeonhole follows from its fiber-bound antecedent (a one-directional implication; the converse is false), and the unrestricted domain's negative determination holds.
 
 *The research pieces (E-083/E-084).* The remaining program content
 landed as theorems. The **orbit-window cell model** (E-083): the forward
@@ -676,18 +902,29 @@ integer `M` — the Lean statement carries `(hM : M ≠ 0)`, the divisor set of
 zero being conventionally empty — the tau-independent floor of
 `(uDset u M).card` is the constant **1**, and it is sharp (`no_uniform_uDset_pigeon` is a 0-sorry
 negative determination: for **every** natural constant `K` there exists
-an `M` refuting `τ(M) ≤ K·|D_2(M)|` — the witness family `M = 3^(K+1)`
+an `M` refuting `τ(M) ≤ K·|D_2(M)|` — the witness family `M = 3^k` with `k = K + 1`
 realizes one residue while τ = k+1 diverges, so `|D_2(3^k)|/τ(3^k) =
 1/(k+1) → 0`. This construction does not satisfy the Erdős–Straus domain
 restriction `M = p(p+u)/4`, so it does not rule out a stronger bound
-specific to that domain); the monotonicity `uDset_card_mono_dvd` gives the
-sandwich `|uDset u m₁| ≤ |uDset u (m₁*m₂)| ≤ τ(m₁)·τ(m₂)`; and the
+specific to that domain); the monotonicity `uDset_card_mono_dvd` (whose Lean statement carries the
+nonzero hypothesis on `m₂`; under the Lean convention the divisor set of
+zero is empty, so `|D_u(1)| ≤ |D_u(0)|` would fail) gives, for positive
+`m₁, m₂`, the sandwich `|uDset u m₁| ≤ |uDset u (m₁*m₂)| ≤ τ(m₁)·τ(m₂)`; and the
 honest pigeonhole is the **M/u-restricted form**
-`uDset_pigeon_residue_fiber`: `τ(M) ≤ K·|uDset u M|` exactly under
-the per-residue-class fiber bound `K` (each residue fiber holding at most K
-divisors) — the multiplication inequality is the theorem's stated form, the
-division reading `|D_u(M)| ≥ τ(M)/K` its corollary (the antecedent = the regime where
-the census's realized ratios stay positive).
+`uDset_pigeon_residue_fiber`: **if** every residue fiber (a class mod u
+among the divisors of M) contains at most K divisors, **then**
+`τ(M) ≤ K·|uDset u M|` — a one-directional implication, not a
+biconditional: the total inequality bounds the average fiber size, not the
+maximum (a counterexample at u = 3, M = 28, K = 3: the divisors 1, 2, 4, 7, 14,
+28 fall into fibers {1, 4, 7, 28} and {2, 14} — four divisors in the
+first fiber, exceeding K = 3, while τ(28) = 6 ≤ 3·2 = 6 satisfies the
+aggregate bound exactly; gcd(28, 3) = 1. Note the pair M = 8, K = 2 does
+NOT work — both of its fibers hold exactly K divisors).
+The multiplication inequality is the theorem's stated form;
+for `K > 0` its rational-division corollary reads `|D_u(M)| ≥ τ(M)/K`
+(τ/(K) as a rational; K a positive integer) — and in integer form the
+strongest equivalent bound is `|D_u(M)| ≥ ⌈τ(M)/K⌉` (natural-number
+division in Lean truncates; name the intended ring).
 
 *Independent validation (E-020, R9).* A standalone Pollard-rho +
 Miller-Rabin reimplementation (no shared code with the C engines)
@@ -704,10 +941,12 @@ in agreement).
 ## 10. Lean formalization
 
 New theorems land in `ErdosStrausConjecture/ResidualPrimes/` with the
-Paper-1 audit discipline (0 `sorry`, axiom census, CI gate).
+Paper-1 audit discipline (0 `sorry`, axiom census). The ResidualPrimes
+modules compile separately — a dedicated audit-and-pin lane, not the
+root library's certified CI build; the CI axiom gate applies before any
+count depends on a new result.
 
-**The current formalization inventory (v1.26.1): 87 audited theorem
-names — 72 audited src theorem names across the ResidualPrimes modules
+**The current formalization inventory: 87 audited theorem names — 72 audited src theorem names across the ResidualPrimes modules
 and 15 nano theorems in `verification_nano/`; the U15Layer audit covers
 37 declarations (34 public theorems + the three definitions
 `crtPair`/`uDset`/`crtPair2`, two of them axiom-free; 35 axiom lines, 0
@@ -717,9 +956,15 @@ milestone snapshots, retained for the record's provenance.**
 Established so far (R4/R5, `CollisionReachability.lean`; seven audited
 results, axiom trio only): the pigeonhole sufficiency
 `2|D_u(M)| > phi(u) ⟹ D ∩ (−D) ≠ ∅`, and the exact equivalences
-`D ∩ (−D) ≠ ∅ ⟺ ∃ d₁ d₂ ∣ M, (d₁ + d₂) % u = 0 ⟺ −1 ∈ D·D⁻¹`. The review's
-boxed criterion is machine-checked; the factorization-window form
-(`∏ q^[−e, e]` = D·D⁻¹) remains the R4-lane extension.
+`D ∩ (−D) ≠ ∅ ⟺ ∃ d₁ d₂ ∣ M, (d₁ + d₂) % u = 0 ⟺ −1 ∈ D·D⁻¹`. The Lean
+hypotheses: `0 < u` and `gcd(M, u) = 1` — the divisibility makes every
+divisor of M a unit mod u (the inverse set D⁻¹ in the equivalence and the
+totient bound in the pigeonhole need exactly this), plus `0 < M` so the
+divisor set is nonempty. The review's
+boxed criterion is proved mathematically (accepted; the Lean form
+`collision_iff_centered_span` pending); the factorization-window form (D·D⁻¹, a set product over the modular
+power sets {q^j mod u : −e_q ≤ j ≤ e_q}) remains the R4-lane
+extension.
 
 Machine-checked 2026-11-26 (R8, joint audited set 15 + 35 + 5 = 55, all
 results on the axiom trio `[propext, Classical.choice, Quot.sound]`, with
@@ -729,7 +974,7 @@ results on the axiom trio `[propext, Classical.choice, Quot.sound]`, with
 | --- | --- | --- |
 | `ResidualPrimes.U3Boundary` (5 theorems) | the u = 3 layer: the constructive even-`x` span at `T = 2`, the predicate exclusion, the composed iff (its even side vacuous under the predicate) | E-012; comment-only edits reviewed in PR #32 |
 | `ResidualPrimes.U7Layer` (13 theorems) | the u = 7 layer: the per-class span/pigeon theorems at `r7 = 3/5/6`, the three conditional 5-window spans, the 2-orbit closure lemma, and both directions of the composition-level iff (`u7_span_fails_of_orbit_primes`, `u7_pigeon_of_orbit_breaker` with the `{n, x, q, 2q}` four-residue pigeon) | E-013/E-015/E-019 |
-| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x`: for QR-n̄ classes with QR-pure odd `x'`, no divisor of `(p·x)²` carries a non-QR residue, so the span criterion fails — the E-022 census fact as a theorem) | E-025/E-027 |
+| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x` in `U11Layer.lean`: for QR-n̄ classes with QR-pure `x` — `x` is always odd at u = 11 — no divisor of `(p·x)²` carries a non-QR residue, so the span criterion fails; the E-022 census fact as a theorem) | E-025/E-027 |
 
 The iff's machine-checked directions cover the failing classes under a
 span-test hypothesis; the census statement above names the population each
@@ -743,7 +988,7 @@ and develops general cardinality bounds and residue-fiber criteria for
 opposite-residue reachability.
 
 The corrected computational census establishes that every hard-case prime
-in the verified interval ([10^7, 10^9)) has a first-working parameter no
+in the verified interval [10^7, 10^9) has a first-working parameter no
 greater than 83. A separate census establishes the existence of an
 admissible pigeonhole-certified parameter no greater than 255 for every
 record in the verified sweep population. These are finite computational
@@ -766,5 +1011,13 @@ nor its predecessor establishes the Erdős–Straus conjecture.
 
 ## Appendix
 
-Data, algorithms, and reproducibility: `DATA_MANIFEST.md` (SHA-256 manifest,
-re-runnable via `tests/verify_manifest.py`).
+**Provenance (E-15).** Repository: `github.com/pottertech/erdos-straus-conjecture`
+(branch `paper2-residual-primes`; the release tag `paper2-v1.26.8` points at this manuscript's tree). The record series: the tags `paper2-v1.7` through `paper2-v1.26.8`. Datasets, algorithms, and reproducibility:
+`DATA_MANIFEST.md` (the SHA-256 manifest, re-runnable via
+`tests/verify_manifest.py`; 181 pinned rows). The final release metadata (the version, the date, the tag, the manifest
+row count, the audited theorem count) is generated from the release
+build's single source at publication time (R-01-R6/R8) — the stale
+v1.26.6/v1.26.7 appendix references were caught by the pre-release PDF
+probes, not by hand-syncing. The Lean evidence: `ErdosStrausConjecture/ResidualPrimes/*.lean` with the committed axiom audits
+`ErdosStrausConjecture_src/axiom_audit_*.txt` and
+`verification_nano/axiom_audit.log`.

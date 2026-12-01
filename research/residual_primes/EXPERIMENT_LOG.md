@@ -2743,3 +2743,473 @@ rule. What was found, verified against the committed
   `#check` ascription of the corrected statement fails to elaborate
   if the theorem's shape changes; the repair session verified it
   passes on the corrected statement and fails on the E-084 form.
+
+---
+
+**E-088 (2026-11-30): the v1.26.1 review remediation — the u = 31 collision
+population identification (R8-adjacent, manuscript + census lane).**
+
+The independent review of v1.26.1 raised two release blockers: M-01-R2
+(the 2,176-record one-sided-versus-parametric-span contradiction) and
+M-02-R2 (the false four-residue certificate at u = 7 for p ≡ 5 (mod 7)).
+Both are resolved; the resolution of the first required going to the
+census source.
+
+1. **M-02-R2 (the certificate).** The reviewer's counterexample verifies:
+   for `4·x = n + 7` with `n ≡ 5 (mod 7)`, `x ≡ 2n (mod 7)` collapses
+   `{1, n, x, n·x}` to three residues (`x ≡ 3`, `n·x ≡ 1`). The repair is
+   the certificate `{1, 2, n, 2n}` — valid since `n ≡ 1 (mod 8)` makes
+   `x = (n+7)/4` even, so `2 ∣ x` and `2n ∣ n·x`, giving `{1, 2, 5, 3}` —
+   four distinct. **The Lean was correct throughout**:
+   `u7_pigeon_of_mod7_five` carries the explicit hypothesis
+   `(hx2 : 2 ∣ x)` and certifies `{1, n, x, 2}`; the v1.26 prose wrongly
+   generalized the class-3/6 certificate to all three classes. The
+   manuscript's u = 7 certificate description is corrected per class.
+
+2. **M-01-R2 (the collision population).** The reviewer's derivation is
+   sound: a divisor `d ∣ M` with `d ≡ −1 (mod u)` (with `4x = p + u`,
+   `M = px`) constructs the exact parametric solution
+   `t = (d+1)/u, y = (M/d)t, z = Mt` (note z = my), verifying
+   `1/y + 1/z = u/M` and `4/p = 1/x + 1/y + 1/z`. The census source
+   (`collision_margin_engine_v031.c`) shows the span criterion it
+   evaluates is the centered-span window: ∃ P ∣ M² (the 2e power-window
+   over x's primes and p²) with `P ≡ −M (mod u)` — for a one-sided record
+   the divisor `P = M/d` has that residue and sits in the window, so the
+   one-sided criterion CONSTRUCTIVELY satisfies the census's span window
+   at the same u. A record carrying a (1, 30) pair at u = 31 therefore
+   cannot genuinely fail the span there. The engine's own U31-block
+   labels a record a "u = 31 failure" when its first-working parameter is
+   outside {7, 11, 15, 19, 23, 31} — a set that includes the fw = 27
+   spanners (the label predates the E-072 correction that established the
+   3,818-record fw = 27 population).
+
+3. **Record-level verification** (the reviewer's prescribed steps 2–4):
+   a dump-and-verify build of the committed v0.31 engine
+   (`onesided_dump_v262.c` in `analysis/u31_rescue_v031/`, unmodified
+   census logic + a (1, 30)-pair dump) extracted the 173 pair-carrying
+   "u = 31 failure" records of the [10^7, 6·10^7) prefix
+   (`u31m1_dump.txt`, `verified_dump_run.txt`); an independent Python
+   recomputation of the census criteria
+   (`e088_record_verification.json`) returns **fw = 27 for 173 of 173**
+   and verifies both witness identities exactly for every extracted
+   divisor witness. The reviewer's C-04 hypothesis — that all 2,613
+   could be the fw = 27 population — is confirmed on the sample and is
+   the only possibility structurally (a pair-carrier passes the span
+   window, so no true fw > 31 record can carry a u = 31 collision).
+
+4. **Disposition.** The manuscript's v1.26/v1.26.1 claims that the 2,613
+   collision-carrying records "fail the parametric span at u = 31" are
+   WITHDRAWN (they were measurements on the fate-labeled population —
+   in composition the fw = 27 spanners); the "zero-collision era ends"
+   reading is withdrawn (the genuine-failer zero-collision regime
+   extends through u = 31); the collision-share trend sentences are
+   re-scoped to pair-presence on fate-labeled cohorts. The reviewer's
+   proposed `one_sided_implies_parametric_span` is COVERED by the
+   existing machine-checked chain for the span direction (the
+   collision ⟹ centered-span theorems of `CollisionReachability.lean`
+   apply to any pair, (1, 30) included) and by the explicit
+   window-divisor construction `P = M/d` recorded here; a dedicated
+   Lean statement of the one-sided-to-window bridge is available as a
+   follow-up and is not required to reconcile the census record. The
+   remaining v1.26.1-review items (M-03–M-08 qualifications, C-02/C-03
+   percentages and denominators, C-05 phrasing, the E-item editorials,
+   the notation block) are corrected in the same manuscript pass.
+
+Gates at the head of this entry: the manifest verify (170 digests), the
+audit suite Pass: 6 Fail: 0, the U15Layer build 0-sorry. The standing
+banner is unchanged.
+
+---
+
+**E-089 (2026-11-30): the v1.26.2 review remediation — the collision–span
+equivalence stated; the census-true x′ semantics restored; the
+correction batch.**
+
+The independent review of v1.26.2 confirmed both E-088 resolutions
+("PASS mathematically"/"PASS") and required a tightly scoped correction
+release. The findings and dispositions:
+
+1. **M-01-R3 (the collision–span equivalence).** The reviewer's two
+   derivations verify: under `M > 0`, `u > 1`, `gcd(M, u) = 1`,
+   `D_u(M) ∩ (−D_u(M)) ≠ ∅` is EQUIVALENT to the census span criterion
+   `∃ P ∣ M² : P ≡ −M (mod u)` — collision ⟹ span via
+   `P = a·(M/b), Q = b·(M/a)` (valuations `α + e − β ≤ 2e`), span ⟹
+   collision via `g = gcd(P, M), a = P/g, b = M/g` and the cancellation
+   `g(a+b) ≡ 0 (mod u)` with `gcd(g, u) = 1`. The equivalence is stated
+   in the manuscript's framework with the recommended chain
+   (one-sided ⟹ centered ⟺ census-span, each constructively implying a
+   representation). Numeric spot-checks (u = 11 over several M) agree.
+   The Lean declaration `collision_iff_centered_span` with exactly this
+   specification is the recorded formalization follow-up — the existing
+   `CollisionReachability.lean` proves the pigeonhole ⟹ collision and
+   centered directions, not the window form.
+
+2. **M-02-R3 (the x′ semantics).** The engine source
+   (`collision_margin_engine_v015.c`, the v₂-bucket population site)
+   shows the census's `x′` is **x itself** — the v₂ buckets count
+   `v₂(x)` (`c = x; while (c % 2 == 0) c /= 2`), and the engines'
+   "(always odd here)" remark applies to u = 11 where
+   `x = (p+11)/4 = 6k+3` is forced odd. The v1.26.2 manuscript edit
+   that redefined `x′` as the odd part of x was WRONG and is withdrawn;
+   `v₂(x′) = 1` legitimately means `v₂(x) = 1` (the `{1, 2}` D-shapes).
+   The fold description now carries the 2-window note
+   (`x = 2^6`, p = 241, u = 15 gives `D₁₅(M) = {1, 2, 4, 8}` from the
+   2-window alone — the odd-prime fold alone reproduces `{1}`).
+
+3. **M-03-R3 (the gcd identity).** The general identity
+   `gcd(px, u) = gcd(p,u)·gcd(x,u)` is invalid (the reviewer's
+   counterexample `gcd(6·6, 12) = 12 ≠ 36` verifies); the manuscript now
+   argues coprimality multiplicatively ("the product of two integers
+   coprime to u is coprime to u") and states the range conclusion as
+   `p ∤ u` (the correct direction).
+
+4. **M-04-R3 (the fiber counterexample).** The pair (M = 8, u = 3,
+   K = 2) is NOT a counterexample (both fibers hold exactly K = 2
+   divisors; my v1.26.2 adoption of the prior review's example without
+   recomputing it is recorded as a process fault). The corrected
+   counterexample (M = 28, u = 3, K = 3) verifies: fibers
+   {1, 4, 7, 28} (4 divisors, exceeding K) and {2, 14} (2); τ(28) = 6 ≤
+   3·2 = 6; gcd(28, 3) = 1.
+
+5. **M-05-R3 (the u = 11 QR direction).** The manuscript's necessary
+   direction was INVERTED and vacuous-as-stated: `3 ∣ x` always
+   (`x = 6k+3`) and 3 is a QR mod 11, so "a QR-carrying factor exists"
+   never discriminates. The correct, non-vacuous statement — the Lean's
+   `u11_span_fails_of_qr_pure_x` (`U11Layer.lean:215`, checked) — runs:
+   QR-pure `x` ⟹ every divisor of `(px)²` misses the target residue ⟹
+   the span FAILS; contrapositively a spanning record carries an odd
+   prime factor with a NON-QR residue, sufficient exactly in the
+   classes {2, 6, 7, 10} (the parity lock).
+
+6. **M-06-R3 (the routes).** The route-census passage now states the
+   complete decomposition `P = p^j·e, j ∈ {0, 1, 2}, e ∣ x²` with the
+   complementary-pairing reduction (`Q = M²/P` swaps `j ↔ 2 − j`), the
+   two effective routes, and the ordinary-vs-squared-window distinction.
+
+7. **C-02-R3 (the sample scope).** The E-088 passage now separates the
+   173-record direct verification from the all-2,613 attribution (a
+   deductive consequence of the bucket accounting + the equivalence +
+   the classifications, not an independent re-measurement). A
+   full-range independent reclassification run
+   (`onesided_dump_v263_full.c`, the E-089 artifact if it completes)
+   is the available stronger check.
+
+8. **C-03-R3 (the superseded-row count).** The v1.26.2 prose said 11 by
+   miscounting the sentence it had just written; the table has exactly
+   10 marked rows (u = 31 … u = 67) — corrected to 10. (Both prior
+   reviews' counts of 9 and 11 were wrong; 10 verified by rows.)
+
+9. **The E-item batch** (E-02–E-18 of the review): the five-notions
+   count, `u = 15 = 3·5`, the set-not-multiset phrasing, the pres
+   label reconciliation (the scalar pres = the residue-class label;
+   lists flagged per-row), the self-referential section-7 pointer
+   replaced by the inline criterion, the s→x variable at the u = 7
+   certificate, the 2-part sentence replaced by the parity-slip-exempt
+   statement, the u = 15 inert-class phrasing (the unresolved cohort),
+   the E-088 heading neutralized, the τ(m₁)τ(m₂) notation, the
+   sufficient-implication phrasing on the fiber bound, the inventory
+   label v1.26.3, the dedicated-lane CI distinction, and the
+   set-product phrasing on the window products.
+
+The release-history-to-appendix move remains staged for the
+restructure pass. The standing banner is unchanged.
+
+10. **THE FULL-POPULATION RESULT (added on completion).** The
+    full-range independent reclassification ran to completion
+    (`onesided_all_v263`, ~200 s over `p ∈ [10^7, 10^9)`): all 2,613
+    collision-carrying "u = 31 failure"-labeled records dumped (the
+    engine's own U31COLLCHECK row confirms the count), recomputed
+    **fw = 27 for 2,613 of 2,613**
+    (`e089_full_reclassification.json`; the minimal-pair distribution
+    2,176/269/68/24/35/11/15/1/2/4/2/6 across pair classes 1..12, the
+    (1, 30) dominance 83.3% matching E-040). The v1.26.2 review's
+    C-02-R3 stronger check is delivered at full scale: the u = 31
+    collision-carrying population is, record by record, exactly the
+    fw = 27 spanner population, and no genuine `fw > 31` record
+    carries a u = 31 collision.
+
+---
+
+**E-090 (2026-11-30): the v1.26.3 review remediation — the QR-purity
+hypothesis restored; the non-QR-class sufficiency retired; the
+constructive chain completed.**
+
+The v1.26.3 review confirmed the equivalence, the x′ semantics, the gcd
+argument, the windows, the counterexample, and the E-089
+full-population verification (all PASS), and required a narrowly scoped
+correction release:
+
+1. **M-01-R4 (the release blocker — verified before adoption).** The
+   QR-purity statement requires `p mod 11 ∈ QR₁₁`: without it, p itself
+   divides (px)² and can carry the non-QR residue. A numeric
+   counterexample without the hypothesis (p = 13, p ≡ 2 = non-QR, x = 3
+   QR-pure; the non-QR divisors of M² include 13, 39, 117) reproduces
+   the reviewer's diagnosis; the Lean's `u11_span_fails_of_qr_pure_x`
+   carries the hypothesis as its `hqr` argument — the manuscript prose
+   dropped it and is corrected to restate both hypotheses and the
+   contrapositive under the same restriction.
+
+2. **M-02-R4 (the sufficiency — RETIRED on the committed evidence).** In
+   the classes p ≡ {2, 6, 7, 10} (mod 11) the non-QR carrier's existence
+   is automatic: `x ≡ 3p (mod 11)` with 3 a QR transports the
+   non-QR character to x, forcing a non-QR prime of odd multiplicity in
+   its factorization. The committed `U11PCNT3` rows (u11_gate_v021)
+   refute the bare sufficiency: at `r11 = 2`, the one-non-QR-carrier
+   cell holds 5,843 fail records. The "sufficient in exactly
+   {2, 6, 7, 10}" reading is withdrawn as not census-faithful; the
+   per-cell structure (the carrier's multiplicity parity against the
+   count gradient) is what the census actually records.
+
+3. **M-03-R4 (the constructive chain).** The centered-span witness
+   `PQ = M², P ≡ Q ≡ −M (mod u)` yields
+   `y = (M+P)/u, z = (M+Q)/u` with
+   `1/y + 1/z = u(2M+P+Q)/(M(2M+P+Q)) = u/M` — hence
+   `4/p = 1/x + 1/y + 1/z` — verified numerically (u = 11). The
+   framework chain is now self-contained.
+
+4. **C-02-R4 (the failure-side invariants).** F(p) > u ⟹ no u-collision
+   (by the equivalence) and F(p) > u ⟹ 2|D_u(M)| ≤ φ(u) (the
+   contrapositive of the pigeonhole) — stated with the engine
+   regression assertions; these encode the fate-gate defect's detection
+   rule permanently.
+
+5. The remaining corrections: M-04-R4 (the fw definition aligned with
+   F(p)), M-05-R4 (the ⌈τ/K⌉ integer form and the natural-number
+   division note), F-01-R4 (the formalization-status wording — the
+   window equivalence mathematical, `collision_iff_centered_span` Lean
+   pending; the machine-checked references name exact declarations),
+   C-03-R4 (the transition heading retired), E-05/E-08/E-11/E-12/E-14
+   (the s→x variable, the ≡ glyph, the E-088/E-089 attribution,
+   the one-directional phrasing, and the malformed U11Layer table row
+   re-wrapped to a single logical line), and E-15 (the provenance
+   references in the appendix).
+
+The reviewer-proposed formalization package
+(`collision_iff_centered_span`, `centered_span_constructs_representation`,
+`first_working_gt_no_collision`, `first_working_gt_card_le_half_phi`) is
+recorded as the next Lean-lane candidate set; none exist yet in the
+repository (checked by grep), so no count-basis change occurs this
+release (87 = 72 + 15 stands). The standing banner is unchanged.
+
+---
+
+**E-091 (2026-11-30): the v1.26.4 review remediation — the close-out
+corrections (conditional acceptance; no high-severity defects).**
+
+The v1.26.4 review closed all high-severity mathematical findings. The
+close-out list, worked:
+
+1. **M-01-R5 (F(p)'s definition).** `F(p) = min S(p)` with
+   `A(p) = {3, 7, …, 2p−3}`, `S(p) = {u ∈ A(p) : D_u(M) ∩ (−D_u(M)) ≠ ∅}`,
+   and the explicit `F(p) = +∞` when `S(p) = ∅` — the failure-side
+   invariants are now hypothesis-free (they no longer implicitly assume
+   universal reachability).
+
+2. **M-05-R5 (the 22,222 cohort's semantics, decoded from the source).**
+   `sweep_exact/third_party_independent_mod840.cpp`'s `classify` at each
+   record's first-working parameter partitions records by the span-witness
+   scan (the M²-divisor window, d ≤ M, d ≡ −M (mod u)): cls 0 = the
+   smallest qualifying witness divides M (parametric); cls 2 =
+   **no qualifying witness ≤ M divides M** — every centered-span witness
+   at the first-working layer is nonparametric. The per-class cls-2 sums
+   (5,502 + 5,028 + 1,939 + 1,916 + 5,737 + 2,100) = 22,222 exactly. The
+   classification is per-first-working-layer and says nothing about other
+   admissible parameters — the manuscript's population row and scope guard
+   now state exactly this.
+
+3. **M-03-R5 (the multiplicity parity).** The wording now states the
+   proved aggregate: the TOTAL multiplicity of the non-QR prime factors
+   is odd (the sum of their exponents ≡ 1 (mod 2)), so at least one
+   occurs with an odd exponent — distinguished from the census's
+   observed per-record multiplicity/success relationship.
+
+4. **C-02-R5 (the assertions).** The regression assertions are an
+   indented code block, carry the preconditions, handle the `F(p) = +∞`
+   case explicitly, and are labeled PROPOSED-not-executed (implementing
+   them = the engine-lane follow-up; they would have flagged the E-039
+   defect automatically).
+
+5. **C-03-R5 (the invariant reference).** The "measured census row
+   rather than a standing principle" passages now state that the observed
+   absence AGREES with the proved failure-side invariant — the census
+   rows are its computational validation, not evidence needed to prove
+   it.
+
+6. **C-04-R5 (the two populations).** The collision-carrying subset
+   (2,613) is verbally distinguished from the historical failure bucket
+   (5,889) at the load-bearing sites; the layer-share sentences name
+   their buckets as the fate-gate-selected populations.
+
+7. **F-01/F-02-R5.** The inventory label is current (v1.26.5); the
+   opening table's constructive-criterion status reads "the mathematical
+   equivalence and constructive proof are established, the full Lean
+   formalization pending"; the reviewer's four-theorem package remains
+   the recorded Lean-lane candidate set (none exist yet — 87 = 72 + 15
+   stands).
+
+8. **The E-items.** E-05 (the QR₁₁ notation, both instances), E-09 (the
+   minimum observed late-layer rate), E-10 (k = K + 1 explicit), E-12
+   (the window product as a set of modular powers), E-06 (the per-layer
+   x subscript convention noted).
+
+The freeze decision follows a successful targeted re-review of this
+release. The standing banner is unchanged.
+
+---
+
+**E-092 (2026-11-30): the v1.26.5 review remediation — the correction-only
+close (v1.26.6).**
+
+The v1.26.5 review: HOLD — targeted corrections; the principal proofs
+PASS; one high-priority technical blocker, all mine (M-01-R6 — the
+regression-guard's comparison operator reversed in my own fenced block).
+Every finding verified before adoption:
+
+1. **M-01-R6 (the blocker).** My `if first_working_parameter <= u:`
+   guard asserts the no-collision invariant exactly backwards: at
+   u = F(p) the collision exists by F(p)'s definition, so the printed
+   guard would reject precisely the span successes. Fixed to
+   `if first_working_parameter > u:` with the reviewer's truth table
+   (F(p) > u → the invariant applies; F(p) = u → the collision asserted;
+   F(p) < u → nothing asserted; F(p) = +∞ → the no-collision side never
+   contradicted) plus the additional `F(p) = u ⟹ collision_present`
+   check. A manuscript-level code defect only — the engines are
+   unaffected (the assertions are proposed-not-executed, as disclosed).
+
+2. **M-02-R6.** My "a stronger property than the existence of any
+   parametric solution" was reversed: the centered census criterion is
+   the MORE GENERAL condition — the one-sided divisor criterion implies
+   it (P = M/d), not the reverse. Corrected with the reviewer's wording.
+
+3. **M-04-R6.** The cls-2 = one-sided-absence identity stated explicitly
+   (`P ∣ M, P ≡ −M (mod u)` ⟺ `M/P ≡ −1 (mod u)`, both directions, M a
+   unit mod u) and the engine's cls = 1 case (both witness classes exist)
+   documented alongside cls 0/cls 2.
+
+4. **C-03-R6.** The |D31| collision rates' denominators identified: the
+   0%/100%/50.2% rates run over the historical failure bucket's |D|-
+   cells (5,889 records split by |D|), while the minimal-pair
+   distribution's population is the collision-carrying subset (2,613;
+   2,176 = 83.3% at (1, 30)).
+
+5. **R-01-R6/E-11/E-12.** The appendix provenance synchronized to the
+   current release tag, and the release-metadata single-source rule
+   recorded (the version/date/tag/manifest-count/theorem-count fields
+   generated from the publication's metadata source, never hand-synced).
+
+6. **M-03-R6/E-02..E-12.** The M_u parameter-dependency notation; the
+   "not requiring the existence of a successful parameter" phrasing (the
+   admissibility and domain hypotheses still apply); the cross-references
+   aligned to the actual definition order; the opening table's
+   pending-status returned to its row (an embedded newline had split the
+   row in the rendered PDF); the duplicated late-layer phrase removed.
+
+Gates: the manifest 181/181, the audit Pass: 6 Fail: 0. The count basis
+87 = 72 + 15 stands. The freeze follows this release's re-review.
+
+    (E-092 addendum: the E-08/E-09 wording edits from the same pass were
+    twice lost to the stale-write pattern before persisting; the final
+    tree carries them — "the u = 11 prime layer" and the
+    representation-completeness sentence re-referenced to the invariant.)
+
+---
+
+**E-093 (2026-11-30): the v1.26.6 review remediation — the freeze-candidate
+release (v1.26.7).**
+
+The v1.26.6 review: conditional PASS; all high-severity blockers CLOSED;
+the recommendation = make the localized corrections, then freeze.
+Verified and applied:
+
+1. **M-03-R7 (the cls-partition precedence).** Verified directly in the
+   engine source (`third_party_independent_mod840.cpp`):
+   `int cls = c.par ? (c.non ? 1 : 0) : 2;` — cls 0 = every qualifying
+   witness ≤ M divides M (parametric witness exists AND no nonparametric
+   witness); cls 1 = both witness classes exist (the precedence prefers
+   cls 1 whenever a nonparametric witness exists, exactly as the review
+   requested); cls 2 = no qualifying witness divides M. The manuscript's
+   "smallest qualifying witness" cls-0 phrasing (which conflated the
+   engine's separate first-witness table with the all-witness intrinsic
+   classification) replaced by the actual partition.
+
+2. **F-02-R7.** The stale `(v1.26.5): 87` inventory label made
+   version-free ("The current formalization inventory: 87 audited
+   theorem names..."), per the review's preference and consistent with
+   the release-metadata single-source rule the appendix now states.
+
+3. **E-02/E-03/E-06/E-07.** The `F(p)` forward reference corrected to
+   "as defined below"; the sentence boundary inserted before the
+   definition ("The first-working parameter of the prime p is then..."),
+   completing the M-02-R6 parenthetical; the u = 11 layer redundancy
+   removed; the duplicated 2,176/2,613 statistic removed (the
+   collision-PRESENCE rates sentence now states its population once).
+
+Deferred per the review's own framing: E-01 (the publication-edition
+restructure), E-04 (the renderer's row splitting), the journal-style
+restructuring, the Lean follow-ups (collision_iff_centered_span,
+centered_span_constructs_representation, the failure-side invariants),
+and the census-engine regression implementation.
+
+The freeze disposition: the next acceptance review restricted to the
+changed passages and the release-integrity checks; no further
+remediation cycles.
+
+---
+
+**E-094 (2026-11-30): the v1.26.7 review — the FREEZE release (v1.26.8).
+The remediation cycle is CLOSED.**
+
+The v1.26.7 review: mathematical PASS across every area; "we are done
+with the mathematical remediation cycle"; the disposition = freeze after
+the release-metadata correction. Applied:
+
+1. **R-01-R8.** The appendix's two stale `paper2-v1.26.6` references
+   (the current-release tag + the historical-series endpoint) synced to
+   the final tag; a FRESH immutable tag paper2-v1.26.8 is cut — no
+   published tag overwritten, per the review's instruction. The
+   single-source note now records that the stale references were caught
+   by the pre-release PDF probes.
+
+2. **E-01-R8.** The consolidated-ladder heading: "the residual record
+   counts and the per-layer population shares" (the percentages are
+   shares of the original 2,364,031 H24 population, not conditional
+   rescue rates at each layer).
+
+3. **E-02-R8.** The witness-scan's P ≤ M restriction stated in the
+   nonparametric-absence descriptions (the canonical smaller member of
+   each complementary divisor pair).
+
+Post-freeze status: the mathematical remediation cycle (E-087–E-093)
+sits behind this release; the universal reachability obligation remains
+open under the standing banner — the Erdős–Straus conjecture is open and
+is not proved by this program; computation never closes a universal
+claim. Future activities, NOT part of this manuscript: the Lean
+declarations (collision_iff_centered_span,
+centered_span_constructs_representation, the failure-side invariants),
+the census-engine regression implementation, and the journal-style
+restructure.
+
+
+**E-094 close-out (2026-11-30): the FINAL ACCEPTANCE review — PASS.**
+
+The v1.26.8 acceptance review approved the manuscript freeze across every
+gate: all previous blockers CLOSED, all principal proofs PASS, release
+provenance PASS ("the obsolete version references are now confined to
+historical discussion"), the mathematical framework chain
+(one-sided ⟹ centered ⟺ census span ⟹ representation) intact, no
+universal reachability claim established or improperly introduced.
+Disposition table: the remediation cycle CLOSED, the freeze at v1.26.8
+APPROVED, no v1.26.9, no further mathematical review.
+
+The frozen baseline = the tree at tag paper2-v1.26.8. The remaining
+editorial items (the u = 47 historical-census row split across pages in
+the rendered PDF, the release-history metadata length, the abstract, the
+Sections 6–9 restructure, the typography) are explicitly journal-prep
+work — they must NOT reopen the frozen release. The post-freeze research
+phase (universal reachability, universal pigeonhole sufficiency, the Lean
+declarations, the census regressions, dedicated formalization CI, the
+journal restructure) proceeds separately from the manuscript.
+
+The frozen record stands behind the standing banner: the Erdős–Straus
+conjecture is open and is not proved by this program; computation never
+closes a universal claim.
