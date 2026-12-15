@@ -1,7 +1,10 @@
 {
- "source": "onesided_all_v263 over p in [1e7, 1e9)",
- "engine_collcheck_row": 2613,
+ "source": "recomputed from u31all_dump_v263.txt",
+ "engine_row": 2613,
  "records_dumped": 2613,
+ "criteria": "first(p) = least u = 3 (mod 4), u <= 255, gcd(M,u) = 1, M = p*x, x = (p+u)/4, with P | M^2 at residue -M (mod u), Q = M^2/P, (P+M) = (Q+M) = 0 (mod u), y = (P+M)/u > 0, z = (Q+M)/u > 0",
+ "generator": "analysis/u31_rescue_v031/e089_recompute.py (independent Python transcription)",
+ "generated_at": "2026-12-15T15:10:41Z",
  "minpair_distribution": {
   "2": 269,
   "1": 2176,
@@ -18,5 +21,6 @@
  },
  "fw_distribution": {
   "27": 2613
- }
+ },
+ "population_note": "population = the u = 31 collision-carrying carriers dumped by the v0.31 engine; mp is the engine's minimal-pair index (not recomputed here)"
 }

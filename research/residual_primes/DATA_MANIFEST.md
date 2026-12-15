@@ -127,7 +127,7 @@ these datasets carry no universal claims.
 | `research/residual_primes/analysis/u31_coll_v030/full_run.txt` | `e29fdc6015f69055b9d690ef044295f58379d664748f29c011dce38abb8a260b` | 61391 |
 | `research/residual_primes/analysis/u31_coll_v030/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
 | `research/residual_primes/analysis/u31_rescue_v031/collision_margin_engine_v031.c` | `f3fb30f1a14cb111635ca0b083966e61e15d7bdad320ef18cbbabb72cb3e24a2` | 109991 |
-| `research/residual_primes/analysis/u31_rescue_v031/full_run.txt` | `9a96ae51f08ec7eec739bfdc5cd7c33a7276f1e8db7237d1ac0eb92aa5f6f946` | 61459 |
+| `research/residual_primes/analysis/u31_rescue_v031/full_run.txt` | `1df2fee5a47658f2fc412ced2789ddf941ab526543f32db0851fa6a4a68c84f8` | 61035 |
 | `research/residual_primes/analysis/u31_rescue_v031/sanitized_selftest.txt` | `934ec74d9f44bfcd5ca2ddabf1a1f19d5ad73f0bc6ef25a4037c7d12a3a5d992` | 350 |
 | `research/residual_primes/analysis/u35_class_v032/collision_margin_engine_v032.c` | `88c8ad63dc4b95d043eff0979a38eb7a3e3f6bf439ea20618f4ad18a5e5ac53a` | 113713 |
 | `research/residual_primes/analysis/u35_class_v032/full_run.txt` | `3230e31b5b751b6a5547a4f790206ded0bb3a7b02e750fc452ea73d6d6944b0f` | 64670 |
@@ -214,12 +214,15 @@ adds research engines beside them. Any change to a hash above is a
 data event and requires a CHANGELOG entry.
 | `research/residual_primes/analysis/u31_rescue_v031/u31m1_dump.txt` | `bd7bcd65629a931598d1598378fa2147fbd48d2f4d3b7f43b5720a208069cba8` | 2595 | the E-088 record-level verification artifact |
 | `research/residual_primes/analysis/u31_rescue_v031/e088_record_verification.json` | `148b56c3004139a933efd7f8d9144e9cc343cb87efcab4466cbdd794487ca42a` | 38216 | the E-088 record-level verification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v262.c` | `7272463656b3a47e59018deed23395ea92ea041060bb26a2caa6aafe4d6a22f6` | 110453 | the E-088 record-level verification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/verified_dump_run.txt` | `5a672e7daf4123c26e166ba3a16f7e99cea46380ed7245711ff5483646efb7cc` | 52894 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v262.c` | `d00b6a93ef6bd48978813b3b5d608612679fd6885d2111613e2171b86d16cdd6` | 111042 | the E-088 record-level verification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/verified_dump_run.txt` | `4c26c370f67bf31fdbacc1a61a5b37c16567bf4bdb5cb0b488ae97107f1752fb` | 52479 | the E-088 record-level verification artifact |
 | `research/residual_primes/analysis/u31_rescue_v031/u31m1_dump_full_v263.txt` | `b5dbc9ad2419d9fee7c8b86e2e23001cdb4f880c08de745ee426f4d985d46705` | 34540 | the E-089 full-population reclassification artifact |
 | `research/residual_primes/analysis/u31_rescue_v031/u31all_dump_v263.txt` | `7ccdbb41350fa7222b4a2cc0f84726272247a866ec1605dc5eb296ff2cadc35b` | 54556 | the E-089 full-population reclassification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/e089_full_reclassification.json` | `795ed7cf765e2e27ecd9e6b322d960b8baf48126d0d068ccc5e1166fcbb38330` | 313 | the E-089 full-population reclassification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v263_full.c` | `dd141cc6e7a8b666e694da40b196fe27fb383f42f622ef34ce74f916bf7df68b` | 110457 | the E-089 full-population reclassification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/allcarriers_dump_v263.c` | `7b8d7007f689ec7871f30a16a6550ad1148451a1d9d83fa25a8daeb93eaee391` | 110470 | the E-089 full-population reclassification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/full_v263_run.txt` | `9a96ae51f08ec7eec739bfdc5cd7c33a7276f1e8db7237d1ac0eb92aa5f6f946` | 61459 | the E-089 full-population reclassification artifact |
-| `research/residual_primes/analysis/u31_rescue_v031/full_all_v263_run.txt` | `9a96ae51f08ec7eec739bfdc5cd7c33a7276f1e8db7237d1ac0eb92aa5f6f946` | 61459 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/e089_full_reclassification.json` | `749349698544901fd1a541b9ff48642f1b2b0c50aadd742a1a5f9c70372b6f59` | 802 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/onesided_dump_v263_full.c` | `cbbd48dc3ad5f1bfddeb433cca58905260e9c5f8c335e5225566c0da86b30330` | 111046 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/allcarriers_dump_v263.c` | `bf1231878f01476c8b1fe1d7e3fb32534f834a62dc31d2e673e3242fef48ee30` | 111059 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/full_v263_run.txt` | `1df2fee5a47658f2fc412ced2789ddf941ab526543f32db0851fa6a4a68c84f8` | 61035 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/full_all_v263_run.txt` | `1df2fee5a47658f2fc412ced2789ddf941ab526543f32db0851fa6a4a68c84f8` | 61035 | the E-089 full-population reclassification artifact |
+| `research/residual_primes/analysis/u31_rescue_v031/e089_recompute.py` | `69c26b72d97cd29c06d93c49630e6beb0848ae00f94506c467728858cde0df31` | 7055 | the E-095 recomputation script (E-089 re-runnable from the committed dump) |
+| `research/residual_primes/analysis/u31_rescue_v031/e095_d31_distribution.py` | `f0c26a67ebaa126e0f6fc8458820a3ca56c91f2a6555ab28ae92c1cd8fb4ac7f` | 4269 | the E-095 u = 31 divisor-residue measurement basis |
+| `research/residual_primes/analysis/u31_rescue_v031/e095_d31_distribution.json` | `ba72e9073b5051bcf4a1ee231aafe4b61220363d67512314f9226681a99558e6` | 762 | the E-095 u = 31 divisor-residue measurement basis |

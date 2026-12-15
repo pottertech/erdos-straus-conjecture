@@ -93,7 +93,14 @@ static u64 u11_iff_mm = 0;         /* the iff mismatch census row (soft) */
 /* v0.17 (E-022): the odd-part purity x v2-bucket x fate cells. The odd part
  * of x' is QR-pure when every odd prime divisor is in {1,3,4,5,9} (mod 11);
  * the firing condition (#36) is exactly the impure case. */
-static u64 u11purity[12][2][4][2]; /* [r11][allQR][v2b][span?1:0] */
+/* The fate domain is {0,1,2} (0 = fw > 11 fail, 1 = fw = 7 span,
+ * 2 = fw = 11 span; see the fate assignment in the u = 11 block), but
+ * this table was sized [..][2] and indexed by fate: every u = 11 record
+ * stored at index 2, one element past the row, writing into the next v2
+ * bucket's fate-0 (fail) cell. That manufactured phantom v2b >= 1 rows in
+ * the committed U11QRBKT output. Sized to the fate domain and the reader
+ * now sums the two span fates. */
+static u64 u11purity[12][2][4][3]; /* [r11][allQR][v2b][fate 0..2] */
 /* v0.18 (E-022 part 2): the impure-cell decomposition. In the QR-n_bar
  * classes x_bar in QR, so x' (always odd here) has an EVEN multiplicity
  * of non-QR odd primes; the count histogram x span/fail is the first
@@ -1913,10 +1920,12 @@ int main(int argc, char **argv) {
         if (u11_total[r11] == 0) continue;
         for (int aq = 0; aq < 2; aq++)
             for (int vb = 0; vb < 4; vb++)
-                if (u11purity[r11][aq][vb][0] + u11purity[r11][aq][vb][1] > 0)
+                if (u11purity[r11][aq][vb][0] + u11purity[r11][aq][vb][1] +
+                        u11purity[r11][aq][vb][2] > 0)
                     printf("U11QRBKT r11=%d allQR=%d v2b=%d span=%lld fail=%lld\n",
                            r11, aq, vb,
-                           (long long)u11purity[r11][aq][vb][1],
+                           (long long)(u11purity[r11][aq][vb][1] +
+                                       u11purity[r11][aq][vb][2]),
                            (long long)u11purity[r11][aq][vb][0]);
         /* the impure-cell decomposition: the count histogram (capped 9)
          * and the first-non-QR-prime-residue x count cells (capped 11) */
