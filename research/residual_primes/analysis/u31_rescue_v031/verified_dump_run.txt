@@ -389,8 +389,7 @@ U11IFF r11=10 cond_span11=3072 cond_fail11=0 nocond_span11=13183 nocond_fail11=0
 U11FW7 r11=10 n=13183
 U11COLL3 r11=10 0 0 0 0 0 3072
 U11IFFCHECK mismatch=1046 (soft census row; the non-QR-odd-prime condition)
-U11QRBKT r11=1 allQR=0 v2b=0 span=7040 fail=172
-U11QRBKT r11=1 allQR=0 v2b=1 span=0 fail=1191
+U11QRBKT r11=1 allQR=0 v2b=0 span=8231 fail=172
 U11QRBKT r11=1 allQR=1 v2b=0 span=6028 fail=1651
 U11PCNT3 r11=1 cnt=0 fail=1651 fw7=6028 span=0
 U11PCNT3 r11=1 cnt=2 fail=172 fw7=6674 span=1175
@@ -408,8 +407,7 @@ U11PRES3 r11=1 pres=8 cnt=4 fail=0 fw7=7 span=1
 U11PRES3 r11=1 pres=10 cnt=2 fail=0 fw7=495 span=148
 U11RMASK r11=1U11RMASK r11=1 mask=56 n=48
 U11RMASK r11=1 mask=63 n=1143
-U11QRBKT r11=2 allQR=0 v2b=0 span=13337 fail=446
-U11QRBKT r11=2 allQR=0 v2b=1 span=0 fail=2582
+U11QRBKT r11=2 allQR=0 v2b=0 span=15919 fail=446
 U11PCNT3 r11=2 cnt=1 fail=446 fw7=11261 span=2352
 U11PCNT3 r11=2 cnt=3 fail=0 fw7=2031 span=230
 U11PCNT3 r11=2 cnt=5 fail=0 fw7=45 span=0
@@ -430,8 +428,7 @@ U11RMASK r11=2U11RMASK r11=2 mask=56 n=158
 U11RMASK r11=2 mask=59 n=453
 U11RMASK r11=2 mask=60 n=323
 U11RMASK r11=2 mask=63 n=1648
-U11QRBKT r11=3 allQR=0 v2b=0 span=7099 fail=0
-U11QRBKT r11=3 allQR=0 v2b=1 span=0 fail=1298
+U11QRBKT r11=3 allQR=0 v2b=0 span=8397 fail=0
 U11QRBKT r11=3 allQR=1 v2b=0 span=5890 fail=1763
 U11PCNT3 r11=3 cnt=0 fail=1763 fw7=5890 span=0
 U11PCNT3 r11=3 cnt=2 fail=0 fw7=6746 span=1278
@@ -451,8 +448,7 @@ U11RMASK r11=3U11RMASK r11=3 mask=41 n=67
 U11RMASK r11=3 mask=59 n=307
 U11RMASK r11=3 mask=62 n=127
 U11RMASK r11=3 mask=63 n=797
-U11QRBKT r11=4 allQR=0 v2b=0 span=7051 fail=0
-U11QRBKT r11=4 allQR=0 v2b=1 span=0 fail=1485
+U11QRBKT r11=4 allQR=0 v2b=0 span=8536 fail=0
 U11QRBKT r11=4 allQR=1 v2b=0 span=5838 fail=1825
 U11PCNT3 r11=4 cnt=0 fail=1825 fw7=5838 span=0
 U11PCNT3 r11=4 cnt=2 fail=0 fw7=6696 span=1461
@@ -471,8 +467,7 @@ U11PRES3 r11=4 pres=10 cnt=2 fail=0 fw7=502 span=157
 U11RMASK r11=4U11RMASK r11=4 mask=40 n=96
 U11RMASK r11=4 mask=61 n=394
 U11RMASK r11=4 mask=63 n=995
-U11QRBKT r11=5 allQR=0 v2b=0 span=7107 fail=0
-U11QRBKT r11=5 allQR=0 v2b=1 span=0 fail=1323
+U11QRBKT r11=5 allQR=0 v2b=0 span=8430 fail=0
 U11QRBKT r11=5 allQR=1 v2b=0 span=6059 fail=1594
 U11PCNT3 r11=5 cnt=0 fail=1594 fw7=6059 span=0
 U11PCNT3 r11=5 cnt=2 fail=0 fw7=6737 span=1301
@@ -492,8 +487,7 @@ U11RMASK r11=5U11RMASK r11=5 mask=58 n=41
 U11RMASK r11=5 mask=61 n=213
 U11RMASK r11=5 mask=62 n=236
 U11RMASK r11=5 mask=63 n=833
-U11QRBKT r11=6 allQR=0 v2b=0 span=13274 fail=428
-U11QRBKT r11=6 allQR=0 v2b=1 span=0 fail=2628
+U11QRBKT r11=6 allQR=0 v2b=0 span=15902 fail=428
 U11PCNT3 r11=6 cnt=1 fail=428 fw7=11163 span=2388
 U11PCNT3 r11=6 cnt=3 fail=0 fw7=2073 span=237
 U11PCNT3 r11=6 cnt=5 fail=0 fw7=38 span=3
@@ -516,8 +510,7 @@ U11RMASK r11=6 mask=59 n=84
 U11RMASK r11=6 mask=61 n=218
 U11RMASK r11=6 mask=62 n=435
 U11RMASK r11=6 mask=63 n=1513
-U11QRBKT r11=7 allQR=0 v2b=0 span=13167 fail=0
-U11QRBKT r11=7 allQR=0 v2b=1 span=0 fail=2963
+U11QRBKT r11=7 allQR=0 v2b=0 span=16130 fail=0
 U11PCNT3 r11=7 cnt=1 fail=0 fw7=11047 span=2756
 U11PCNT3 r11=7 cnt=3 fail=0 fw7=2083 span=206
 U11PCNT3 r11=7 cnt=5 fail=0 fw7=37 span=1
@@ -535,8 +528,7 @@ U11PRES3 r11=7 pres=10 cnt=1 fail=0 fw7=1248 span=374
 U11PRES3 r11=7 pres=10 cnt=3 fail=0 fw7=32 span=4
 U11RMASK r11=7U11RMASK r11=7 mask=59 n=895
 U11RMASK r11=7 mask=63 n=2068
-U11QRBKT r11=9 allQR=0 v2b=0 span=7237 fail=0
-U11QRBKT r11=9 allQR=0 v2b=1 span=0 fail=1307
+U11QRBKT r11=9 allQR=0 v2b=0 span=8544 fail=0
 U11QRBKT r11=9 allQR=1 v2b=0 span=6043 fail=1672
 U11PCNT3 r11=9 cnt=0 fail=1672 fw7=6043 span=0
 U11PCNT3 r11=9 cnt=2 fail=0 fw7=6857 span=1292
@@ -555,8 +547,7 @@ U11PRES3 r11=9 pres=10 cnt=2 fail=0 fw7=516 span=128
 U11RMASK r11=9U11RMASK r11=9 mask=59 n=170
 U11RMASK r11=9 mask=60 n=88
 U11RMASK r11=9 mask=63 n=1049
-U11QRBKT r11=10 allQR=0 v2b=0 span=13183 fail=0
-U11QRBKT r11=10 allQR=0 v2b=1 span=0 fail=3072
+U11QRBKT r11=10 allQR=0 v2b=0 span=16255 fail=0
 U11PCNT3 r11=10 cnt=1 fail=0 fw7=11087 span=2850
 U11PCNT3 r11=10 cnt=3 fail=0 fw7=2052 span=220
 U11PCNT3 r11=10 cnt=5 fail=0 fw7=44 span=2

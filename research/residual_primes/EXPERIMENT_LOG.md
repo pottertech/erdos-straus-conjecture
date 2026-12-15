@@ -3213,3 +3213,93 @@ journal restructure) proceeds separately from the manuscript.
 The frozen record stands behind the standing banner: the Erdős–Straus
 conjecture is open and is not proved by this program; computation never
 closes a universal claim.
+
+**E-095 (2026-12-15): the u = 31 purity table's out-of-bounds store, the `|D| ≤ 11` clamp, and the E-089 recomputation.**
+
+Two defects in the E-088/E-089 u = 31 artifact set, both found by auditing
+the committed engines against their own committed outputs, plus the
+reproducibility artifact a review had asked for twice.
+
+**D-01 — the purity table was indexed by a fate value it was not sized for.**
+`onesided_dump_v262.c:96` (and the same line in `onesided_dump_v263_full.c`
+and `allcarriers_dump_v263.c`) declared
+`static u64 u11purity[12][2][4][2];` while the store at `:1098` is
+`u11purity[r11][allQR][v2b][fate]` with `fate = (u == 11) ? 2 : ...` (`:1066`),
+i.e. fate ∈ {0 = fw > 11 fail, 1 = fw = 7 span, 2 = fw = 11 span}. Every u = 11
+record therefore wrote one element past its row, into the next v2 bucket's
+fate-0 cell — which the reader (`:1916-1920`) prints as `fail`.
+The committed captures carried the result: 36 `U11QRBKT ... v2b=1 ... fail=N`
+rows across `full_run.txt`, `full_v263_run.txt`, `full_all_v263_run.txt` and
+`verified_dump_run.txt`, although the Lean theorem `u11_x_odd` (in the frozen
+paper's theorem table) proves x is odd at u = 11, so v2 buckets 1-3 must be
+empty. The census output contradicted a machine-checked theorem.
+
+*Fix:* the declaration is sized to the fate domain (`[12][2][4][3]`) and the
+reader sums the two span fates (`span = [1] + [2]`) instead of printing `[1]`
+alone, which had been silently dropping the fw = 11 spans. Self-tests are
+byte-identical before and after (`sanitized_selftest.txt`, 350 bytes) — the
+defect lived only in the u = 11 purity print path.
+
+*Isolation:* building the unpatched and patched engines and running both to
+60,000,000 shows a diff of exactly the phantom rows and the corrected spans;
+no other line changes. The v262, v263-full and allcarriers sources produce
+byte-identical stdout at the same bound, so one regeneration per capture is
+authoritative.
+
+**D-02 — `MANUSCRIPT.md:616` shipped a histogram clamp as a bound.**
+The frozen text called each (1, 30) carrier "pigeonhole-insufficient at 31
+(`|D| ≤ 11 < 15 = φ(31)/2`)". That bound is `allcarriers_dump_v263.c:1515`'s
+print clamp (`int ic = (pop31 <= 11) ? pop31 : 11;`), and a carrier with
+1 and 30 ≡ −1 (mod 31) both in `D31(M)` is collision-carrying at 31 by
+construction. Measured independently from the committed dump by the new
+`e095_d31_distribution.py` (`D31(M) = {d mod 31 : d | M}`, `M = p·x`,
+`x = (p+31)/4`): population 2,613, median `|D31|` = 25, range 6-30,
+2,423 records (92.7%) at or above `φ(31)/2 = 15`, 2,337 at or above 16 —
+reproducing the review's numbers exactly. The manuscript correction is
+carried on branch `fix/manuscript-claim-accuracy` (PR #109, draft) because
+E-094 closed the release line at v1.26.8; the release decision is Skip's.
+
+**R-01 — E-089 is now re-runnable.**
+`e089_recompute.py` re-derives `first(p)` for every record in
+`u31all_dump_v263.txt` with an independent Python transcription of the
+engine's span test (residue DP, `P | M^2` at residue `−M`, `Q = M^2/P`, both
+quotients positive) and reproduces `fw = 27` for 2,613/2,613 in 1.4 s, then
+rewrites `e089_full_reclassification.json` with its criteria, generator and
+date. Closes the review's standing request ("commit the recomputation
+script").
+
+**Reproduction.**
+
+```
+cc -O2 -std=c17 -fsanitize=undefined -fno-sanitize-recover=undefined -o o262 onesided_dump_v262.c
+./o262 --selftest                        # == sanitized_selftest.txt
+./o262 60000000 > verified_dump_run.txt 2>&1
+./o262 1000000000 > full_run.txt 2>&1            # == full_v263_run.txt == full_all_v263_run.txt
+python3 e089_recompute.py                        # fw = 27 for 2,613/2,613
+python3 e095_d31_distribution.py                 # median |D31| = 25, 2,423/2,613 >= 15
+```
+
+**Repinned artifacts** (SHA-256 + byte size, in-place rows): the three engine
+sources, `verified_dump_run.txt`, `full_run.txt`, `full_v263_run.txt`,
+`full_all_v263_run.txt`, `e089_full_reclassification.json`, plus new rows for
+`e089_recompute.py`, `e095_d31_distribution.py` and
+`e095_d31_distribution.json`. The dumps (`u31m1_dump.txt`,
+`u31m1_dump_full_v263.txt`, `u31all_dump_v263.txt`) are unchanged, digest for
+digest — the fix touched only the printed purity table, which is the cleanest
+evidence that no population count moved.
+
+**Deltas.**
+
+| capture | bytes (old -> new) | lines removed | lines added |
+|---|---|---|---|
+| `verified_dump_run.txt` (60M) | 52,894 -> 52,479 | 18 | 9 |
+| `full_run.txt` = `full_v263_run.txt` = `full_all_v263_run.txt` (1e9) | 61,459 -> 61,035 | 18 | 9 |
+
+In both captures the 9 removed rows are the phantom `v2b=1 ... span=0 fail=N`
+lines and the 9 added rows are the same `v2b=0` rows with `span` corrected from
+the fw = 7 mass to fw = 7 + fw = 11. The two numbers are the same quantity:
+`r11=1` read `span=124,513 fail=2,244` and now reads `span=144,048 fail=2,244`
+— 124,513 + 19,535 (the phantom count) = 144,048. Per-r11 the phantom `fail`
+value equals the fw = 11 span mass exactly, which is the signature of the
+spill and confirms no other population moved. The `fail` column is unchanged
+everywhere.
