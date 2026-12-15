@@ -4,6 +4,13 @@
 
 **Author:** Brodie Foxworth
 **Status:** open research (living manuscript — grows as results are established)
+**Post-freeze patch (unreleased):** v1.26.9-claim-accuracy (2026-12-15) — two text
+corrections only, no mathematical content changed: (1) the `|D| ≤ 11` "pigeonhole-insufficient"
+bound at :616 replaced by the measured E-095 distribution (`analysis/u31_rescue_v031/e095_d31_distribution.py`:
+median 25, range 6–30, 2,423/2,613 ≥ φ(31)/2); (2) the undefined `n̄` notation at :407/:977 replaced
+by its referent (`p ≡ QR (mod 11)` / "the p-QR classes"). v1.26.8 remains the frozen release at tag
+`paper2-v1.26.8`; this patch needs an explicit release decision before any tag.
+
 **Version:** v1.26.8 (2026-11-30, the FREEZE RELEASE per the v1.26.7 review's mathematical PASS ("we are done with the mathematical remediation cycle"): R-01-R8 the appendix release references synchronized to this final tag (no published tag overwritten; a fresh immutable tag paper2-v1.26.8 is cut); E-01-R8 the consolidated-ladder heading reads "per-layer population shares"; E-02-R8 the witness-scan's P ≤ M restriction stated in the absence descriptions; the remediation cycle is CLOSED — Paper 2 now frozen as the living research record of the census program, with the universal reachability obligation correctly open under the standing banner, the Lean follow-ups and the journal restructure recorded as separate future activities; the count basis 87 = 72 audited src theorem names + 15 nano unchanged; the tag paper2-v1.26.8 points here)
 **Relationship to Paper 1:** Paper 1 (`ROUTE2_CONDITIONAL_REDUCTION.md`, frozen at
 `paper-v1.12`) establishes the conditional reduction and the constructive
@@ -404,7 +411,7 @@ a sign condition; the earlier "sufficient in exactly {2, 6, 7, 10}"
 reading is withdrawn as not census-faithful. In the
 QR classes `{1, 3, 4, 5, 9}` the condition is necessary-not-sufficient, and
 the impure cells decompose further: the parity lock (the non-QR odd-prime
-multiplicities are even in the QR-n̄ classes, odd in the non-QR classes,
+multiplicities are even in the p-QR classes, odd in the non-QR classes,
 exactly at full scale) and the count gradient (the span rate decays 0% →
 13.79% → 6.28% → 0% over the non-QR counts 0/2/4/6+ at `r11 = 1`; the
 residue signature `pres = 7` runs at 5.93% against 17.01–21.24% for the other
@@ -613,9 +620,15 @@ minimal-pair distribution's population IS the collision-carrying
 subset (2,613); **the (1, 30) unit pair dominates — 2,176 of 2,613 = 83.3%**.
 Each (1, 30) carrier satisfies the one-sided criterion `−1 ∈ D31(M)`
 (the divisor 1 carries the (1, …) side always, and 30 = −1 (mod 31)), is
-pigeonhole-insufficient at 31 (`|D| ≤ 11 < 15 = φ(31)/2`), and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
+collision-carrying at 31 by construction, and — by the E-088/E-089 verification (the full 2,613 reclassification) — spans at u = 27 with the u = 31 span window also
 satisfied: the pair carries a constructive one-sided witness at u = 31
 (the z = my solution) AND the centered-span window divisor (P = M/d).
+Measured over the same 2,613 records (E-095, `analysis/u31_rescue_v031/e095_d31_distribution.py`),
+`|D31(M)|` has median 25 and range 6–30, with 2,423 records (92.7%) at or above
+`φ(31)/2 = 15`: the pigeonhole condition is met for almost the whole population,
+and the minority below it is certified by the explicit witness, not by pigeonhole.
+(The earlier `|D| ≤ 11` reading was the census histogram's display cap —
+`allcarriers_dump_v263.c` clamped `pop31` at 11 — not a measured bound.)
 The historical reading that this population "fails the parametric span at
 u = 31" is withdrawn; the delicate-class structure remains the correct
 description of the fw = 27 population's pair-carrying shape. And the E-011 rescue framework covers
@@ -974,7 +987,7 @@ results on the axiom trio `[propext, Classical.choice, Quot.sound]`, with
 | --- | --- | --- |
 | `ResidualPrimes.U3Boundary` (5 theorems) | the u = 3 layer: the constructive even-`x` span at `T = 2`, the predicate exclusion, the composed iff (its even side vacuous under the predicate) | E-012; comment-only edits reviewed in PR #32 |
 | `ResidualPrimes.U7Layer` (13 theorems) | the u = 7 layer: the per-class span/pigeon theorems at `r7 = 3/5/6`, the three conditional 5-window spans, the 2-orbit closure lemma, and both directions of the composition-level iff (`u7_span_fails_of_orbit_primes`, `u7_pigeon_of_orbit_breaker` with the `{n, x, q, 2q}` four-residue pigeon) | E-013/E-015/E-019 |
-| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x` in `U11Layer.lean`: for QR-n̄ classes with QR-pure `x` — `x` is always odd at u = 11 — no divisor of `(p·x)²` carries a non-QR residue, so the span criterion fails; the E-022 census fact as a theorem) | E-025/E-027 |
+| `ResidualPrimes.U11Layer` (7 theorems) | the u = 11 layer: the class-8 structural gap (`u11_no_hardcase_record_mod8`), the v2-bucket degeneracy (`u11_x_odd`), the explicit-witness spans at `r11 = 7` (d = p) and `r11 = 10` (d = x), the QR multiplicative closure (`qr_closed_mod11`, propext), the divisor-status induction (`prod_mod_qr`), and the main QR-purity dichotomy theorem (`u11_span_fails_of_qr_pure_x` in `U11Layer.lean`: for `p ≡ QR (mod 11)` classes with QR-pure `x` — `x` is always odd at u = 11 — no divisor of `(p·x)²` carries a non-QR residue, so the span criterion fails; the E-022 census fact as a theorem) | E-025/E-027 |
 
 The iff's machine-checked directions cover the failing classes under a
 span-test hypothesis; the census statement above names the population each
