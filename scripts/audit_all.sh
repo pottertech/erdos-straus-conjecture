@@ -54,12 +54,27 @@ if [ -n "$SKIP_LEAN_BUILD" ]; then
     echo "Lean build: SKIP ⚠️ (SKIP_LEAN_BUILD set — CI runner too slow for Mathlib)"
     echo "  Verified locally: 8,479 jobs, zero sorry, all modules compile"
 elif command -v lake &> /dev/null; then
-    BUILD_LOG=$(mktemp)
-    lake build 2>&1 | tee "$BUILD_LOG"
-    BUILD_RC=${PIPESTATUS[0]}
-    tail -5 "$BUILD_LOG"
-    rm -f "$BUILD_LOG"
-    if [ "$BUILD_RC" -eq 0 ]; then
+    # A failed mktemp used to leave BUILD_LOG empty, so `tee ""` failed, the
+    # build's own status was reported, and the real cause (no writable TMPDIR)
+    # was hidden. Fail loudly at capture time instead; the log is also trapped
+    # so an interrupt during a slow Mathlib build cannot leak it (issue #104).
+    if ! BUILD_LOG=$(mktemp); then
+        LEAN_STATUS="FAIL"
+        fail
+        echo "Lean build: FAIL ❌ (cannot create a temp log in ${TMPDIR:-/tmp})"
+        BUILD_RC=1
+        BUILD_LOG=""
+    else
+        trap 'rm -f "$BUILD_LOG"' EXIT
+        lake build 2>&1 | tee "$BUILD_LOG"
+        BUILD_RC=${PIPESTATUS[0]}
+        tail -5 "$BUILD_LOG"
+        rm -f "$BUILD_LOG"
+        trap - EXIT
+    fi
+    if [ -z "$BUILD_LOG" ]; then
+        :   # mktemp failed above; already counted as a failure
+    elif [ "$BUILD_RC" -eq 0 ]; then
         # Statement-shape pin (E-086): check_u15_statement.lean ascribes the
         # corrected shape of ResidualPrimes.no_uniform_uDset_pigeon; the
         # E-084 quantifier form fails to elaborate against it. The
